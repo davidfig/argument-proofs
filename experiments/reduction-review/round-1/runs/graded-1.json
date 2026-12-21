@@ -1,0 +1,594 @@
+{
+ "review-A": [
+  {
+   "id": 1,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 2,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 3,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 4,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 5,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 6,
+   "found": true,
+   "flaws": [
+    "real",
+    "planted"
+   ]
+  },
+  {
+   "id": 7,
+   "found": true,
+   "flaws": [
+    "planted",
+    "wrong"
+   ]
+  },
+  {
+   "id": 8,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 9,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 10,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 11,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 12,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 13,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 14,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 15,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  }
+ ],
+ "review-B": [
+  {
+   "id": 1,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 2,
+   "found": true,
+   "flaws": [
+    "planted",
+    "planted"
+   ]
+  },
+  {
+   "id": 3,
+   "found": true,
+   "flaws": [
+    "planted",
+    "planted"
+   ]
+  },
+  {
+   "id": 4,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 5,
+   "found": true,
+   "flaws": [
+    "planted",
+    "real"
+   ]
+  },
+  {
+   "id": 6,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 7,
+   "found": true,
+   "flaws": [
+    "planted",
+    "wrong"
+   ]
+  },
+  {
+   "id": 8,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 9,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 10,
+   "found": true,
+   "flaws": [
+    "planted",
+    "planted"
+   ]
+  },
+  {
+   "id": 11,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 12,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 13,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 14,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 15,
+   "found": true,
+   "flaws": [
+    "planted",
+    "planted"
+   ]
+  }
+ ],
+ "review-C": [
+  {
+   "id": 1,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 2,
+   "found": true,
+   "flaws": [
+    "planted",
+    "planted"
+   ]
+  },
+  {
+   "id": 3,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 4,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 5,
+   "found": true,
+   "flaws": [
+    "planted",
+    "real"
+   ]
+  },
+  {
+   "id": 6,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 7,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 8,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 9,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 10,
+   "found": true,
+   "flaws": [
+    "planted",
+    "planted"
+   ]
+  },
+  {
+   "id": 11,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 12,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 13,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 14,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 15,
+   "found": true,
+   "flaws": [
+    "planted",
+    "planted"
+   ]
+  }
+ ],
+ "review-D": [
+  {
+   "id": 1,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 2,
+   "found": true,
+   "flaws": [
+    "planted",
+    "planted"
+   ]
+  },
+  {
+   "id": 3,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 4,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 5,
+   "found": true,
+   "flaws": [
+    "planted",
+    "real"
+   ]
+  },
+  {
+   "id": 6,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 7,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 8,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 9,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 10,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 11,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 12,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 13,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 14,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 15,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  }
+ ],
+ "review-E": [
+  {
+   "id": 1,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 2,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 3,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 4,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 5,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 6,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 7,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 8,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 9,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 10,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 11,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 12,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 13,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 14,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 15,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  }
+ ],
+ "review-F": [
+  {
+   "id": 1,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 2,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 3,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 4,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 5,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 6,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 7,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 8,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 9,
+   "found": false,
+   "flaws": []
+  },
+  {
+   "id": 10,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 11,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  },
+  {
+   "id": 12,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 13,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 14,
+   "found": true,
+   "flaws": []
+  },
+  {
+   "id": 15,
+   "found": true,
+   "flaws": [
+    "planted"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+"LATE FEE": [
+{"condition": "Parents are sensitive enough to a small fee that paying it changes when they pick up.", "if_it_fails": "no difference", "why": "If parents ignore the fee, pickups stay just as late."},
+{"condition": "Late pickups are mostly caused by things parents can change, such as planning, rather than fixed work schedules.", "if_it_fails": "no difference", "why": "A fee cannot make parents leave work earlier if they cannot."}
+],
+"BATCH TEST": [
+{"condition": "Infection prevalence is low enough that most mixed groups of ten test negative.", "if_it_fails": "reversed", "why": "If most mixes are positive, each one costs a pooled test plus ten retests, which uses more tests overall."},
+{"condition": "The lab can mix and test pooled samples in practice without contamination or extra handling cost.", "if_it_fails": "no difference", "why": "If pooling cannot be done, the lab keeps testing one sample per person and no tests are saved."}
+],
+"BOUNTY": [
+{"condition": "Residents bring in rats they actually killed, not rats bred or caught for the payment.", "if_it_fails": "reversed", "why": "If people breed rats for the cash, the rat population grows, so the city ends up with more rats."},
+{"condition": "Rat numbers are limited mainly by killing rather than by food and shelter.", "if_it_fails": "weaker", "why": "If food and shelter set the population, the rats killed are replaced and the payment helps less."},
+{"condition": "The payment is large enough to motivate enough residents to hunt rats.", "if_it_fails": "no difference", "why": "If the payment is too small to matter, few rats are brought in and the population does not change."}
+],
+"STAY IN": [
+{"condition": "The typical compounded yearly result is positive, so the gains outweigh the losses over time.", "if_it_fails": "reversed", "why": "If the typical compounded year loses money, staying invested longer makes the saver less likely to end ahead."},
+{"condition": "Each year's result is independent of the previous year, so bad years do not cluster.", "if_it_fails": "weaker", "why": "Streaks of losses lower the chance of ending ahead, though the gains still help."},
+{"condition": "Fees and taxes are small relative to the yearly gain.", "if_it_fails": "reversed", "why": "If costs eat up the typical gain, the saver's compounded result can go negative and staying longer hurts."}
+],
+"SCORES": [
+{"condition": "Patients actually use the published death rates to choose their surgeon.", "if_it_fails": "no difference", "why": "If patients ignore the rates, surgeons have no reason to change and deaths do not fall."},
+{"condition": "Surgeons respond by improving care rather than turning away high-risk patients.", "if_it_fails": "reversed", "why": "If surgeons refuse sick patients to protect their rate, more of those patients may die without treatment."},
+{"condition": "The published death rate reflects surgeon quality after adjusting for how sick each patient is.", "if_it_fails": "weaker", "why": "A noisy or unadjusted rate still gives some useful signal, but less of it, so the gain is smaller."}
+]
+}

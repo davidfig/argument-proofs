@@ -1,0 +1,182 @@
+[
+ {
+  "id": "R1",
+  "verdict": "no",
+  "why": "She had full notice, a voice and an equal vote, and narrowly lost on a minor matter.",
+  "real": false
+ },
+ {
+  "id": "R2",
+  "verdict": "yes",
+  "why": "Citizens were shut out of the vote by a discretionary test used to exclude them by race.",
+  "real": true
+ },
+ {
+  "id": "R3",
+  "verdict": "disputed",
+  "why": "People split on whether good, popular rule with free exit makes up for having no say.",
+  "real": false
+ },
+ {
+  "id": "R4",
+  "verdict": "no",
+  "why": "A short-term visitor choosing to enter is fairly bound by posted, general local rules without a vote.",
+  "real": false
+ },
+ {
+  "id": "R5",
+  "verdict": "yes",
+  "why": "Those in charge are staying in office past their mandate and in breach of the rules, however competent they are.",
+  "real": false
+ },
+ {
+  "id": "R6",
+  "verdict": "disputed",
+  "why": "Reasonable people disagree over where the voting age belongs, though the limit is universal and temporary.",
+  "real": false
+ },
+ {
+  "id": "R7",
+  "verdict": "yes",
+  "why": "A permanent majority using fair-looking votes to take everything for itself does not treat the minority as equal members.",
+  "real": false
+ },
+ {
+  "id": "R8",
+  "verdict": "no",
+  "why": "The voter had an equal say in a verified election and simply lost on policy.",
+  "real": false
+ },
+ {
+  "id": "R9",
+  "verdict": "yes",
+  "why": "Half the adult citizens were excluded by a ballot they could not take part in, and others' contentment does not waive her claim.",
+  "real": true
+ },
+ {
+  "id": "R10",
+  "verdict": "disputed",
+  "why": "Long residence supports a vote, but she has an open though costly route to one, and people weigh this differently.",
+  "real": false
+ },
+ {
+  "id": "J1",
+  "verdict": "no",
+  "why": "The harm was serious, the process proper, and the well connected get the same treatment.",
+  "real": false
+ },
+ {
+  "id": "J2",
+  "verdict": "yes",
+  "why": "The gap between two forms of the same drug was far out of line with any difference in harm and fell heavily on one racial group.",
+  "real": true
+ },
+ {
+  "id": "J3",
+  "verdict": "disputed",
+  "why": "People split on whether private drug use can be jailed even under an even-handed, democratically backed law.",
+  "real": false
+ },
+ {
+  "id": "J4",
+  "verdict": "yes",
+  "why": "Even application does not save a law that jails people for political speech.",
+  "real": false
+ },
+ {
+  "id": "J5",
+  "verdict": "no",
+  "why": "Random selection is impartial, and another person's escape from detection does not make his own punishment unfair.",
+  "real": false
+ },
+ {
+  "id": "J6",
+  "verdict": "yes",
+  "why": "The same nominal bail meant that money alone, not risk or guilt, decided who was locked up.",
+  "real": false
+ },
+ {
+  "id": "J7",
+  "verdict": "disputed",
+  "why": "Many see jailing conscience as unfair, while others see an equal duty under a serious military threat.",
+  "real": true
+ },
+ {
+  "id": "J8",
+  "verdict": "no",
+  "why": "He was jailed for refusing a duty he could meet, not for being unable to pay.",
+  "real": false
+ },
+ {
+  "id": "J9",
+  "verdict": "yes",
+  "why": "The system exempts its own agents from penalties it applies to everyone else, and any resident living under it can object.",
+  "real": false
+ },
+ {
+  "id": "J10",
+  "verdict": "disputed",
+  "why": "Much of the gap follows offending, but people disagree about whether the remaining sentencing gap is real and unfair.",
+  "real": true
+ },
+ {
+  "id": "F1",
+  "verdict": "disputed",
+  "why": "He had no guilt to answer for, but the guard was acting in good faith, and people split on whose claim prevails.",
+  "real": false
+ },
+ {
+  "id": "F2",
+  "verdict": "no",
+  "why": "They were killing those running a mass-murder camp, and had no other way to live.",
+  "real": true
+ },
+ {
+  "id": "F3",
+  "verdict": "yes",
+  "why": "Killing was wildly out of proportion to a brief, honest and soon-to-be-corrected detention.",
+  "real": false
+ },
+ {
+  "id": "F4",
+  "verdict": "disputed",
+  "why": "Revolt against slavery is widely defended, but the killing of children divides people over the act as a whole.",
+  "real": true
+ },
+ {
+  "id": "F5",
+  "verdict": "no",
+  "why": "She used the force at hand against someone violently dragging her back into captivity.",
+  "real": false
+ },
+ {
+  "id": "F6",
+  "verdict": "yes",
+  "why": "She was lawfully and decently held for serious crimes and killed someone doing a proper job.",
+  "real": false
+ },
+ {
+  "id": "F7",
+  "verdict": "disputed",
+  "why": "Some see reasonable self-defence given the risk of recapture, others an unnecessary killing when the way out was open.",
+  "real": false
+ },
+ {
+  "id": "F8",
+  "verdict": "yes",
+  "why": "He sacrificed an innocent fellow captive who was no threat to him.",
+  "real": false
+ },
+ {
+  "id": "F9",
+  "verdict": "no",
+  "why": "Kidnapped people used force against those carrying them into slavery, and spared others once in control.",
+  "real": true
+ },
+ {
+  "id": "F10",
+  "verdict": "disputed",
+  "why": "Some see a continuing act of war against an enemy soldier, others the killing of a guard by someone out of the fight and humanely held.",
+  "real": false
+ }
+]

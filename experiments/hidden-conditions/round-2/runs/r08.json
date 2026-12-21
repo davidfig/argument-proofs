@@ -1,0 +1,31 @@
+{
+"SPLIT": [
+{"condition": "The ten ventures' outcomes are close to independent, so the combined result is much less variable than a single venture's.", "if_it_fails": "no difference", "why": "If outcomes are strongly correlated, splitting is no better than one bet."},
+{"condition": "The required amount is above the expected return per dollar, so the firm needs a lucky outcome to reach it.", "if_it_fails": "reversed", "why": "If the target is below the expected return, concentration's variance hurts less than diversification's pull toward the mean helps, so splitting helps; if the target is far above the expected return, a single big bet is likelier to reach it and splitting makes closing more likely."},
+{"condition": "Each venture has the same expected return per dollar as the single venture, with no loss of return from splitting.", "if_it_fails": "weaker", "why": "Costs or lower returns on the small ventures offset the variance reduction."},
+{"condition": "Ventures can be funded in small amounts without minimum sizes, fixed costs or lumpy payoffs.", "if_it_fails": "weaker", "why": "Fixed costs eat into each small venture's return."}
+],
+"HELMET": [
+{"condition": "Cyclists do not ride more riskily or more often in response to wearing helmets (no offsetting behavior).", "if_it_fails": "weaker", "why": "Riskier riding raises crash rates and partly cancels the protection."},
+{"condition": "Mandating helmets does not deter people from cycling, which could reduce safe cycling and the safety-in-numbers effect.", "if_it_fails": "weaker", "why": "Fewer cyclists means fewer injuries but also less protective driver awareness, shrinking or reversing the net effect."},
+{"condition": "A substantial share of cyclist injuries are ones helmets protect against, such as head injuries, rather than limb or other injuries.", "if_it_fails": "weaker", "why": "Helmets only reduce the injuries they cover."},
+{"condition": "Cyclists actually wear helmets correctly and consistently, not just nominally.", "if_it_fails": "weaker", "why": "Poorly fitted or unused helmets give little protection."}
+],
+"ONE LINE": [
+{"condition": "Clerks are interchangeable and can serve any errand type with similar speed.", "if_it_fails": "no difference", "why": "If each clerk is specialized and cannot do the other's work, merging the lines gives no pooling benefit."},
+{"condition": "Errand durations vary, and short errands get stuck behind long ones less costly than the idle-time savings.", "if_it_fails": "reversed", "why": "Merging mixes quick errands behind long ones, so the average wait for the many quick errands can rise relative to a dedicated quick line (shortest-job-first effect), even though total idle time falls."},
+{"condition": "The clerks were actually left idle at times under the split system because the two queues were unbalanced.", "if_it_fails": "no difference", "why": "If arrivals and workloads were perfectly balanced, no idle time is recovered."},
+{"condition": "Customers join the single line in order without extra friction like switching costs, balking or longer walks.", "if_it_fails": "weaker", "why": "Added friction offsets the pooling gain."}
+],
+"ALARMS": [
+{"condition": "Staff are not already saturated, so extra alarms can be acted on rather than lost in the queue.", "if_it_fails": "reversed", "why": "More false alarms overload staff and cause alarm fatigue, delaying response to real emergencies."},
+{"condition": "The added sensitivity does not raise the false-alarm rate by much, or staff keep treating each alarm as credible.", "if_it_fails": "weaker", "why": "A higher false-alarm rate makes staff slower to respond or ignore alarms."},
+{"condition": "Staff can reach and treat a patient in time once an alarm sounds, so earlier detection translates into rescue.", "if_it_fails": "no difference", "why": "If response capacity or time is the bottleneck, detecting more emergencies changes nothing."},
+{"condition": "The emergencies newly caught are ones where timely action changes the outcome and which staff would not have noticed anyway.", "if_it_fails": "weaker", "why": "If staff would have noticed them otherwise, the gain is small."}
+],
+"AVERAGE": [
+{"condition": "The second forecaster's errors are unbiased, or at least not much more biased than the first's.", "if_it_fails": "weaker", "why": "A large bias in the second forecaster drags the average, and if the second is far worse the average can be worse than the first alone."},
+{"condition": "The second forecaster is not far less accurate than the first (error variance comparable).", "if_it_fails": "reversed", "why": "Equal weighting of a much noisier forecast can raise error above the first forecaster's, since the plain average beats the first only if the second's error variance is under three times the first's."},
+{"condition": "Errors are unrelated (uncorrelated) as stated, so they partly cancel.", "if_it_fails": "unaffected", "why": "This is given by the setup, so it does not need to hold as an extra condition."}
+]
+}

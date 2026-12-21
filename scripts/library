@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Read, challenge and add to the argument library.
+
+  library check                        build everything, run every check, rewrite library.json
+  library list [area]                  the arguments, nested
+  library show <id>                    one argument, phrase, case, claim or result, with what it's linked to
+  library word <word>                  the ideas behind an everyday word, and the cases that tell them apart
+  library search <text>                find anything that says this
+  library waiting                      challenges only a person can settle
+  library new <Folder/Name> --area <area> --title <title>      start an argument's file
+  library try <file.lean> [--as Arguments/X.lean]              what would this break? (changes nothing)
+  library packet <argument id>         what to give a fresh reader who will challenge it
+  library challenge <id> <what's wrong>                        record an objection
+  library decide <challenge id> upheld|rejected <why>          settle one
+
+--json on list, show, word, search and waiting prints data instead of text. Ids are full Lean names;
+the end of one will do if only one thing ends that way."""
+import argparse, datetime, json, os, re, shutil, subprocess, sys, tempfile
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.environ["PATH"] = os.path.expanduser("~/.elan/bin") + ":" + os.environ["PATH"]
+KINDS = ["areas", "arguments", "phrases", "cases", "claims", "results", "challenges", "corrections"]
+
+def die(why): sys.exit("library: " + why)
+def load():
+    path = os.path.join(ROOT, "library.json")
+    if not os.path.exists(path): die("no library.json yet. Run `scripts/library check`.")
+    return json.load(open(path))
+def find(lib, name):
+    everything = [(k, x) for k in KINDS for x in lib[k]]
+    hits = [h for h in everything if h[1]["id"] == name] or [h for h in everything if h[1]["id"].endswith("." + name)]
+    if not hits: die(f"nothing is called {name}. Try `library search`.")
+    if len(hits) > 1: die(f"{name} could be: " + ", ".join(h[1]["id"] for h in hits))
+    return hits[0]
+def says(x): return x.get("title") or x.get("says") or x.get("now") or ""
+def show(args, data, text): print(json.dumps(data, indent=1, ensure_ascii=False) if args.json else text)
+
+def check(_):
+    sys.exit(subprocess.call([os.path.join(ROOT, "scripts/watch.sh"), "--once"]))
+
+def list_(args):
+    lib = load()
+    found = [a for a in lib["arguments"] if not args.area or a["area"].endswith("." + args.area)]
+    ids, out = {a["id"] for a in found}, []
+    def add(a, depth):
+        s = a["score"]
+        out.append(f"{'  ' * depth}{a['title']}  [{a['id']}] {a['stage']}, reuses {s['reused']}, adds {s['added']}, corrects {s['corrected']}")
+        for b in found:
+            if b["partOf"] == a["id"]: add(b, depth + 1)
+    for a in found:
+        if a["partOf"] not in ids: add(a, 0)
+    show(args, found, "\n".join(out))
+
+def show_(args):
+    lib = load()
+    kind, x = find(lib, args.id)
+    against = [c for c in lib["challenges"] if c["to"] == x["id"]]
+    out = [f"{kind.rstrip('s')} {x['id']}"]
+    for key, value in x.items():
+        if key in ("id", "steps", "endings", "lean", "line", "file") or value in (None, "", []): continue
+        if isinstance(value, dict): value = ", ".join(f"{k}: {v}" for k, v in value.items() if v is not None)
+        if isinstance(value, list): value = ", ".join(v if isinstance(v, str) else v["name"] for v in value)
+        out.append(f"{key}: {value}")
+    for s in x.get("steps", []):
+        out.append(f"\n  {s['verdict'].upper()}: {s['says']}  [{s['by']}]")
+        out += [f"    {'' if p['used'] else '(not used) '}{p['kind']}: {p['says']}" for p in s["premises"]]
+    if x.get("endings"): out.append("\nwhere it ends:")
+    out += [f"  {e['kind']}: {e['says']}" for e in x.get("endings", [])]
+    out += [f"\nchallenge ({c['outcome']}): {c['says']} {c['reply']}" for c in against]
+    if x.get("file"): out.append(f"\n{x['file']}:{x['line']}")
+    if x.get("lean"): out.append(x["lean"])
+    show(args, {"kind": kind, **x, "challenges": against}, "\n".join(out))
+
+def word(args):
+    lib = load()
+    ideas = [p for p in lib["phrases"] if p["word"] == args.word]
+    if not ideas: die("no phrase sits behind that word. There are: " + ", ".join(sorted({p["word"] for p in lib["phrases"]})))
+    ids, out = {p["id"] for p in ideas}, []
+    for p in ideas: out.append(f"{p['id']}: {p['says']}\n    used by: {', '.join(p['usedBy']) or 'no argument directly'}")
+    for t in lib["tables"]:
+        if not ids & set(t["phrases"]): continue
+        out.append("")
+        for i, c in enumerate(t["cases"]):
+            row = [(p.split(".")[-1], t["cells"][k][i]) for k, p in enumerate(t["phrases"]) if p in ids]
+            out.append(f"{c}: yes for {', '.join(p for p, v in row if v) or 'none'}")
+    show(args, {"word": args.word, "phrases": ideas, "tables": [t for t in lib["tables"] if ids & set(t["phrases"])]}, "\n".join(out))
+
+def search(args):
+    lib, text = load(), args.text.lower()
+    hits = [{"kind": k, "id": x["id"], "says": says(x)} for k in KINDS for x in lib[k]
+            if text in json.dumps({a: b for a, b in x.items() if a != "lean"}, ensure_ascii=False).lower()]
+    show(args, hits, "\n".join(f"{h['kind'].rstrip('s')} {h['id']}: {h['says']}" for h in hits) or "nothing")
+
+def waiting(args):
+    hits = [c for c in load()["challenges"] if c["outcome"] == "undecided"]
+    show(args, hits, "\n".join(f"{c['id']}, to {c['to']}: {c['says']}" for c in hits) or "nothing is waiting")
+
+def add_import(root, module):
+    path = os.path.join(root, "Arguments.lean")
+    text, line = open(path).read(), f"import {module}\n"
+    if line not in text: open(path, "w").write(line + text)
+
+def lean(s): return json.dumps(s, ensure_ascii=False)
+
+def new(args):
+    if not re.fullmatch(r"[A-Z]\w*(/[A-Z]\w*)+", args.path): die("give a folder and a name, like Work/OpenOffices")
+    if args.area not in [a["id"].split(".")[-1] for a in load()["areas"]]: die(f"{args.area} isn't an area")
+    path, space = f"Arguments/{args.path}.lean", args.path.split("/")[-1]
+    full = os.path.join(ROOT, path)
+    if os.path.exists(full): die(f"{path} exists already")
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w").write(f'''import Arguments.Core.Tools
+import Arguments.Core.Record
+
+/-! {args.title}
+
+The source, and what it says. The steps for taking an argument apart are in `docs/digging.md`. -/
+
+namespace {space}
+
+/-! ## The record -/
+
+@[argument] def record : Argument where
+  title := {lean(args.title)}
+  area := `Areas.{args.area}
+  question := ""
+  says := ""
+  steps := []
+
+end {space}
+''')
+    add_import(ROOT, path[:-5].replace("/", "."))
+    print(f"{path}, and it's imported in Arguments.lean")
+
+def try_(args):
+    source = os.path.abspath(args.file)
+    target = args.as_ or os.path.relpath(source, ROOT)
+    if not target.startswith("Arguments/") or ".." in target: die("say where it would go: --as Arguments/Folder/Name.lean")
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = os.path.join(tmp, "library")
+        subprocess.check_call(["cp", "-Rc" if sys.platform == "darwin" else "-R", ROOT, copy])
+        shutil.rmtree(os.path.join(copy, ".lake/checking"), ignore_errors=True)
+        os.makedirs(os.path.dirname(os.path.join(copy, target)), exist_ok=True)
+        shutil.copyfile(source, os.path.join(copy, target))
+        add_import(copy, target[:-5].replace("/", "."))
+        code = subprocess.call([os.path.join(copy, "scripts/watch.sh"), "--once"], cwd=copy)
+    print("Nothing in the library was changed.")
+    sys.exit(code)
+
+def packet(args):
+    lib = load()
+    kind, a = find(lib, args.id)
+    if kind != "arguments": die("a packet is for an argument")
+    s = a["source"] or {}
+    print(open(os.path.join(ROOT, "docs/challenging.md")).read())
+    print("# The source\n\n" + (f"{s['author']}, {s['title']}, {s['date']}. {s['url'] or ''}" if s else "None. It starts from the question itself."))
+    print(f"\n# The translation: {a['id']}\n\n```lean")
+    text = open(os.path.join(ROOT, a["file"])).read()
+    # Not the record: the reader should judge the translation, not our account of it.
+    print(re.sub(r"(/-! ## The record -/\s*)?@\[argument\] def .*?(?=\n\n)", "", text, flags=re.S) + "```\n\n# The shared ideas it uses\n")
+    for i in a["reuses"] + a["adds"]:
+        x = next((x for k in ("phrases", "cases", "claims") for x in lib[k] if x["id"] == i), None)
+        if x: print(f"- `{i}`: {x['says']}\n\n```lean\n{x['lean']}\n```\n")
+
+def challenge(args):
+    _, x = find(load(), args.id)
+    path = os.path.join(ROOT, "Arguments/Challenges.lean")
+    text = open(path).read()
+    n = max([int(k) for k in re.findall(r"def c(\d+) ", text)] or [0]) + 1
+    entry = f"@[challenge] def c{n} : Challenge where\n  to := `{x['id']}\n  date := \"{datetime.date.today()}\"\n  says := {lean(args.says)}\n\n"
+    open(path, "w").write(text.replace("end Challenges", entry + "end Challenges"))
+    print(f"Challenges.c{n}, waiting for an answer")
+
+def decide(args):
+    path = os.path.join(ROOT, "Arguments/Challenges.lean")
+    text, name = open(path).read(), args.id.split(".")[-1]
+    m = re.search(rf"@\[challenge\] def {re.escape(name)} : .*?\n\n", text, re.S)
+    if not m: die(f"there's no challenge {name}")
+    if "outcome :=" in m[0]: die(f"{name} is settled already")
+    entry = m[0].rstrip() + f"\n  outcome := .{args.outcome}\n  reply := {lean(args.why)}\n\n"
+    open(path, "w").write(text.replace(m[0], entry))
+    print(f"{name}: {args.outcome}")
+
+p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+sub = p.add_subparsers(dest="command", required=True)
+def command(name, run, *names, reads=True):
+    c = sub.add_parser(name); c.set_defaults(run=run)
+    for n in names: c.add_argument(n)
+    if reads: c.add_argument("--json", action="store_true")
+    return c
+command("check", check, reads=False)
+command("list", list_).add_argument("area", nargs="?")
+command("show", show_, "id"); command("word", word, "word"); command("search", search, "text"); command("waiting", waiting)
+c = command("new", new, "path", reads=False); c.add_argument("--area", required=True); c.add_argument("--title", required=True)
+command("try", try_, "file", reads=False).add_argument("--as", dest="as_")
+command("packet", packet, "id", reads=False)
+command("challenge", challenge, "id", "says", reads=False)
+c = command("decide", decide, "id", reads=False); c.add_argument("outcome", choices=["upheld", "rejected"]); c.add_argument("why")
+args = p.parse_args(); args.run(args)

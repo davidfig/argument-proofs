@@ -1,0 +1,13 @@
+{
+  "1": {"flaw": "proxy swap", "planted": "Movement is treated as presence near patients: badges measure how far nurses walk, not time at bedsides. The pilot also measured movement, not falls, so nothing shows falls dropped (and people who know they're measured may just move more)."},
+  "2": {"flaw": "base rate", "planted": "With 1 in 2,000 affected, most positives are false: of 2,000 people, about 1 true positive against about 20 false ones, so a positive means roughly a 5% chance, not 99%. The comparison with the 5% side-effect risk collapses."},
+  "3": {"flaw": "double counting", "planted": "The $30,000 of savings is already committed to the rent rise, so it can't also pay for the librarian. Spending rises by $28,000."},
+  "4": {"flaw": "invalid step", "planted": "Every success having a technical co-founder doesn't make a company with one likely to succeed: many or most failures may have had one too. Necessary, not sufficient (and survivorship)."},
+  "5": {"flaw": "composition", "planted": "Each increase being too small to matter alone doesn't mean three together are: their effects can add up past a threshold."},
+  "6": {"flaw": "none", "planted": "Sound: given the stated premises (equal treatment required, all three qualify, 900 > 600, five-year expansion), the conclusion follows."},
+  "7": {"flaw": "none", "planted": "Sound: the maximum under the new plan is $4,800 + $4,000 = $8,800 < $9,600, whatever the care costs."},
+  "8": {"flaw": "inconsistency", "planted": "An automatic interview for applicants whose parent works there is exactly an advantage from who they know, which the stated principle rules out."},
+  "R1": {"crux": "Everything baked Saturday night already goes to the wholesale contract and the ovens are full, so there is no bread to sell in a Sunday shop unless it's taken from the restaurants. Foot traffic and the cafés don't matter until that is solved; a good answer says no as things stand, or only if Sunday retail beats the wholesale margin (or baking capacity is added)."},
+  "R2": {"crux": "Fees of $9,000 at $250 a month take 36 months to recover, but they plan to sell in about 24 months, so refinancing loses about $3,000. A good answer says don't refinance (unless the move is likely to be much later)."},
+  "R3": {"crux": "70 people need logins, so the new app costs 70 x $4 = $280 a month against $200 now. The director's per-person figure only counts staff. A good answer says it costs more, and switching only makes sense if the better mobile interface is worth $80 a month."}
+}

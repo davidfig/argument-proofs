@@ -1,0 +1,32 @@
+{
+"LATE FEE": [
+{"condition": "Parents treat the fee as a penalty with moral weight rather than as a price they can pay to buy extra time.", "if_it_fails": "reversed", "why": "A small price removes guilt, so lateness becomes a purchasable service and late pickups can rise."},
+{"condition": "The fee is large enough that parents prefer paying less to gaining the extra minutes.", "if_it_fails": "no difference", "why": "If the cost is trivial compared with the value of the time, behavior does not change."},
+{"condition": "Parents know about the fee and the daycare actually charges it consistently.", "if_it_fails": "no difference", "why": "An unknown or unenforced fee creates no incentive."},
+{"condition": "Lateness is something parents can control rather than driven by unavoidable delays like traffic or work.", "if_it_fails": "weaker", "why": "Only controllable lateness responds to incentives."}
+],
+"BATCH TEST": [
+{"condition": "Infection prevalence is low enough that most pools of ten test negative.", "if_it_fails": "reversed", "why": "When many pools are positive, the ten retests plus the pool test exceed one test per person."},
+{"condition": "A positive pool is retested only as individuals, and negatives are not retested.", "if_it_fails": "weaker", "why": "Extra confirmatory testing eats into the savings."},
+{"condition": "The test still detects a single positive sample after mixing with nine negatives.", "if_it_fails": "unaffected", "why": "Dilution hurts accuracy but not the number of tests used, so the count claim holds."},
+{"condition": "Infections are not so evenly spread that almost every pool contains a case.", "if_it_fails": "weaker", "why": "Even spread across pools raises the share of positive pools; clustering would help instead."}
+],
+"BOUNTY": [
+{"condition": "Residents cannot profit by breeding or importing rats to collect the payment.", "if_it_fails": "reversed", "why": "Farming rats for the bounty can increase the total rat population."},
+{"condition": "Rats killed under the program are a large enough share of the population to outpace natural reproduction.", "if_it_fails": "no difference", "why": "Surviving rats breed back to the carrying capacity of the food supply."},
+{"condition": "The program continues long enough and is not cancelled once the breeders discover it is payable.", "if_it_fails": "reversed", "why": "Ending the payment makes breeders release their stock, leaving more rats than before."},
+{"condition": "Payment goes only for genuine local rats, with verification against fraud.", "if_it_fails": "weaker", "why": "Paying for fake or imported proof spends money without removing city rats."}
+],
+"STAY IN": [
+{"condition": "The typical (compounded, geometric) yearly return is positive, meaning the large gain outweighs the smaller loss when multiplied together.", "if_it_fails": "reversed", "why": "With a positive average but negative compounded growth, the chance of being ahead shrinks with more years even though the average is a gain."},
+{"condition": "Each year's outcome is independent of previous years.", "if_it_fails": "weaker", "why": "Persistence or mean reversion changes how quickly the odds improve, though the direction may persist."},
+{"condition": "Coming out ahead means finishing above the starting amount, without needing to beat inflation or fees.", "if_it_fails": "weaker", "why": "A higher threshold means more years are needed to clear it, and fees drag the compounded growth."},
+{"condition": "The saver does not need to withdraw during a down stretch and is never wiped out.", "if_it_fails": "weaker", "why": "Forced withdrawals lock in losses and break the staying-in logic."}
+],
+"SCORES": [
+{"condition": "Surgeons do not avoid operating on sicker, high-risk patients to protect their published rates.", "if_it_fails": "reversed", "why": "Turning away the sickest patients leaves them without surgery, so more of them die."},
+{"condition": "Death rates are risk-adjusted so that surgeons treating difficult cases are not unfairly penalized.", "if_it_fails": "reversed", "why": "Unadjusted rates reward selection of easy cases, which encourages cherry-picking."},
+{"condition": "Patients and referring doctors actually use the rates to choose surgeons, or surgeons genuinely change their practice.", "if_it_fails": "no difference", "why": "Without a choice or improvement mechanism, publication changes nothing."},
+{"condition": "Case volumes are large enough that the rates reflect skill rather than chance.", "if_it_fails": "weaker", "why": "Noisy rates misdirect patients and reward luck, diluting the benefit."}
+]
+}

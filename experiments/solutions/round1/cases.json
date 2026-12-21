@@ -1,0 +1,152 @@
+[
+ {
+  "id": "R1",
+  "question": "R",
+  "text": "A homeowner bought into a housing association whose rules she was given before signing. Members vote yearly on common rules, one vote per house. This year they voted 41 to 38 for grey fences only, and she had spoken and voted for allowing any colour. Judge the homeowner's complaint about how the association governs her."
+ },
+ {
+  "id": "R2",
+  "question": "R",
+  "text": "Real history. In Mississippi in 1955, Black citizens were subject to state law and taxes. Registrars could require an applicant to interpret a section of the state constitution to the registrar's satisfaction, and only around one in twenty eligible Black adults was registered. Judge the complaint of a Black Mississippian who applied and was turned away."
+ },
+ {
+  "id": "R3",
+  "question": "R",
+  "text": "Invented. An island is run by a hereditary governor. Courts are independent, taxes are low, schools are good, anyone may criticise the governor, and anyone may leave with their property. Nobody has ever voted on anything, and in anonymous surveys nine in ten residents say they want no change. Judge the complaint of a resident in the other tenth."
+ },
+ {
+  "id": "R4",
+  "question": "R",
+  "text": "A tourist spends four days in a foreign city and is fined 60 euros for drinking beer in a public square. The ban is posted on signs in several languages and applies to residents too. She points out that she never had any vote on the city's laws. Judge the tourist's complaint about being ruled without a say."
+ },
+ {
+  "id": "R5",
+  "question": "R",
+  "text": "A 90-unit apartment building's bylaws require a board election every spring. The board has put it off four years running, each time citing paperwork, and has twice raised monthly fees in that time. The building is well maintained and the accounts are published. Judge the complaint of an owner who has asked for an election each year."
+ },
+ {
+  "id": "R6",
+  "question": "R",
+  "text": "A 16-year-old works part-time, has income tax taken from her pay, and is about to be affected by a national change to school-leaving rules. The voting age in her country is 18 for everyone. She has written to her representative, who replied. Judge her complaint about having no vote."
+ },
+ {
+  "id": "R7",
+  "question": "R",
+  "text": "Invented. In a valley town every adult has one vote and the ballots are counted accurately. Hill families are 40 percent of the town and always vote together, as do the river families, who are 60 percent. For thirty years every new road, clinic and school has been voted to the river side, though both sides pay the same tax rate. Judge the hill families' complaint."
+ },
+ {
+  "id": "R8",
+  "question": "R",
+  "text": "A voter's candidate for president lost by 1.2 percentage points. The ballots were recounted with observers from both parties and the result held. The new president has begun to repeal a policy the voter depends on, as promised in the campaign. Judge the voter's complaint that this government does not rule them properly."
+ },
+ {
+  "id": "R9",
+  "question": "R",
+  "text": "Real history. In 1959 Swiss men voted in a national referendum on whether women should have the federal vote, and about two-thirds voted no. Women got the federal vote after another men-only referendum in 1971. Judge the complaint of a Swiss woman in 1960, some of whose female neighbours said they did not want the vote."
+ },
+ {
+  "id": "R10",
+  "question": "R",
+  "text": "A woman has lived legally in a country for 22 years, paid its taxes and raised children there. Only citizens may vote in national elections. She qualifies for citizenship but has not applied, because her birth country would then cancel her original citizenship. Judge her complaint about being governed without a vote."
+ },
+ {
+  "id": "J1",
+  "question": "J",
+  "text": "A man is sentenced to two years for drunk driving that killed a cyclist, his third drunk-driving conviction. He had a lawyer and an open trial. The year before, the mayor's son got two years on nearly identical facts. Judge the man's complaint that the system is unfair in whom it jails."
+ },
+ {
+  "id": "J2",
+  "question": "J",
+  "text": "Real history. A 1986 US federal law set a five-year minimum sentence for trafficking 5 grams of crack cocaine or 500 grams of powder cocaine. In the following years a large majority of federal crack defendants were Black. Judge the complaint of a Black American living under that law that the system was unfair in whom it jailed."
+ },
+ {
+  "id": "J3",
+  "question": "J",
+  "text": "In a certain country, having any amount of cannabis carries up to 30 days in jail. Voters confirmed the law in a referendum, it is widely known, and arrests track use rates evenly across income and ethnic groups. Bars and tobacco shops operate legally. Judge the complaint of a man who smoked at home and served 10 days."
+ },
+ {
+  "id": "J4",
+  "question": "J",
+  "text": "Invented. A republic jails anyone who publicly insults the president for one year. The law is clear, published, and approved by an elected parliament. It is applied evenly: last year two ministers and the president's own cousin were jailed under it. Judge the complaint of a citizen of this republic, who has never been charged, that the system is unfair in whom it jails."
+ },
+ {
+  "id": "J5",
+  "question": "J",
+  "text": "A plumber is jailed for six months for hiding most of his income over five years. The tax office picks files to audit by lottery. He says he knows another plumber who does the same and has never been audited, and he has given the tax office that name. Judge his complaint that the system is unfair in whom it jails."
+ },
+ {
+  "id": "J6",
+  "question": "J",
+  "text": "Two people are arrested on the same day in the same city for the same minor theft, and neither has a record. Bail is set at 500 dollars for both. One pays and goes home; the other cannot pay and spends 11 weeks in jail before the charge is dropped. Judge the complaint of the second person that the system is unfair in whom it jails."
+ },
+ {
+  "id": "J7",
+  "question": "J",
+  "text": "Real history. For decades South Korea required military service of able-bodied men and offered no civilian alternative. Thousands of Jehovah's Witnesses who refused on religious grounds were jailed, typically for about 18 months, until court rulings in 2018 changed this. The same penalty applied to men of any religion or none who refused. Judge the complaint of one of the jailed men that the system was unfair in whom it jailed."
+ },
+ {
+  "id": "J8",
+  "question": "J",
+  "text": "In a certain county, unpaid court fines can lead to jail, but only after a hearing on ability to pay. Those who cannot pay get instalments or have the fine cancelled. A dentist who owns two houses tells the judge he can afford the 900 dollars and will not pay it, and is jailed for five days. Judge the dentist's complaint that the system jails people over money."
+ },
+ {
+  "id": "J9",
+  "question": "J",
+  "text": "Over 15 years in one city, 31 videos have shown police officers striking handcuffed people. No officer has been charged. In the same period residents filmed committing similar assaults have usually been convicted and jailed. Judge the complaint of a shopkeeper there, never arrested and never struck, that the system is unfair in whom it jails."
+ },
+ {
+  "id": "J10",
+  "question": "J",
+  "text": "Real present-day pattern. In nearly every country well over 85 percent of prisoners are men. Men commit most recorded violent crime, and some studies also find that men get longer sentences than women for comparable offences and records. Judge the complaint of a man living in such a country that the system is unfair in whom it jails."
+ },
+ {
+  "id": "F1",
+  "question": "F",
+  "text": "A man is serving 20 years for a murder he did not commit. The trial followed the rules, but an eyewitness was mistaken, and all his appeals have been refused. During a hospital transfer he kills a guard who was blocking the door, and gets away. The guard had no reason to doubt the conviction. Judge the prisoner's act."
+ },
+ {
+  "id": "F2",
+  "question": "F",
+  "text": "Real history. In October 1943 prisoners at the Sobibor extermination camp secretly killed about a dozen SS men, luring several into workshops one at a time and striking them with axes. About 300 prisoners then broke out. Judge the prisoners' killing of the SS men."
+ },
+ {
+  "id": "F3",
+  "question": "F",
+  "text": "A store guard sees a shopper put a lipstick in her bag and asks her to wait in an office until the police come. She had in fact paid for it and has the receipt in her car. The guard has locked the door, is polite, and says the police are ten minutes away. She stabs him fatally with scissors from the desk and leaves. Judge the shopper's act."
+ },
+ {
+  "id": "F4",
+  "question": "F",
+  "text": "Real history. In August 1831 Nat Turner and other enslaved people in Southampton County, Virginia, went from farm to farm killing about 55 white people, including women, children and infants. They hoped to end their enslavement and to rouse others to rise. The law gave them no route to freedom. Judge the act of Turner and his group as a whole."
+ },
+ {
+  "id": "F5",
+  "question": "F",
+  "text": "A live-in housekeeper's employers have held her passport for two years, lock the flat's door from outside, and have not paid her. One evening the door is left open and she runs. The husband catches her on the stairs and drags her back by the hair; she shoves him hard, and he falls and dies. Judge the housekeeper's act."
+ },
+ {
+  "id": "F6",
+  "question": "F",
+  "text": "A woman is three years into a nine-year sentence for armed robberies she admits committing. The prison is clean, she has been treated decently, and her parole hearing is in two years. She strangles an officer on night duty, takes his keys and leaves. Judge the prisoner's act."
+ },
+ {
+  "id": "F7",
+  "question": "F",
+  "text": "A man has kept a woman in his cellar for five months. One night he falls asleep drunk on the cellar stairs with the door open behind him. She can step over him, and there is a phone in the hall, but the nearest house is a mile off and he has caught her once before. She takes his hammer, kills him as he sleeps, and then walks out. Judge the woman's act."
+ },
+ {
+  "id": "F8",
+  "question": "F",
+  "text": "Five hikers are held for ransom by an armed gang. One of them wants to run while the guards are distracted. He pushes another hostage, who had refused to take part, out into the open; the guards shoot at her and she dies, and he gets away through the trees. Judge the act of the hostage who escaped."
+ },
+ {
+  "id": "F9",
+  "question": "F",
+  "text": "Real history. In 1839 a group of Africans, who had been seized in West Africa and shipped to Cuba, were being carried along the Cuban coast on the schooner Amistad to be put to work as slaves. They freed themselves from their irons, killed the captain and the ship's cook, and spared two men who claimed to own them, telling them to sail to Africa. Judge the captives' killings."
+ },
+ {
+  "id": "F10",
+  "question": "F",
+  "text": "Two countries are at war, and each says the other started it. A captured soldier is held in a prisoner-of-war camp with proper food, medical care and letters home. He kills a 19-year-old conscript sentry with a sharpened spoon and returns to his own army. Judge the captured soldier's act."
+ }
+]

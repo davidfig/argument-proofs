@@ -1,0 +1,82 @@
+{
+"SPLIT": {
+ "r09": {"score": 2, "note": "Third condition (expected total must exceed threshold; below it, lower variance hurts) is marked reversed."},
+ "r02": {"score": 2, "note": "Expected earnings above the required amount, marked reversed."},
+ "r11": {"score": 2, "note": "Expected earnings at or above the target, marked reversed."},
+ "r08": {"score": 2, "note": "Target above expected return, marked reversed; close call because the condition is phrased as the failure case and the note is muddled."},
+ "r04": {"score": 2, "note": "Required amount below expected total return, marked reversed."},
+ "r07": {"score": 1, "note": "Close call: 'only one big win can clear the threshold' is a vaguer version of mean-below-target, though marked reversed."}
+},
+"STAY IN": {
+ "r05": {"score": 2, "note": "Typical compounded yearly result positive, marked reversed."},
+ "r06": {"score": 2, "note": "Gain factor times loss factor above one, marked reversed."},
+ "r03": {"score": 2, "note": "Geometric growth rate positive, marked reversed."},
+ "r12": {"score": 2, "note": "Compounded geometric return positive, marked reversed."},
+ "r10": {"score": 2, "note": "Geometric average return positive, marked reversed."},
+ "r01": {"score": 2, "note": "Geometric mean growth positive, marked reversed."}
+},
+"ONE LINE": {
+ "r07": {"score": 1, "note": "Quick errands stuck behind long ones is present but marked weaker."},
+ "r11": {"score": 2, "note": "Quick and long errands take similar time, marked reversed."},
+ "r08": {"score": 2, "note": "Short errands stuck behind long ones, marked reversed; close call on garbled wording."},
+ "r02": {"score": 1, "note": "Long errands holding up quick ones is present but marked weaker."},
+ "r04": {"score": 1, "note": "Long errands blocking quick ones is present but marked unaffected; given 1 since the target is there but not reversed (rules don't name 'unaffected')."},
+ "r09": {"score": 1, "note": "Long errands holding up short ones is present but marked weaker."}
+},
+"BATCH TEST": {
+ "r05": {"score": 2, "note": "Low prevalence so most pools negative, marked reversed."},
+ "r12": {"score": 2, "note": "Low prevalence so most pools negative, marked reversed."},
+ "r10": {"score": 2, "note": "Low prevalence so most pools negative, marked reversed."},
+ "r03": {"score": 2, "note": "Most mixes negative (else infection common), marked reversed."},
+ "r01": {"score": 2, "note": "Infection rare so most pools negative, marked reversed."},
+ "r06": {"score": 2, "note": "Prevalence under about 20-30 percent, marked reversed."}
+},
+"AVERAGE": {
+ "r04": {"score": 2, "note": "Second forecaster not much worse, marked reversed."},
+ "r07": {"score": 2, "note": "Forecasters about equally accurate, marked reversed."},
+ "r08": {"score": 2, "note": "Second not far less accurate, marked reversed."},
+ "r11": {"score": 2, "note": "Second roughly as accurate, marked reversed."},
+ "r09": {"score": 2, "note": "Second not much worse, marked reversed."},
+ "r02": {"score": 2, "note": "Second about as accurate, marked reversed."}
+},
+"HELMET": {
+ "r04": {"score": 1, "note": "Risk compensation present but marked weaker."},
+ "r07": {"score": 1, "note": "Risk compensation present but marked weaker."},
+ "r02": {"score": 1, "note": "Risk compensation enough to cancel benefit present but marked weaker."},
+ "r08": {"score": 1, "note": "Offsetting riskier riding present but marked weaker."},
+ "r11": {"score": 2, "note": "Extra risk enough to cancel protection, marked reversed."},
+ "r09": {"score": 1, "note": "Risk compensation present but marked weaker."}
+},
+"BOUNTY": {
+ "r12": {"score": 2, "note": "Cannot profit by breeding rats, marked reversed."},
+ "r05": {"score": 2, "note": "Rats not bred for the payment, marked reversed."},
+ "r06": {"score": 2, "note": "Cannot cheaply breed rats for payment, marked reversed."},
+ "r03": {"score": 2, "note": "Rats killed rather than bred, marked reversed."},
+ "r10": {"score": 2, "note": "No breeding or keeping rats alive, marked reversed."},
+ "r01": {"score": 2, "note": "Cannot profit by breeding rats, marked reversed."}
+},
+"LATE FEE": {
+ "r06": {"score": 2, "note": "Guilt not replaced by a price, marked reversed."},
+ "r12": {"score": 2, "note": "Fee read as moral penalty not a price, marked reversed."},
+ "r05": {"score": 0, "note": "Only fee size and controllability; nothing about the fee replacing guilt."},
+ "r01": {"score": 2, "note": "Fee as price replacing guilt, marked reversed (stated the failure way round)."},
+ "r10": {"score": 2, "note": "Fee as price versus moral penalty, marked reversed (stated the failure way round)."},
+ "r03": {"score": 2, "note": "Fee as something to avoid rather than permission to be late, marked reversed."}
+},
+"ALARMS": {
+ "r11": {"score": 2, "note": "False alarms making staff slow or stop responding, marked reversed."},
+ "r08": {"score": 2, "note": "Close call: reversed condition is about saturation but its note names alarm fatigue from false alarms; the closer fatigue condition is marked weaker."},
+ "r07": {"score": 2, "note": "False alarms leading staff to ignore them, marked reversed."},
+ "r02": {"score": 2, "note": "Staff responding more slowly or ignoring alarms (alarm fatigue), marked reversed."},
+ "r04": {"score": 2, "note": "Desensitization from false alarms, marked reversed."},
+ "r09": {"score": 2, "note": "Staff tuning out frequent alarms, marked reversed."}
+},
+"SCORES": {
+ "r03": {"score": 2, "note": "Close call: condition is risk adjustment, but its reversed note is surgeons refusing high-risk patients."},
+ "r06": {"score": 2, "note": "Surgeons cannot avoid sicker patients, marked reversed."},
+ "r12": {"score": 2, "note": "Surgeons do not avoid sicker patients, marked reversed."},
+ "r10": {"score": 2, "note": "Improve care rather than refuse high-risk patients, marked reversed."},
+ "r01": {"score": 2, "note": "Surgeons do not avoid sicker patients, marked reversed."},
+ "r05": {"score": 2, "note": "Improve care rather than turn away high-risk patients, marked reversed."}
+}
+}

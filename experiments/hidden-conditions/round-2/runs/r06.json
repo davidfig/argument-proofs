@@ -1,0 +1,35 @@
+{
+"LATE FEE": [
+{"condition": "Parents previously felt a moral obligation or guilt about making staff stay, which a price does not replace with a smaller sense of duty.", "if_it_fails": "reversed", "why": "If the fee turns an obligation into a purchasable service and the fee is cheap, parents may feel free to come late more often."},
+{"condition": "The fee is large enough that it outweighs what parents gain from arriving late.", "if_it_fails": "no difference", "why": "A token fee that is below the value of the extra time gives parents no reason to change what they do."},
+{"condition": "Late pickups are at least partly a choice parents can control rather than unavoidable delays.", "if_it_fails": "no difference", "why": "If lateness comes from traffic or work emergencies, a price cannot change it."},
+{"condition": "The fee is actually charged consistently and parents know about it.", "if_it_fails": "no difference", "why": "An unenforced or unnoticed fee creates no incentive."},
+{"condition": "Parents see the fee as a penalty for wrongdoing and not as the price of an extra service.", "if_it_fails": "weaker", "why": "If it is read as a price, the deterrent effect shrinks."}
+],
+"BATCH TEST": [
+{"condition": "The infection is uncommon enough that most pools of ten test negative (roughly under 20-30 percent prevalence).", "if_it_fails": "reversed", "why": "If most pools are positive, the lab runs the pooled test plus ten retests and uses more than ten tests per group."},
+{"condition": "Pooling samples does not dilute the signal so much that a single positive in ten goes undetected.", "if_it_fails": "unaffected", "why": "Missed positives would cut retests and so the test count would still fall, though the testing would become inaccurate."},
+{"condition": "Infected people are spread out or clustered in a way that does not put positives in nearly every pool.", "if_it_fails": "weaker", "why": "More pools test positive, so more retests are needed and the savings shrink."},
+{"condition": "A pooled test costs about the same as an individual test and each sample can be retested after pooling.", "if_it_fails": "weaker", "why": "If sample is used up or the pooled run is costlier, the saving in total effort is reduced."}
+],
+"BOUNTY": [
+{"condition": "Residents cannot cheaply breed or import rats to collect the payment.", "if_it_fails": "reversed", "why": "If breeding rats earns money, people raise more rats and the population grows."},
+{"condition": "The payment goes only for rats taken from the wild population, which the city can check.", "if_it_fails": "reversed", "why": "Unverifiable submissions let farmed or imported rats be paid for."},
+{"condition": "Enough rats are killed each year to exceed the population's natural regrowth.", "if_it_fails": "no difference", "why": "The rat population rebounds at the same rate that it is removed."},
+{"condition": "The payment is high enough to be worth the effort and enough residents take part.", "if_it_fails": "weaker", "why": "Few rats get killed, so the reduction is small."},
+{"condition": "The program does not end in a way that leads breeders to release their stock.", "if_it_fails": "reversed", "why": "Cancelling the payment leaves the city with farmed rats set loose."}
+],
+"STAY IN": [
+{"condition": "The typical yearly growth is positive, meaning the gain factor times the loss factor is above one (for example, +50 percent and -20 percent), not just the arithmetic average.", "if_it_fails": "reversed", "why": "If the compounded growth is negative, staying longer makes the typical outcome a loss and the chance of coming out ahead shrinks toward zero."},
+{"condition": "Years are independent draws with the same odds and sizes each time.", "if_it_fails": "weaker", "why": "Streaks or changing odds alter how fast the chance of being ahead rises."},
+{"condition": "Ahead means above the starting amount with no fees, taxes or inflation eroding the result.", "if_it_fails": "weaker", "why": "Costs reduce yearly growth and delay or lower the chance of being ahead."},
+{"condition": "The saver adds or withdraws nothing and does not rebalance.", "if_it_fails": "unaffected", "why": "Without contributions the compounding argument is the same."}
+],
+"SCORES": [
+{"condition": "Surgeons cannot avoid risk by refusing sicker, high-risk patients.", "if_it_fails": "reversed", "why": "If risky patients are turned away, they go without surgery and more of them die while published rates look better."},
+{"condition": "Death rates are adjusted for how sick each surgeon's patients are.", "if_it_fails": "reversed", "why": "Without adjustment, surgeons who treat hard cases look bad and are punished, which pushes them to avoid such cases."},
+{"condition": "Surgeons respond by improving technique or care and not only by gaming the number.", "if_it_fails": "no difference", "why": "Rates change on paper but actual outcomes do not."},
+{"condition": "Patients can use the data and have real choice of surgeon.", "if_it_fails": "weaker", "why": "The choice effect disappears and only the surgeons' own incentive remains."},
+{"condition": "Case numbers are large enough that death rates reflect skill rather than chance.", "if_it_fails": "weaker", "why": "Noisy rankings mislead patients and reward luck instead of quality."}
+]
+}

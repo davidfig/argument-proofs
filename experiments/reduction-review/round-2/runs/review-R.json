@@ -1,0 +1,32 @@
+{"arguments": [
+{"id": 1, "verdict": "flawed", "flaws": [
+{"label": "Presence redefined as movement", "explanation": "'Presence' first means a nurse being nearby but then means distance walked, and a nurse can walk more while spending less time near patients at risk."},
+{"label": "Falls never measured", "explanation": "The pilot reports only movement, so nothing shows that badges reduced falls or that the pay-for-itself claim holds, since a £40 badge must actually prevent falls to save anything."},
+{"label": "Uncontrolled pilot of a gameable measure", "explanation": "A before-and-after comparison on one ward cannot show the badges caused the extra movement rather than other changes, or that the movement was useful and not a response to being tracked."}
+]},
+{"id": 2, "verdict": "flawed", "flaws": [
+{"label": "Base rate neglect", "explanation": "With a prevalence of 1 in 2,000, a positive result means only about a 4.7% chance of having the condition, not 99%."},
+{"label": "Drug benefit not established", "explanation": "Nothing says how much the drug reduces the risk or how severe its side effects are, so treatment is not justified even by the stated risks without weighing those."}
+]},
+{"id": 3, "verdict": "flawed", "flaws": [
+{"label": "Savings counted twice", "explanation": "The $30,000 saving is already committed to the rent rise, so the $28,000 post would put spending $28,000 over flat."}
+]},
+{"id": 4, "verdict": "flawed", "flaws": [
+{"label": "Reversed conditional", "explanation": "That all big successes had a technical co-founder does not show that companies with a technical co-founder are likely to be big successes."},
+{"label": "Only winners examined", "explanation": "Without knowing how many unsuccessful companies also had technical co-founders, we cannot tell whether the trait raises the odds at all."}
+]},
+{"id": 5, "verdict": "flawed", "flaws": [
+{"label": "Effects assumed not to add up", "explanation": "Increases too small to matter one at a time can together cross the threshold at which businesses leave, and the history cited never tested them combined."}
+]},
+{"id": 6, "verdict": "sound", "flaws": []},
+{"id": 7, "verdict": "sound", "flaws": []},
+{"id": 8, "verdict": "flawed", "flaws": [
+{"label": "Contradicts its own fairness standard", "explanation": "Automatic interviews for employees' children give an advantage based on who applicants know and judge them by a different criterion, whatever scoring happens afterwards."},
+{"label": "Familiarity assumed to be merit", "explanation": "Having a parent at the company does not show that an applicant understands its culture, and if that understanding matters it should be assessed for everyone."}
+]}
+],
+"recommendations": [
+{"id": "R1", "recommendation": "Don't open on Sundays under the current setup; first find a profitable source of Sunday stock (spare daytime oven time, a renegotiated wholesale order, more capacity or non-oven goods), then cost it and run a time-limited trial.", "reasons": ["All of Saturday night's baking, which is Sunday's bread, already goes to the wholesale contract and the ovens are full.", "Sunday staff would cost about $900 instead of $600, and the margin on sales is unknown.", "Higher street foot traffic and busy cafés do not show how much a bakery would sell."]},
+{"id": "R2", "recommendation": "Don't refinance on these terms if you expect to sell in about two years.", "reasons": ["Two years of $250 savings is $6,000, less than the $9,000 in fees.", "Simple break-even takes 36 months, and a new loan may also pay down principal more slowly.", "Your friend's result depends on her loan and plans, not yours."]},
+{"id": "R3", "recommendation": "Don't switch on cost grounds; stay with the current app unless the better mobile interface is worth about $960 a year to you.", "reasons": ["With all 70 users needing logins, the new app costs $280 a month against $200.", "The current app's real cost is about $2.86 per user, not $20, because volunteers were left out."]}
+]}

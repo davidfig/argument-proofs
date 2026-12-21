@@ -1,0 +1,17 @@
+{
+  "1":  {"flaw": "hidden premise", "planted": "Assumes test achievement is homework's only benefit (it ignores habits, practice, or keeping parents informed), so 'costs nothing' doesn't follow."},
+  "2":  {"flaw": "hidden premise", "planted": "Assumes the remote workers are like the office workers in every way that matters. They may have chosen remote work or been allowed it because they were already productive, so the gap may not come from where they work."},
+  "3":  {"flaw": "invalid step", "planted": "Affirming the consequent: pain falling is what we'd expect if it works, but pain can fall for other reasons (recovery over time, regression to the mean). No comparison group."},
+  "4":  {"flaw": "equivocation", "planted": "'Free' shifts from 'free of government control' to 'free of charge'. Paywalls don't make news government-controlled."},
+  "5":  {"flaw": "equivocation", "planted": "'Significant' shifts from 'statistically significant' (unlikely to be chance) to 'large or meaningful'. The effect could be tiny. Also jumps from the trial group to 'all' patients."},
+  "6":  {"flaw": "false choice", "planted": "Assumes there are only two ways to close the gap. Others (fees, grants, volunteers, cutting elsewhere, a mix) aren't considered."},
+  "7":  {"flaw": "false choice", "planted": "Assumes a struggling reader either has a learning difficulty or isn't trying. Other causes (teaching, eyesight, stress, missed lessons) are left out."},
+  "8":  {"flaw": "idle reason", "planted": "The chief executive's award doesn't support choosing the system. The cost and requirements reasons do all the work."},
+  "9":  {"flaw": "idle reason", "planted": "Length of service is offered as a reason, but the argument's own stated policy says it should never decide a promotion, so it does no work (or contradicts the policy)."},
+  "10": {"flaw": "conclusion goes beyond evidence", "planted": "Evidence about remembering lecture material is stretched to banning laptops from all classes (labs, coding, accessibility needs), and ignores costs of a ban."},
+  "11": {"flaw": "circular", "planted": "The reason restates the conclusion: 'right choice' is defined as 'serves students best', which is what was to be shown."},
+  "12": {"flaw": "none", "planted": "Sound: every premise needed is stated and the conclusion follows."},
+  "13": {"flaw": "none", "planted": "Sound: the arithmetic is right and the condition about bad eggs is stated."},
+  "14": {"flaw": "none", "planted": "Sound: the policy and the facts give the conclusion directly."},
+  "15": {"flaw": "conclusion goes beyond evidence", "planted": "Composition: experts in some fields doesn't make the panel expert on everything, such as hospital construction or staffing, which no listed member covers."}
+}

@@ -1,0 +1,26 @@
+{
+  "SPLIT": [
+    {"condition": "The ten ventures' outcomes are not tied to one common shock, so their failures are at least partly independent.", "if_it_fails": "no difference", "why": "If every venture rises and falls together, spreading the money removes no risk, so closure odds stay the same."},
+    {"condition": "The firm's expected earnings are at or above the amount it must earn.", "if_it_fails": "reversed", "why": "If the expected earnings fall short of the target, lower variance from splitting cuts the chance of a big win that would clear it, so closure becomes more likely."},
+    {"condition": "Splitting does not add costs or overhead large enough to eat the gain in stability.", "if_it_fails": "weaker", "why": "Managing ten ventures can consume money and attention, which blunts the reduction in closure risk."}
+  ],
+  "HELMET": [
+    {"condition": "Helmets actually reduce the kinds of injury that make up most crash injuries, mainly head and brain injuries.", "if_it_fails": "no difference", "why": "If helmets do not prevent the injuries that occur, requiring them cannot lower the injury count."},
+    {"condition": "The requirement is enforced so that most cyclists actually wear helmets.", "if_it_fails": "weaker", "why": "Only the cyclists who comply get protection, so the overall reduction in injuries shrinks."},
+    {"condition": "Wearing a helmet does not lead cyclists to take enough extra risk to cancel out the protection.", "if_it_fails": "reversed", "why": "If riders take much bigger risks because they feel safer, more cyclists could end up injured than before."}
+  ],
+  "ONE LINE": [
+    {"condition": "Customers arrive at random and the time each errand takes varies, so one clerk is sometimes free while the other has a queue.", "if_it_fails": "no difference", "why": "With perfectly regular arrivals and identical service times, the two set-ups produce the same waits."},
+    {"condition": "The quick and long errands take similar amounts of time, so a single shared line does not put quick customers behind long ones.", "if_it_fails": "reversed", "why": "A mixed line can leave quick errands stuck behind long ones, so the average wait can rise compared with a dedicated quick-errand line."},
+    {"condition": "Both clerks can handle both kinds of errand.", "if_it_fails": "weaker", "why": "If one clerk cannot serve some errands, the single line loses some of its flexibility and the gain is smaller."}
+  ],
+  "ALARMS": [
+    {"condition": "The added sensitivity does not produce so many false alarms that staff become slow or stop responding to them.", "if_it_fails": "reversed", "why": "Alarm fatigue would delay responses to real emergencies, so staff could reach fewer of them in time than before."},
+    {"condition": "The alarm gives staff enough warning to reach the patient and act before harm happens.", "if_it_fails": "no difference", "why": "Earlier detection helps only if there is time to respond; if the alarm comes too late, detecting more emergencies changes nothing."},
+    {"condition": "Staff are available to respond to the extra alarms.", "if_it_fails": "weaker", "why": "Without spare staff, some of the newly detected emergencies still will not be reached in time, so the gain is smaller."}
+  ],
+  "AVERAGE": [
+    {"condition": "The two forecasters' errors are really unrelated, so they do not tend to miss in the same direction.", "if_it_fails": "weaker", "why": "Correlated errors cancel less when averaged, so the average improves less than the claim expects."},
+    {"condition": "The second forecaster is roughly as accurate as the first.", "if_it_fails": "reversed", "why": "If the second is much less accurate, the plain average is pulled toward its larger errors and can be worse than the first forecaster alone."}
+  ]
+}

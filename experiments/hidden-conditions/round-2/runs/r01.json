@@ -1,0 +1,26 @@
+{"LATE FEE": [
+{"condition": "Parents treat the fee as a price they can pay rather than as a penalty that signals they are doing something wrong.", "if_it_fails": "reversed", "why": "A fee can replace guilt with a purchasable service, so lateness can rise."},
+{"condition": "The fee is large enough relative to parents' cost of being on time that it changes behavior.", "if_it_fails": "no difference", "why": "A trivial fee gives no incentive to change."},
+{"condition": "The fee is actually charged consistently and parents know about it.", "if_it_fails": "no difference", "why": "An unenforced or unknown fee creates no incentive."},
+{"condition": "Lateness is partly within parents' control rather than driven by unavoidable events.", "if_it_fails": "weaker", "why": "Only the controllable share of late pickups can respond to the fee."}],
+"BATCH TEST": [
+{"condition": "The infection is rare enough in the tested population that most pools of ten come back negative.", "if_it_fails": "reversed", "why": "If many pools are positive, the retests plus the pool test exceed one test per person."},
+{"condition": "Mixing ten samples does not dilute the infection below the test's detection limit, so positives are not missed.", "if_it_fails": "unaffected", "why": "Missed positives change accuracy, not the count of tests, which would actually fall further."},
+{"condition": "Pool size of ten fits the prevalence, with few positive pools.", "if_it_fails": "weaker", "why": "A poorly sized pool saves fewer tests even when it still beats individual testing."},
+{"condition": "The lab can retest the stored individual samples without needing a new collection.", "if_it_fails": "unaffected", "why": "The claim counts tests, and retesting needs the same number of tests either way."}],
+"BOUNTY": [
+{"condition": "Residents cannot profit by breeding or importing rats to collect the payment.", "if_it_fails": "reversed", "why": "Farming rats for the bounty can increase the rat population."},
+{"condition": "Rats killed for the bounty are a large enough share that remaining rats cannot rebound by faster reproduction.", "if_it_fails": "weaker", "why": "Compensatory breeding refills the population and cuts the net reduction."},
+{"condition": "Payments are verified so that fake or repeated claims are not paid.", "if_it_fails": "no difference", "why": "Fraud drains money without removing rats."},
+{"condition": "The payment is high enough to motivate residents to hunt rats.", "if_it_fails": "no difference", "why": "Without participation, no additional rats are killed."}],
+"STAY IN": [
+{"condition": "The up and down outcomes compound multiplicatively so the typical long-run growth rate (geometric mean) is positive, not just the average year.", "if_it_fails": "reversed", "why": "With a large gain and smaller loss the average can be positive while the typical path shrinks, so the chance of being ahead falls with time."},
+{"condition": "Ahead means above the starting amount, measured in the same terms as the compounding.", "if_it_fails": "no difference", "why": "A different benchmark changes what the claim says and whether longer helps."},
+{"condition": "Yearly outcomes are independent or at least not persistently negative.", "if_it_fails": "weaker", "why": "Correlated losses make long stretches of shrinkage more likely."},
+{"condition": "Fees, taxes and inflation do not erode returns enough to cancel the edge.", "if_it_fails": "weaker", "why": "Costs reduce the positive drift."}],
+"SCORES": [
+{"condition": "Surgeons do not avoid sicker, high-risk patients to protect their published rates.", "if_it_fails": "reversed", "why": "Risky patients lose access to surgery and may die untreated, so deaths can rise."},
+{"condition": "Death rates are risk-adjusted so they reflect surgeon quality rather than patient mix.", "if_it_fails": "reversed", "why": "Unadjusted rates reward case selection, which encourages avoiding the sickest patients."},
+{"condition": "Surgeons actually improve their technique or care in response to publication.", "if_it_fails": "weaker", "why": "Without real improvement, only patient sorting remains."},
+{"condition": "Patients can and do use the information to choose better surgeons.", "if_it_fails": "weaker", "why": "Improvement then depends only on surgeons' reputational motivation."},
+{"condition": "Case volumes are large enough that rates are not mostly random noise.", "if_it_fails": "weaker", "why": "Noisy rates misdirect patients and reward luck."}]}

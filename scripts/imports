@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Writes the import list at the top of Arguments.lean: every file under Arguments/, so nothing goes unchecked.
+
+Nobody edits that list by hand, so agents adding files never collide over it. Only the block of
+`import Arguments.…` lines at the top is replaced; any other import, and everything after the block, is kept.
+Run by scripts/watch.sh before every build. It only writes when the list changes, and then all at once."""
+import os, pathlib, re, sys, tempfile
+root = pathlib.Path(__file__).resolve().parent.parent
+part = re.compile(r"[A-Za-z_][A-Za-z0-9_']*")
+mods, bad = [], []
+for p in sorted((root / "Arguments").rglob("*.lean")):
+    rel = p.relative_to(root).with_suffix("")
+    if all(part.fullmatch(x) for x in rel.parts): mods.append("import " + ".".join(rel.parts))
+    else: bad.append(str(p.relative_to(root)))
+if bad:
+    sys.exit("error: these files can't be imported, because a Lean module name can't have spaces, dots or other "
+             "such characters in it. Rename or remove them: " + ", ".join(bad))
+f = root / "Arguments.lean"
+old = f.read_text()
+lines = old.split("\n")
+k = 0
+while k < len(lines) and (lines[k].startswith("import ") or not lines[k].strip()): k += 1
+head, rest = lines[:k], lines[k:]
+others = [l for l in head if l.startswith("import ") and not l.startswith("import Arguments.")]
+new = "\n".join(others + mods) + "\n\n" + "\n".join(rest)
+if new != old:
+    fd, tmp = tempfile.mkstemp(dir=root, prefix=".Arguments.", suffix=".tmp")
+    with os.fdopen(fd, "w") as out: out.write(new)
+    os.replace(tmp, f)

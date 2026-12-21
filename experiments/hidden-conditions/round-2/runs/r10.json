@@ -1,0 +1,28 @@
+{
+  "LATE FEE": [
+    {"condition": "Parents experience the fee as a price they can pay to be late, not as a moral penalty that carries guilt.", "if_it_fails": "reversed", "why": "If the fee reads as a fine, parents may feel released from guilt and pick up later, so lateness rises."},
+    {"condition": "The fee is large enough to matter compared with what a late pickup already costs parents.", "if_it_fails": "weaker", "why": "A trivial fee changes little, so the reduction in late pickups would be small."},
+    {"condition": "The daycare actually collects the fee consistently for every late pickup.", "if_it_fails": "no difference", "why": "An uncollected fee gives parents no reason to change behavior."},
+    {"condition": "Late pickups are mostly driven by choices parents can control rather than unavoidable delays like traffic.", "if_it_fails": "weaker", "why": "A price only shifts behavior where parents have room to change their timing."}
+  ],
+  "BATCH TEST": [
+    {"condition": "Infection prevalence is low enough that most pooled samples test negative.", "if_it_fails": "reversed", "why": "At high prevalence most pools are positive, so the pooled test plus the individual retests use more tests than testing everyone once."},
+    {"condition": "Retesting happens only for individuals in positive pools, not for everyone.", "if_it_fails": "reversed", "why": "Retesting all ten after every pool adds tests on top of the pooled test and loses the saving."},
+    {"condition": "The pool size is matched to the prevalence rather than set too large.", "if_it_fails": "weaker", "why": "An oversized pool is more likely to be positive, which reduces but does not eliminate the saving."}
+  ],
+  "BOUNTY": [
+    {"condition": "Residents do not breed rats or keep them alive in order to collect the payment.", "if_it_fails": "reversed", "why": "Breeding for the bounty increases the rat population, so the city ends up with more rats."},
+    {"condition": "Killing rats in the city reduces the population faster than breeding and immigration replace them.", "if_it_fails": "no difference", "why": "If replacement keeps pace with kills, the rat count does not fall."},
+    {"condition": "Enough residents participate that the bounty removes a meaningful number of rats.", "if_it_fails": "weaker", "why": "Low participation removes few rats, so the population drops only a little."}
+  ],
+  "STAY IN": [
+    {"condition": "The geometric (compound) average yearly return is positive, not just the arithmetic average.", "if_it_fails": "reversed", "why": "With a negative compound return, more years of compounding make ending ahead less likely, not more."},
+    {"condition": "Fees, taxes, and costs are small enough that they do not turn the compound return negative.", "if_it_fails": "weaker", "why": "Costs reduce the compound return, so the benefit of staying invested shrinks even if it stays positive."},
+    {"condition": "Yearly returns are independent of one another rather than tending to come in long losing runs.", "if_it_fails": "weaker", "why": "Clustered losses slow the growth of the saver's money and reduce the benefit of more years."}
+  ],
+  "SCORES": [
+    {"condition": "Surgeons respond by improving care rather than by refusing high-risk patients.", "if_it_fails": "reversed", "why": "If surgeons avoid sick patients to protect their numbers, more high-risk patients go untreated and may die."},
+    {"condition": "Patients use the published rates to choose surgeons, shifting volume toward better ones.", "if_it_fails": "weaker", "why": "Surgeon reputation pressure can still help without patient choice, but the effect is smaller."},
+    {"condition": "The published rates are risk-adjusted and accurate enough to reflect real differences in surgeon quality.", "if_it_fails": "no difference", "why": "Noisy or unadjusted rates carry little real signal, so neither patients nor surgeons respond to them in a useful way."}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "SPLIT": [
+    {"condition": "The ventures fail mostly independently of one another, not together in a shared downturn.", "if_it_fails": "no difference", "why": "If the ventures fail together, spreading the money removes no risk, so the chance of closing is unchanged."},
+    {"condition": "The expected earnings from the ventures are above the amount the firm must earn.", "if_it_fails": "reversed", "why": "When the mean is below the target, lower variance from splitting makes falling short more likely, not less."},
+    {"condition": "Splitting does not add large per-venture overhead that eats into the money available.", "if_it_fails": "weaker", "why": "Fixed costs repeated across ten ventures reduce the cushion that splitting is meant to create."}
+  ],
+  "HELMET": [
+    {"condition": "Helmets actually reduce head injury in the crashes cyclists are in.", "if_it_fails": "no difference", "why": "If helmets do not reduce the relevant injuries, requiring them cannot reduce injuries."},
+    {"condition": "The helmet requirement is followed by enough cyclists to change how many are hurt.", "if_it_fails": "no difference", "why": "Without wearing, the requirement changes nothing about injuries."},
+    {"condition": "Head injuries make up a large share of the injuries that cyclists suffer in crashes.", "if_it_fails": "weaker", "why": "Helmets only prevent part of the injuries, so a smaller share of injuries is prevented."},
+    {"condition": "Riders do not take greater risks because they feel protected, enough to cancel the benefit.", "if_it_fails": "weaker", "why": "Risk compensation offsets some of the protection, lowering the net reduction in injuries."}
+  ],
+  "ONE LINE": [
+    {"condition": "Both clerks can serve both kinds of errand at about the same speed.", "if_it_fails": "weaker", "why": "If one clerk is much slower, pooling helps less because the gain depends on the servers being interchangeable."},
+    {"condition": "Both lines are busy enough that a clerk would otherwise sit idle while someone waits.", "if_it_fails": "no difference", "why": "If the separate lines are often empty, a clerk is not idle while someone waits, so merging gains nothing."},
+    {"condition": "Long errands do not hold up quick ones in the shared line enough to outweigh the pooling gain.", "if_it_fails": "weaker", "why": "A single queue can make quick customers wait behind long errands, reducing the average benefit."}
+  ],
+  "ALARMS": [
+    {"condition": "The added alarms are mostly real emergencies rather than false alarms that consume staff time.", "if_it_fails": "reversed", "why": "Mostly false alarms divert staff away from real emergencies, so they reach fewer in time."},
+    {"condition": "Staff are not so overwhelmed by the extra alarms that they respond more slowly or ignore them.", "if_it_fails": "reversed", "why": "Alarm fatigue can make staff slower or less attentive, worsening timely response."},
+    {"condition": "The emergencies newly caught are ones that would otherwise have been missed, not already detected ones.", "if_it_fails": "no difference", "why": "If the extra alarms only repeat detections already made, staff reach no more emergencies in time."}
+  ],
+  "AVERAGE": [
+    {"condition": "The second forecaster is about as accurate as the first, not much worse.", "if_it_fails": "reversed", "why": "Averaging with a much worse forecaster can produce larger errors than the first forecaster alone."},
+    {"condition": "The two forecasters' errors are actually unrelated, as the claim assumes.", "if_it_fails": "weaker", "why": "Correlated errors cancel less when averaged, so the improvement shrinks."},
+    {"condition": "Neither forecaster has a systematic bias in the same direction.", "if_it_fails": "weaker", "why": "Shared bias survives averaging, so the averaged estimate still carries much of the error."}
+  ]
+}

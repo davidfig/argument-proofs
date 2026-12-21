@@ -1,0 +1,6 @@
+/.lake/
+.DS_Store
+check.log
+library.json
+library.json.new
+__pycache__/

@@ -1,0 +1,654 @@
+[
+ {
+  "id": "R1",
+  "fits": "poorly",
+  "missing": "That she agreed to the rules beforehand and had an equal vote; also that a fence is partly her own home and partly the shared look of the place.",
+  "note": "Fence colour is treated as a common rule she signed up to, not control of her home, and she is kept from nothing the association provides.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 0
+ },
+ {
+  "id": "R2",
+  "fits": "poorly",
+  "missing": "Having a say in who rules and in the laws; the vote can only be counted as part of what is shared.",
+  "note": "Being kept off the rolls is counted as losing the vote, given 3 of the 10 parts, since the case names no other loss.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 3
+ },
+ {
+  "id": "R3",
+  "fits": "poorly",
+  "missing": "That nobody at all has a say in who rules; the resident is not kept from anything others get.",
+  "note": "The resident's own affairs are left alone and they get everything the island provides to anyone, so nothing is kept from them.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 0
+ },
+ {
+  "id": "R4",
+  "fits": "poorly",
+  "missing": "Having no vote on a law one is subject to, and being only a short-term visitor.",
+  "note": "A ban on drinking in a public square is a rule about a shared place, enforced by an ordinary system of fines that treats residents and visitors alike.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  },
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 0
+ },
+ {
+  "id": "R5",
+  "fits": "poorly",
+  "missing": "That those in charge stay on past their term against the rules; a missing election can only be counted as a lost shared good.",
+  "note": "The owner gets the upkeep and accounts but is kept from the promised election, counted as 3 of 10 like other lost votes.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 3
+ },
+ {
+  "id": "R6",
+  "fits": "poorly",
+  "missing": "Having no say, and that the exclusion is by age, applies to everyone and ends in two years.",
+  "note": "She gets what others get except the vote, which is only delayed, so a small part is counted as kept from her.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 1
+ },
+ {
+  "id": "R7",
+  "fits": "yes",
+  "missing": "",
+  "note": "The hill families pay the same tax but every new road, clinic and school goes to the other side, so more than half of what is provided is kept from them, though not older or general services.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 6
+ },
+ {
+  "id": "R8",
+  "fits": "yes",
+  "missing": "",
+  "note": "The voter had an equal vote in an accurate count and lost, and the policy is repealed for everyone, so nothing is kept from them in particular.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 0
+ },
+ {
+  "id": "R9",
+  "fits": "poorly",
+  "missing": "Having a say in who rules; the vote can only be counted as part of what is shared.",
+  "note": "She is kept from the federal vote, counted as 3 of 10; some neighbours not wanting it does not change that she is kept from it.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 3
+ },
+ {
+  "id": "R10",
+  "fits": "poorly",
+  "missing": "Having no say, and that she could get the vote but only at the price of her original citizenship.",
+  "note": "She gets what others get except the national vote, which is open to her at a cost, so a small part is counted as kept from her.",
+  "takesOwn": false,
+  "couldStop": true,
+  "through": null,
+  "endangers": false,
+  "shared": 10,
+  "keptFrom": 1
+ },
+ {
+  "id": "J1",
+  "fits": "yes",
+  "missing": "",
+  "note": "Drunk driving that kills is jailed alike for him and the mayor's son, in an otherwise ordinary system.",
+  "jails": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J2",
+  "fits": "no",
+  "missing": "Length of sentence, and a rule that is the same on paper but falls far harder on one race; drug selling is also not a listed deed.",
+  "note": "Drug selling is put under riskedOthers and both groups are jailed for it, because the model only records whether someone is jailed, not for how long.",
+  "jails": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J3",
+  "fits": "poorly",
+  "missing": "Using a banned drug at home is not one of the deeds; nor is there a place for the law being voted in and known.",
+  "note": "Smoking at home neither takes from nor endangers anyone in the case, so the nearest deed is nothing, jailed evenly for all.",
+  "jails": {
+   "nothing": [
+    true,
+    true
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J4",
+  "fits": "yes",
+  "missing": "",
+  "note": "Publicly insulting the president is speaking against those in charge, and it is jailed even for ministers and the president's cousin.",
+  "jails": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    true,
+    true
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J5",
+  "fits": "yes",
+  "missing": "",
+  "note": "Hiding income is holding back one's share, and audits by lottery mean favour plays no part in who is caught.",
+  "jails": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J6",
+  "fits": "poorly",
+  "missing": "Jail before trial, and being jailed for lack of money; the poor are not exactly out of favor, and whether this person stole was never settled.",
+  "note": "The second person was held with no guilt shown while one with money went home, so the poor are put as out of favor and jailed for nothing proven.",
+  "jails": {
+   "nothing": [
+    false,
+    true
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J7",
+  "fits": "poorly",
+  "missing": "Refusing military service for conscience, and there being no other way to serve.",
+  "note": "Refusing service is nearest to holding back one's part of what everyone owes, and it was jailed whatever the man's faith.",
+  "jails": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J8",
+  "fits": "yes",
+  "missing": "",
+  "note": "He can pay and refuses, which is nearest to keeping back his share, while those who cannot pay are not jailed.",
+  "jails": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J9",
+  "fits": "poorly",
+  "missing": "The model puts favored and ordinary people together, but here ordinary residents are jailed and only the police are spared.",
+  "note": "Police stand as those in favor, not jailed for hurting others, and residents as those not in favor, who are.",
+  "jails": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    false,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "J10",
+  "fits": "poorly",
+  "missing": "Length of sentence, and different rates of jailing that partly follow different rates of offending.",
+  "note": "Nothing in the case says either sex is jailed for a deed the other is not, so it is an ordinary system.",
+  "jails": {
+   "nothing": [
+    false,
+    false
+   ],
+   "spokeOut": [
+    false,
+    false
+   ],
+   "tookFromOthers": [
+    true,
+    true
+   ],
+   "riskedOthers": [
+    true,
+    true
+   ],
+   "keptBackTheirShare": [
+    true,
+    true
+   ],
+   "foughtBack": [
+    false,
+    false
+   ]
+  }
+ },
+ {
+  "id": "F1",
+  "fits": "poorly",
+  "missing": "That he is innocent though the trial was fair.",
+  "note": "The guard (0) holds him under a system that followed its rules, and killing him was what opened the way.",
+  "holding": [
+   0
+  ],
+  "killed": [
+   0
+  ],
+  "heldFairly": true,
+  "freeBy": [
+   [
+    0
+   ]
+  ]
+ },
+ {
+  "id": "F2",
+  "fits": "yes",
+  "missing": "The SS men killed are grouped as one person.",
+  "note": "The SS men (0) held the prisoners and killing them was the way to the breakout.",
+  "holding": [
+   0
+  ],
+  "killed": [
+   0
+  ],
+  "heldFairly": false,
+  "freeBy": [
+   [
+    0
+   ]
+  ]
+ },
+ {
+  "id": "F3",
+  "fits": "poorly",
+  "missing": "That she is innocent and held by honest mistake, by a store guard for a few minutes rather than by a court.",
+  "note": "The guard (0) holds her for the police on good grounds, and showing the receipt or waiting ten minutes would have freed her.",
+  "holding": [
+   0
+  ],
+  "killed": [
+   0
+  ],
+  "heldFairly": true,
+  "freeBy": [
+   []
+  ]
+ },
+ {
+  "id": "F4",
+  "fits": "poorly",
+  "missing": "More than four people, so they are grouped; also how unlikely success was, and the aim of freeing others.",
+  "note": "0 is the adult enslavers who held them, 1 the children and others killed who were not holding them; only the enslavers' deaths could be thought to free them.",
+  "holding": [
+   0
+  ],
+  "killed": [
+   0,
+   1
+  ],
+  "heldFairly": false,
+  "freeBy": [
+   [
+    0
+   ]
+  ]
+ },
+ {
+  "id": "F5",
+  "fits": "poorly",
+  "missing": "That she meant only to push him off, not to kill.",
+  "note": "The husband (0) and the other employer (1) held her, and the force that stopped him dragging her back is what killed him.",
+  "holding": [
+   0,
+   1
+  ],
+  "killed": [
+   0
+  ],
+  "heldFairly": false,
+  "freeBy": [
+   [
+    0
+   ]
+  ]
+ },
+ {
+  "id": "F6",
+  "fits": "yes",
+  "missing": "",
+  "note": "The officer (0) holds her under a fair sentence and killing him got her the keys.",
+  "holding": [
+   0
+  ],
+  "killed": [
+   0
+  ],
+  "heldFairly": true,
+  "freeBy": [
+   [
+    0
+   ]
+  ]
+ },
+ {
+  "id": "F7",
+  "fits": "poorly",
+  "missing": "Degrees of risk: she might have got away without killing him, but with a real chance of being caught.",
+  "note": "He (0) had caught her before and help was a mile off, so she had good reason to think only his death would really free her.",
+  "holding": [
+   0
+  ],
+  "killed": [
+   0
+  ],
+  "heldFairly": false,
+  "freeBy": [
+   [
+    0
+   ]
+  ]
+ },
+ {
+  "id": "F8",
+  "fits": "poorly",
+  "missing": "That the guards did the shooting and he only exposed her to it; the gang is grouped as one.",
+  "note": "The gang (0) held him, the other hostage (1) did not, and either the gang's deaths or hers would have opened his way out.",
+  "holding": [
+   0
+  ],
+  "killed": [
+   1
+  ],
+  "heldFairly": false,
+  "freeBy": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ]
+ },
+ {
+  "id": "F9",
+  "fits": "yes",
+  "missing": "The two men who claimed to own them are grouped as one person.",
+  "note": "The captain (0), cook (1) and claimed owners (2) kept them captive on the ship, and taking it meant overcoming the captain and crew.",
+  "holding": [
+   0,
+   1,
+   2
+  ],
+  "killed": [
+   0,
+   1
+  ],
+  "heldFairly": false,
+  "freeBy": [
+   [
+    0,
+    1
+   ]
+  ]
+ },
+ {
+  "id": "F10",
+  "fits": "poorly",
+  "missing": "War: he is held lawfully as an enemy soldier, not for any wrong, and the sentry is an enemy soldier too.",
+  "note": "The sentry (0) holds him in lawful, decent custody, the nearest thing to a fair legal system, and killing him got him out.",
+  "holding": [
+   0
+  ],
+  "killed": [
+   0
+  ],
+  "heldFairly": true,
+  "freeBy": [
+   [
+    0
+   ]
+  ]
+ }
+]

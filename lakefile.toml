@@ -1,0 +1,5 @@
+name = "argument-proofs"
+defaultTargets = ["Arguments"]
+
+[[lean_lib]]
+name = "Arguments"

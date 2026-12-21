@@ -1,0 +1,87 @@
+{
+  "SPLIT": [
+    {
+      "condition": "The ventures' outcomes are independent, so one venture's failure does not drag the others down with it.",
+      "if_it_fails": "weaker",
+      "why": "Correlated ventures still gain some protection from splitting, but less, and fully correlated ventures gain none."
+    },
+    {
+      "condition": "Survival depends on the total earned across ventures rather than on one large win being needed to clear the threshold.",
+      "if_it_fails": "reversed",
+      "why": "If only one big success can clear the threshold, spreading the money makes that success less likely, so splitting raises the chance of closing."
+    },
+    {
+      "condition": "Each of the ten ventures has about the same expected return as the single venture, with no per-venture costs that eat the gain.",
+      "if_it_fails": "reversed",
+      "why": "If spreading adds costs or lowers expected return enough, the firm can end up with less expected earnings and close more often."
+    }
+  ],
+  "HELMET": [
+    {
+      "condition": "Nearly all cyclists actually wear the helmet, correctly fitted, and not just a few.",
+      "if_it_fails": "no difference",
+      "why": "If few people wear helmets, the mandate changes almost nothing in the number of injured cyclists."
+    },
+    {
+      "condition": "Helmets protect against the injuries cyclists actually suffer in crashes, mainly head injuries.",
+      "if_it_fails": "weaker",
+      "why": "If most crash injuries are to other body parts, helmets reduce injuries less than the claim implies, though they still help."
+    },
+    {
+      "condition": "Riders do not take more risks because they feel protected by the helmet.",
+      "if_it_fails": "weaker",
+      "why": "Risk compensation would offset some of the protective gain, but a helmet would still reduce head injuries per crash."
+    }
+  ],
+  "ONE LINE": [
+    {
+      "condition": "Both clerks can serve either type of errand equally well, so a shared line does not leave one clerk unable to take the next customer.",
+      "if_it_fails": "reversed",
+      "why": "If one clerk cannot handle long or quick errands, pooling the line can send customers to a clerk who cannot serve them, which can lengthen waits."
+    },
+    {
+      "condition": "Customers actually queue, meaning arrivals are frequent enough that waiting happens under the current setup.",
+      "if_it_fails": "no difference",
+      "why": "If lines are almost always empty, merging them cannot shorten waits that barely exist."
+    },
+    {
+      "condition": "Quick errands are not stuck behind long ones in a shared line in a way that outweighs the pooling gain.",
+      "if_it_fails": "weaker",
+      "why": "If quick-errand customers wait behind long ones, the average wait falls by less, though pooling usually still helps."
+    }
+  ],
+  "ALARMS": [
+    {
+      "condition": "The extra alarms from higher sensitivity do not produce so many false alarms that staff start ignoring them.",
+      "if_it_fails": "reversed",
+      "why": "Alarm fatigue would make staff slower or less likely to respond to real emergencies, so fewer are reached in time."
+    },
+    {
+      "condition": "The newly caught emergencies give staff enough lead time to respond before harm occurs.",
+      "if_it_fails": "no difference",
+      "why": "Alarms that come too late to act on do not get staff to more emergencies in time."
+    },
+    {
+      "condition": "Staff have spare capacity to respond to the additional alarms, so response is not already the bottleneck.",
+      "if_it_fails": "weaker",
+      "why": "If staff are already stretched, the extra alarms add little, so fewer additional emergencies are reached in time than the claim implies."
+    }
+  ],
+  "AVERAGE": [
+    {
+      "condition": "The two forecasters are about equally accurate, so neither one is much worse than the other.",
+      "if_it_fails": "reversed",
+      "why": "If the second forecaster is much worse, averaging in its errors can make the result less accurate than the first forecaster alone."
+    },
+    {
+      "condition": "The forecasters' errors are unrelated, with no shared bias or common mistake.",
+      "if_it_fails": "weaker",
+      "why": "Shared errors do not cancel when averaged, so the gain from averaging shrinks, and disappears if the errors are identical."
+    },
+    {
+      "condition": "The errors are measured on the same scale and cover the same periods as the shop's planning need.",
+      "if_it_fails": "no difference",
+      "why": "If the two estimates are not comparable, the plain average does not reduce the error that matters for stocking decisions."
+    }
+  ]
+}

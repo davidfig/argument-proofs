@@ -1,0 +1,27 @@
+{
+  "LATE FEE": [
+    {"condition": "Parents treat the fee as a price they want to avoid rather than as permission to be late.", "if_it_fails": "reversed", "why": "A small fee can turn lateness into a purchasable service, so parents may come later once they have paid for it."},
+    {"condition": "Parents' late pickups are at least partly driven by something they can control, such as their own timing choices.", "if_it_fails": "no difference", "why": "If lateness comes only from work or transit that parents cannot change, the fee cannot change it."},
+    {"condition": "The fee is large enough to register against the cost of being late.", "if_it_fails": "weaker", "why": "A fee too small to notice would still reduce some lateness but far less than intended."}
+  ],
+  "BATCH TEST": [
+    {"condition": "Most pooled mixes test negative, so the retests are rare.", "if_it_fails": "reversed", "why": "If infection is common, most mixes are positive and everyone gets retested, so pooling uses more tests than testing individually."},
+    {"condition": "Mixing the samples does not degrade them or make the pooled test unreliable enough to need a second full round.", "if_it_fails": "weaker", "why": "Extra handling or lost sensitivity would erode the savings but not eliminate them."},
+    {"condition": "The pooling and retesting procedure is run with a sensible pool size for the expected infection rate.", "if_it_fails": "no difference", "why": "A pool size with no savings at the actual prevalence would neither help nor hurt the test count in any meaningful way."}
+  ],
+  "BOUNTY": [
+    {"condition": "The dead rats turned in are killed in the city rather than bred for the payment or imported from elsewhere.", "if_it_fails": "reversed", "why": "If people breed rats to collect the bounty, the population grows and the city ends up with more rats."},
+    {"condition": "Enough residents take part that the killing rate is high relative to the rats' reproduction.", "if_it_fails": "weaker", "why": "A small share of hunters removes only some rats, so the population falls less than it could."},
+    {"condition": "Killing rats for the payment removes more rats than reproduction replaces over time.", "if_it_fails": "no difference", "why": "If breeding fully offsets the removals, the population stays where it was."}
+  ],
+  "STAY IN": [
+    {"condition": "The geometric (compound) growth rate of the investment is positive, not just its average yearly change.", "if_it_fails": "reversed", "why": "With up and down years of equal chance, the compounded result can shrink over time even when the simple average is a gain, so staying in makes losing more likely."},
+    {"condition": "Yearly returns are independent of one another, with no tendency for losses to be followed by gains.", "if_it_fails": "weaker", "why": "Patterns across years change how fast the odds of coming out ahead move, though the direction depends on the pattern."},
+    {"condition": "Fees and taxes on the investment are small relative to the growth rate.", "if_it_fails": "reversed", "why": "Costs deducted each year can push a thin positive compound growth into net losses as the years add up."}
+  ],
+  "SCORES": [
+    {"condition": "Surgeons respond to public death-rate reports by improving their care.", "if_it_fails": "no difference", "why": "If surgeons ignore the reports, publishing them does nothing to patient outcomes."},
+    {"condition": "The death rates are risk-adjusted, so surgeons are not penalised for operating on sicker patients.", "if_it_fails": "reversed", "why": "Unadjusted rates push surgeons to refuse high-risk patients, which can leave more of them to die."},
+    {"condition": "Patients actually use the published rates to choose their surgeon.", "if_it_fails": "weaker", "why": "Surgeon incentives alone can still reduce deaths, just less than if patients also chose on the data."}
+  ]
+}
