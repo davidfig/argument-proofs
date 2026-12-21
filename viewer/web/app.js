@@ -14,12 +14,34 @@ let open = new Set()
 
 const here = () => location.pathname + location.search
 // What's open and how far down the reader was belong to the history entry, so Back returns to the same place.
-const remember = () => history.replaceState({ open: [...open], scroll: scrollY }, '')
+const remember = () => history.replaceState({ open: [...open], folds: folds(), scroll: scrollY }, '')
+// The plain folds ("6 parts", "In Lean"), each known by its label, what it sits under, and which copy it is,
+// since an argument can be listed twice on a page.
+const foldLabel = (fold) => {
+  const under = fold.closest('li, article, section')
+  const first = under?.querySelector('a[href], .opener')
+  return `${fold.querySelector('summary').textContent}|${first?.dataset.path ?? first?.getAttribute('href') ?? ''}`
+}
+const eachFold = (visit) => {
+  const seen = new Map()
+  for (const fold of page.querySelectorAll('details')) {
+    const label = foldLabel(fold)
+    const copy = seen.get(label) ?? 0
+    seen.set(label, copy + 1)
+    visit(fold, `${label}|${copy}`)
+  }
+}
+const folds = () => {
+  const state = {}
+  eachFold((fold, key) => { state[key] = fold.open })
+  return state
+}
 
-function draw({ scroll = null, focus = false } = {}) {
+function draw({ scroll = null, focus = false, unfold = null } = {}) {
   if (!lib) return
   current = render(lib, here(), { open })
   page.innerHTML = current.body
+  if (unfold) eachFold((fold, key) => { fold.open = unfold[key] ?? fold.open })
   document.title = current.title === TITLE ? TITLE : `${current.title} · ${TITLE}`
   for (const a of document.querySelectorAll('.bar nav a')) {
     if (a.dataset.section === current.section) a.setAttribute('aria-current', 'page')
@@ -112,14 +134,16 @@ document.addEventListener('click', (event) => {
   if (opener) return toggle(opener)
   const a = event.target.closest('a[href]')
   if (!a || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  if (a.target || a.origin !== location.origin || a.classList.contains('skip')) return
+  if (a.target || a.origin !== location.origin) return
   event.preventDefault()
+  if (a.classList.contains('skip')) return page.querySelector('h1')?.focus()
   go(a.getAttribute('href'))
 })
 addEventListener('popstate', (event) => {
   open = new Set(event.state?.open ?? [])
-  draw({ scroll: event.state?.scroll ?? null })
+  draw({ scroll: event.state?.scroll ?? null, unfold: event.state?.folds })
 })
+document.addEventListener('toggle', (event) => { if (event.target.tagName === 'DETAILS') remember() }, true)
 let scrolled = 0
 addEventListener('scroll', () => { clearTimeout(scrolled); scrolled = setTimeout(remember, 150) }, { passive: true })
 
@@ -202,11 +226,11 @@ async function load() {
     lib = next
     const [date, time] = String(lib.generated ?? '').split('T')
     document.querySelector('#generated').textContent = lib.generated ? `Library written ${longDate(date)}${time ? ` at ${time.slice(0, 5)}` : ''}` : ''
-    if (first) return draw({ scroll: history.state?.scroll ?? null })
+    if (first) return draw({ scroll: history.state?.scroll ?? null, unfold: history.state?.folds })
     // Keep the reader's place and focus while the page is replaced under them.
     const path = document.activeElement?.dataset?.path
     const link = page.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null
-    draw({ scroll: scrollY })
+    draw({ scroll: scrollY, unfold: folds() })
     if (path) [...page.querySelectorAll('.opener')].find((el) => el.dataset.path === path)?.focus({ preventScroll: true })
     else if (link) [...page.querySelectorAll('a')].find((el) => el.getAttribute('href') === link)?.focus({ preventScroll: true })
     say('Updated with the latest library')

@@ -10,8 +10,8 @@ if (!library.arguments.length) throw new Error('library.json has no arguments in
 
 rmSync(at('dist'), { recursive: true, force: true })
 mkdirSync(at('dist'))
-cpSync(at('web'), at('dist/static'), { recursive: true })
-rmSync(at('dist/static/index.html'))
+// Named one by one, so a stray file in web/ never goes public.
+for (const name of ['app.js', 'data.js', 'html.js', 'views.js', 'style.css', 'icon.svg']) cpSync(at(`web/${name}`), at(`dist/static/${name}`))
 writeFileSync(at('dist/library.json'), text)
 // A snapshot has no server to say when the library changes, and it stays out of search results.
 const page = readFileSync(at('web/index.html'), 'utf8')

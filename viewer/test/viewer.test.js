@@ -74,6 +74,37 @@ test('empty lists, nulls, loops and ids that lead nowhere', () => {
   assert.match(openedBody(lib, { id: 'S', path: 'r>R>S' }, new Set()), /already open above/)
   assert.ok(render(lib, '/argument/%E0%A4%A').missing)
 })
+test('a result never hides what it assumes', () => {
+  const lib = buildLibrary({
+    areas: [{ id: 'A', title: 'A', question: '?' }],
+    arguments: [{ id: 'X', title: 'X', area: 'A', steps: [
+      { says: 'Deep', verdict: 'follows', by: 'R', premises: [{ id: '1', kind: 'fact', says: 'Power grows.' }, { id: '2', kind: 'other', says: 'm ≠ []' }] },
+      { says: 'Top', verdict: 'follows', by: 'T', premises: [] },
+    ] }],
+    results: [{ id: 'R', uses: [] }, { id: 'T', uses: ['R'] }],
+    challenges: [{ id: 'c', to: 'A', says: 'About the area', outcome: 'undecided' }],
+  })
+  const inside = openedBody(lib, { id: 'R', path: 's1>T>R' }, new Set())
+  for (const body of [inside, render(lib, '/result/R').body]) {
+    assert.match(body, /Power grows/)
+    assert.match(body, /1 thing nobody has put into plain English/)
+    assert.match(body, /only the 2 assumptions above/)
+  }
+  assert.match(openedBody(lib, { path: 's0', argument: 'X', step: '0' }, new Set()), /1 thing nobody has put/)
+  assert.match(render(lib, '/area/A').body, /About the area/)
+})
+test('what nobody has worked out is not shown as an answer', () => {
+  const lib = buildLibrary({
+    phrases: ['P', 'Q'].map((id) => ({ id, word: 'w', says: id })), cases: [{ id: 'C', verdict: null, says: 'c' }],
+    tables: [{ id: 'T', phrases: ['P', 'Q'], cases: ['C'], cells: [[true, 1], [null]] }],
+  })
+  assert.doesNotMatch(render(lib, '/word/w').body, /class="same"|same answer|No case here/)
+  assert.match(render(lib, '/case/C').body, /No verdict/)
+})
+test('odd addresses are just not found', () => {
+  const lib = buildLibrary({})
+  for (const path of ['/constructor', '/toString', '/__proto__', '/constructor/x', '/nope']) assert.ok(render(lib, path).missing, path)
+})
 test('names', () => {
   assert.equal(humanize('Schools.high_spending_isnt_enough'), "High spending isn't enough")
   assert.equal(humanize('Phrases.NobodyCouldInterfere'), 'Nobody could interfere')

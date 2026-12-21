@@ -142,7 +142,8 @@ function node(lib, id, path, open) {
 const GROUPS = [['result', 'Other results'], ['claim', 'Claims'], ['phrase', 'Ideas, as defined'], ['case', 'Cases it was tried on']]
 function restsOn(lib, item, path, open) {
   if (!item.uses.length) {
-    return html`<p class="bottom">This is the bottom. It's proved straight from the definitions, with nothing else from the library under it.</p>`
+    const assumed = premisesOf(lib, item).length
+    return html`<p class="bottom">This is the bottom. ${assumed ? `Nothing else from the library is under it, only the ${assumed === 1 ? 'assumption' : `${assumed} assumptions`} above.` : 'Nothing else from the library is under it.'}</p>`
   }
   const known = new Set(GROUPS.map(([kind]) => kind))
   const groups = GROUPS.map(([kind, label]) => [label, item.uses.filter((id) => lib.get(id)?.kind === kind)])
@@ -155,6 +156,16 @@ function premise(lib, p) {
   return html`<li class="premise p-${kind}"><span class="kind" title="${PREMISE_HELP[kind]}">${PREMISES[kind]}</span>
     <span>${prose(lib, p.says || p.id)}${p.used === false && html` <span class="faint">(the proof never uses this)</span>`}</span></li>`
 }
+const premisesOf = (lib, item) => lib.stepsBy(item.id)[0]?.step.premises ?? []
+// Everything a result assumes, except what's already on show. Says so when some of it is only in Lean.
+function assumes(lib, items, { shown = false } = {}) {
+  const words = items.filter((p) => !inLean(p) && !(shown && showsPremise(p)))
+  const hidden = items.filter(inLean).length
+  if (!words.length && !hidden) return ''
+  const also = words.length > 0 || (shown && items.some(showsPremise))
+  return html`<h3>${shown && items.some(showsPremise) ? 'It also assumes' : 'What it assumes'}</h3>${premises(lib, words)}
+    ${hidden > 0 && html`<p class="faint">${also ? 'And ' : ''}${plural(hidden, 'thing')} nobody has put into plain English, under “In Lean”.</p>`}`
+}
 const premises = (lib, items) => items.length > 0 && html`<ul class="premises">${items.map((p) => premise(lib, p))}</ul>`
 
 function thingBody(lib, item, path, open) {
@@ -163,7 +174,7 @@ function thingBody(lib, item, path, open) {
   if (item.kind === 'result') {
     return html`
       ${lib.plain(item).named && html`<p class="faint">A small helper. Nobody has put it into plain English, so this is its name.</p>`}
-      ${objections}<h3>What this rests on</h3>${restsOn(lib, item, path, open)}${lean(item)}${page}`
+      ${objections}${assumes(lib, premisesOf(lib, item))}<h3>What this rests on</h3>${restsOn(lib, item, path, open)}${lean(item, premisesOf(lib, item))}${page}`
   }
   if (item.kind === 'claim') {
     return html`<p>${status(item.status)} ${STATUS[item.status]?.[1]}</p>${objections}${clashes(lib, item)}
@@ -181,11 +192,10 @@ function stepBody(lib, argument, index, path, open) {
   const step = argument.steps[index]
   const result = lib.of(step.by, 'result')
   if (!result) return html`<p class="bottom">The proof behind this step, ${gone(step.by)}, can't be found.</p>`
-  const rest = step.premises.filter((p) => !showsPremise(p) && !inLean(p))
   return html`
     ${result.says && result.says !== step.says && html`<h3>What was proved</h3><p>${prose(lib, result.says)}</p>`}
     ${lib.challengesTo(result.id).map((c) => challenge(lib, c, { target: false }))}
-    ${rest.length > 0 && html`<h3>${step.premises.some(showsPremise) ? 'It also assumes' : 'What it assumes'}</h3>${premises(lib, rest)}`}
+    ${assumes(lib, step.premises, { shown: true })}
     <h3>What this rests on</h3>${restsOn(lib, result, path + SEP + result.id, open)}
     ${lean(result, step.premises)}<p class="own"><a href="${href(result)}">Open this result on its own page</a></p>`
 }
@@ -259,7 +269,7 @@ function areaPage(lib, area) {
   const words = unique(phrases.map((p) => p.word).filter(Boolean))
   return { title: area.title, body: html`
     <nav class="crumbs" aria-label="Where this belongs"><ol><li><a href="/">All areas</a></li></ol></nav>
-    ${heading(area.title, 'Area')}<p class="lead">${area.question}</p>
+    ${heading(area.title, 'Area')}<p class="lead">${area.question}</p>${challengesOn(lib, area.id)}
     ${section('Arguments', roots.length ? argumentTree(lib, roots, { area: area.id }) : html`<p class="faint">No arguments here yet.</p>`)}
     ${area.knobs.length > 0 && section('Open questions', html`<p>The library doesn't answer these. Every claim here has to hold whichever way they go.</p><ul>${area.knobs.map((k) => html`<li>${prose(lib, k.says || k.name)}</li>`)}</ul>`)}
     ${words.length > 0 && section('Words', html`<ul class="lines">${words.map((word) => html`<li><a href="${href({ kind: 'word', word })}">“${word}”</a> <span class="faint">${plural(lib.phrasesFor(word).length, 'idea')}</span></li>`)}</ul>`)}
@@ -323,8 +333,7 @@ function resultPage(lib, r, { open }) {
   const argument = lib.of(r.argument, 'argument')
   const { text, named } = lib.plain(r)
   const steps = lib.stepsBy(r.id)
-  const premisesOf = steps[0]?.step.premises ?? []
-  const assumed = premisesOf.filter((p) => !inLean(p))
+  const assumed = premisesOf(lib, r)
   const above = found(lib, r.usedBy, 'result')
   const clash = lib.claims.filter((c) => c.clashProofs.includes(r.id))
   const fixes = lib.correctionsBy(r.id)
@@ -334,26 +343,26 @@ function resultPage(lib, r, { open }) {
     ${named ? html`<p class="faint">A small helper. Nobody has put it into plain English, so all there is to go on is its name and the Lean.</p>` : html`<p class="lead">${prose(lib, text)}</p>`}
     ${steps.map(({ argument: from, step, index }) => section(`Step ${index + 1}`, html`<p>${verdict(step.verdict)}</p>${step.says !== text && html`<p class="says">${prose(lib, step.says)}</p>`}<p class="faint">In <a href="${href(from)}">${from.title}</a></p>`))}
     ${challengesOn(lib, r.id)}
-    ${assumed.length > 0 && section('What it assumes', premises(lib, assumed))}
+    ${assumed.length > 0 && section('What it assumes', html`${premises(lib, assumed.filter((p) => !inLean(p)))}${assumed.some(inLean) && html`<p class="faint">${plural(assumed.filter(inLean).length, 'thing')} nobody has put into plain English, under “In Lean”.</p>`}`)}
     ${clash.length > 1 && section('What it shows', html`<p>These claims can't all be held:</p>${lines(lib, clash)}`)}
     ${section('What it rests on', restsOn(lib, r, `r${SEP}${r.id}`, open))}
     ${above.length > 0 && section('What rests on it', lines(lib, above))}
     ${fixes.length > 0 && section('What it corrected', fixes.map((c) => correction(lib, c)))}
-    ${section('The proof', html`<p>Lean, a proof checker, has checked this.</p>${lean(r, premisesOf)}`)}` }
+    ${section('The proof', html`<p>Lean, a proof checker, has checked this.</p>${lean(r, assumed)}`)}` }
 }
 
 function tableRows(lib, table, phrases) {
   return table.cases.map((id) => ({ id, item: lib.of(id, 'case'), cells: phrases.map((p) => lib.cell(table, p, id)) }))
-    .map((row) => ({ ...row, splits: new Set(row.cells.filter((c) => c !== null)).size > 1 }))
+    .map((row) => ({ ...row, splits: new Set(row.cells.filter((c) => c !== null)).size > 1, same: !row.cells.includes(null) && new Set(row.cells).size === 1 }))
 }
 const cell = (value) => value === null ? html`<td class="c-none"><span title="Not worked out">?</span></td>`
   : value ? html`<td class="c-yes">Yes</td>` : html`<td class="c-no">No</td>`
 function caseTable(lib, table, phrases) {
   const rows = tableRows(lib, table, phrases).sort((a, b) => b.splits - a.splits)
-  const same = rows.filter((r) => !r.splits).length
+  const same = rows.filter((r) => r.same).length
   return html`<div class="scroll" tabindex="0" role="region" aria-label="Cases against ideas"><table>
     <thead><tr><th scope="col">Is it true in this case?</th>${phrases.map((p) => html`<th scope="col">${link(lib, p)}</th>`)}</tr></thead>
-    <tbody>${rows.map((row) => html`<tr class="${row.splits ? 'splits' : 'same'}"><th scope="row">${link(lib, row.id)}${row.item && html`<p>${prose(lib, row.item.says, { links: false })}</p>`}</th>${row.cells.map(cell)}</tr>`)}</tbody>
+    <tbody>${rows.map((row) => html`<tr class="${row.splits ? 'splits' : row.same ? 'same' : ''}"><th scope="row">${link(lib, row.id)}${row.item && html`<p>${prose(lib, row.item.says, { links: false })}</p>`}</th>${row.cells.map(cell)}</tr>`)}</tbody>
   </table></div>${phrases.length > 1 && same > 0 && html`<p class="faint">${same === rows.length ? 'No case here tells these ideas apart.' : `The faded ${same === 1 ? 'row gets' : 'rows get'} the same answer from every idea, so ${same === 1 ? "it doesn't" : "they don't"} tell them apart.`}</p>`}`
 }
 // The idea it's hardest to tell this one from, and the cases that do it.
@@ -377,7 +386,7 @@ function wordPage(lib, word) {
       const waiting = lib.challengesTo(p.id).filter((c) => c.outcome === 'undecided')
       return html`<li><h3><a href="${href(p)}">${lib.name(p)}</a></h3><p>${prose(lib, p.says)}</p>
         ${waiting.map((c) => challenge(lib, c, { target: false }))}
-        ${near && html`<p class="near">${near.apart.length ? html`Closest to <a href="${href(lib.get(near.p))}">${lib.name(lib.get(near.p))}</a>. They part over ${near.apart.map((c, i) => html`${i > 0 && (i === near.apart.length - 1 ? ' and ' : ', ')}${link(lib, c)}`)}.` : html`No case tells it apart from <a href="${href(lib.get(near.p))}">${lib.name(lib.get(near.p))}</a> yet.`}</p>`}
+        ${near && html`<p class="near">${near.apart.length ? html`Closest to <a href="${href(lib.get(near.p))}">${lib.name(lib.get(near.p))}</a>. They part over ${near.apart.map((c, i) => html`${i > 0 && (i === near.apart.length - 1 ? ' and ' : ', ')}${link(lib, c)}`)}.` : html`No case worked out so far tells it apart from <a href="${href(lib.get(near.p))}">${lib.name(lib.get(near.p))}</a>.`}</p>`}
         ${phrases.length > 1 && tables.length > 0 && !inTable && html`<p class="near">Not in the table below, so no case compares it with the others.</p>`}
         ${users.length > 0 ? html`<details class="users"><summary>Used by ${plural(users.length, 'argument')}</summary>${lines(lib, users)}</details>` : html`<p class="faint">No argument uses it yet.</p>`}</li>`
     })}</ol>`)}
@@ -399,13 +408,13 @@ function phrasePage(lib, p) {
     ${section('The definition', html`<p>What it means exactly, in the form the checker reads.</p>${lean(p)}`)}` }
 }
 
-const caseVerdict = (c) => c.verdict === 'open' ? 'This one is open: it was proved that the library can answer it either way.' : "This one is clear: any idea that gets it wrong is the wrong idea."
+const caseVerdict = (c) => !['open', 'clear'].includes(c.verdict) ? "Nobody has said whether this one is clear or open." : c.verdict === 'open' ? 'This one is open: it was proved that the library can answer it either way.' : "This one is clear: any idea that gets it wrong is the wrong idea."
 function casePage(lib, c) {
   const answers = lib.tablesWith(c.id).flatMap((t) => t.phrases.map((p) => ({ p, value: lib.cell(t, p, c.id) })))
   const proofs = c.proofs.map((id) => lib.get(id)).filter(Boolean)
   return { title: lib.name(c), up: lib.of(c.area, 'area'), map: c.id, body: html`
     ${crumbs([lib.of(c.area, 'area')].filter(Boolean))}
-    ${heading(lib.name(c), html`Case <span class="stage">${c.verdict === 'open' ? 'Open' : 'Clear'}</span>`)}
+    ${heading(lib.name(c), html`Case <span class="stage">${{ open: 'Open', clear: 'Clear' }[c.verdict] ?? 'No verdict'}</span>`)}
     <p class="lead">${prose(lib, c.says)}</p><p>${caseVerdict(c)}</p>
     ${challengesOn(lib, c.id)}
     ${[[true, 'Ideas true here'], [false, 'Ideas not true here'], [null, 'Not worked out']].map(([value, label]) => { const g = answers.filter((a) => a.value === value); return g.length > 0 && section(label, html`<ul class="lines">${g.map(({ p }) => html`<li>${link(lib, p)}${lib.get(p)?.word && html` <span class="faint">${lib.get(p).word}</span>`}</li>`)}</ul>`) })}
@@ -536,6 +545,7 @@ function mapPage(lib, item, { all }) {
 // ---- Addresses -------------------------------------------------------------------------------------------------
 
 const missing = (what) => ({ title: 'Not found', missing: true, body: html`${heading('Not in the library')}<p class="lead">${what ? html`Nothing here is called <code>${what}</code>. It may have been renamed since the link was made.` : "There's no page at this address."}</p><p><a href="/">Go to all arguments</a></p>` })
+const LIST_PAGES = new Map([['words', wordsPage], ['claims', claimsPage], ['corrections', correctionsPage], ['challenges', challengesPage]])
 const ITEM_PAGES = { area: areaPage, argument: argumentPage, result: resultPage, phrase: phrasePage, case: casePage, claim: claimPage }
 
 export function render(lib, path, { open = new Set() } = {}) {
@@ -553,7 +563,7 @@ export function render(lib, path, { open = new Set() } = {}) {
       const item = lib.get(id)
       return item && ['argument', 'phrase', 'case', 'claim', 'result'].includes(item.kind) ? mapPage(lib, item, { all }) : missing(id)
     }
-    if (!id) return { words: wordsPage, claims: claimsPage, corrections: correctionsPage, challenges: challengesPage }[section]?.(lib) ?? missing()
+    if (!id) return LIST_PAGES.get(section)?.(lib) ?? missing()
     if (section === 'word') return lib.phrasesFor(id).length ? wordPage(lib, id) : missing(id)
     const item = lib.of(id, section)
     return item && ITEM_PAGES[section] ? ITEM_PAGES[section](lib, item, { open }) : missing(id)
