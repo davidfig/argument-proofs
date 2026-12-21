@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "argument-viewer",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["viewer/server.mjs", "--port", "5420"],
+      "port": 5420
+    }
+  ]
+}

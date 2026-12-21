@@ -1,0 +1,9 @@
+{
+  "name": "argument-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs --port 5420",
+    "test": "node --test test/*.test.js"
+  }
+}
