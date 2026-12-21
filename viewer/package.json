@@ -4,6 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs --port 5420",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "build": "node build.mjs",
+    "deploy": "npm test && npm run build && cf deploy ./dist"
+  },
+  "devDependencies": {
+    "cf": "^1.0.0-rc.2"
   }
 }

@@ -13,3 +13,14 @@ Then open http://localhost:5420/. The page updates itself when `library.json` ch
 - `web/views.js`: one function per page, from the library to HTML. No DOM.
 - `web/app.js`: addresses, opening and closing, the keyboard, the map's lines, reloading.
 - `test/`: `cd viewer && npm test` renders every page of the real library and of 300 made-up arguments, and follows every link. `node viewer/test/generate.mjs big.json 300` writes the made-up ones to a file for `--library`.
+
+## The online copy
+
+https://library.codeflyover.app/ is a public snapshot. It doesn't follow `library.json`: deploy again to update it.
+
+```bash
+npm install
+npm run deploy
+```
+
+This runs the tests, builds `dist/` from the current `library.json`, and sends it to Cloudflare with the `cf` CLI, which needs `cf auth login` once. Everything in `library.json` becomes public. `build.mjs` and `cloudflare.config.ts` are only for this, and so is the one package.

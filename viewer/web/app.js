@@ -219,8 +219,11 @@ async function load() {
 history.scrollRestoration = 'manual'
 open = new Set(history.state?.open ?? [])
 load()
-const events = new EventSource('/events')
-events.onmessage = load
-let dropped = false
-events.onerror = () => { dropped = true }
-events.onopen = () => { if (dropped) { dropped = false; load() } }
+// The online copy is a snapshot, with no server to listen to.
+if (!('snapshot' in document.documentElement.dataset)) {
+  const events = new EventSource('/events')
+  let dropped = false
+  events.onmessage = load
+  events.onerror = () => { dropped = true }
+  events.onopen = () => { if (dropped) { dropped = false; load() } }
+}
