@@ -8,7 +8,7 @@ All `id`s are full Lean names (`Watching.nothing_to_hide`), unique across the fi
 | --- | --- |
 | `generated` | When it was written (ISO time) |
 | `areas` | `{id, title, question, world, knobs[], phrases[], cases[], claims[]}`. An area is one subject with its own small world (power, standing, voting, evidence). `world` is null if it has none. `knobs` are the open questions left adjustable: `{name, says}`, from the old `Knobs` structure or from `@[knob]` declarations in the area |
-| `phrases` | `{id, area, word, says, lean, file, line, usedBy[], madeBy}`. A shared idea. `word` is the everyday word it sits behind ("free"), so several phrases share one word. `usedBy` lists argument ids. `madeBy` is the argument that brought it in, or null |
+| `phrases` | `{id, area, word, says, lean, file, line, usedBy[], madeBy}`. A shared idea. `word` is the everyday word it sits behind ("free"), so several phrases share one word. `usedBy` lists argument ids. `madeBy` is the argument that brought it in, or null. `type` is its Lean type, and `builtFrom` the library's own definitions it's made of |
 | `cases` | `{id, area, verdict, says, lean, file, line, proofs[], madeBy}`. A concrete situation everything is tested on. `verdict` is `clear` or `open`; an open case is proved to be answerable both ways |
 | `claims` | `{id, area, status, says, lean, file, line, clashesWith[], clashProofs[], madeBy}`. `status` is `accepted` (proved to hold with all the others, however the open questions are settled), `contested` (proved to clash) or `open` (proved answerable both ways) |
 | `arguments` | See below |

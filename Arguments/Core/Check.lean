@@ -200,6 +200,13 @@ def sameWords (L : Library) : CommandElabM (Array String) := do
       out := out.push s!"\"{w}\" is defined in more than one file: {commas (ns.map (toString ·.1))}. Make each a phrase that says which it means."
   return out
 
+/-- Some table has a case where one of the two holds and the other doesn't. -/
+def toldApart (L : Library) (p q : Name) : Bool :=
+  L.tables.any fun (_, t) =>
+    match t.rows.lookup p, t.rows.lookup q with
+    | some a, some b => (a.zip b).any fun (x, y) => x.isSome && y.isSome && x != y
+    | _, _ => false
+
 def problems (L : Library) : CommandElabM (Array String) := do
   let env ← getEnv
   let mut bad := ← sameWords L
@@ -315,6 +322,28 @@ def problems (L : Library) : CommandElabM (Array String) := do
     for (p, cells) in t.rows do
       unless L.isA p .phrase do bad := bad.push s!"{n} has {p}, which isn't a phrase."
       unless cells.length == t.cases.length do bad := bad.push s!"{n} has {cells.length} answers for {p} and {t.cases.length} cases."
+  -- Two phrases behind one word, about the same kind of thing, have to be told apart by a case: otherwise
+  -- nobody can say which an argument means, and they may be one idea under two names.
+  let mut byWord : Std.HashMap String (Array Name) := {}
+  for p in (L.all .phrase).toList do
+    if let some w := phraseExt.getParam? env p then byWord := byWord.insert w ((byWord.getD w #[]).push p)
+  for (w, ps) in byWord.toList do
+    let ps := ps.qsort (·.toString < ·.toString)
+    for i in [0:ps.size] do
+      for j in [i+1:ps.size] do
+        let (p, q) := (ps[i]!, ps[j]!)
+        let (some ip, some iq) := (env.find? p, env.find? q) | continue
+        unless ip.type == iq.type do continue
+        if ip.value? == iq.value? then continue  -- reported below, whatever the word
+        unless toldApart L p q do
+          bad := bad.push s!"{p} and {q} both stand behind \"{w}\", and no case tells them apart. Add a case to a table where one holds and the other doesn't, or keep one if they're the same idea. `scripts/library word \"{w}\"` shows what's there."
+  -- The same definition under two names is one idea, whatever words they stand behind.
+  let ps := (L.all .phrase).toList.toArray.qsort (·.toString < ·.toString)
+  for i in [0:ps.size] do
+    for j in [i+1:ps.size] do
+      let (some ip, some iq) := (env.find? ps[i]!, env.find? ps[j]!) | continue
+      if ip.type == iq.type && ip.value?.isSome && ip.value? == iq.value? then
+        bad := bad.push s!"{ps[i]!} and {ps[j]!} are defined the same way, so they're one idea. Keep one."
   return bad
 
 /-- Phrases that give the same answer in every case. -/

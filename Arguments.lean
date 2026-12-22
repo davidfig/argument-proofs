@@ -14,6 +14,7 @@ import Arguments.Areas.Governing.Table
 import Arguments.Areas.Governing.Vote.Claims
 import Arguments.Areas.Governing.Vote.Phrases
 import Arguments.Areas.Government.Phrases
+import Arguments.Areas.Government.Table
 import Arguments.Areas.Power.Cases
 import Arguments.Areas.Power.Claims
 import Arguments.Areas.Power.Ledger
@@ -24,6 +25,7 @@ import Arguments.Areas.Standing.Ledger
 import Arguments.Areas.Standing.Phrases
 import Arguments.Areas.Standing.Table
 import Arguments.Areas.Voting.Phrases
+import Arguments.Areas.Voting.Table
 import Arguments.Believing.TenPeople
 import Arguments.Challenges
 import Arguments.Core.Check

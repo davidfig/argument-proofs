@@ -15,7 +15,7 @@ python3 scripts/test_checks.py   # breaks a copy on purpose, to make sure the ch
 
 **Cases are at the center.** `Areas/<area>/` holds concrete situations. Nearly everyone judges a `@[clear_case]` the same way. People disagree about an `@[open_case]`. Every phrase and claim is tried on them, so one new case re-tests everything older.
 
-**Phrases, not words.** If a word can mean two things, it's the wrong word. `@[phrase "free"] NobodyCouldInterfere` is one idea, and "free" is only the signpost to it. Using one name for two things in two files is an error. Phrases that give the same answer in every case are reported, since they may be one idea.
+**Phrases, not words.** If a word can mean two things, it's the wrong word. `@[phrase "free"] NobodyCouldInterfere` is one idea, and "free" is only the signpost to it. Using one name for two things in two files is an error. So is a phrase behind a word that no case tells apart from the word's other phrases, and two phrases with the same definition. Phrases that give the same answer in every case are reported, and `scripts/library duplicates` lists pairs that look like one idea under two names: same answers, same parts, similar descriptions.
 
 **Areas, each with its own small world.** Power over others, being treated as an equal, votes, evidence, forms of government. Where they meet is in `Areas/Bridges.lean`.
 

@@ -89,6 +89,10 @@ TESTS = [
     ["Evidence.XClockOpen is an open question, but it isn't shown"]),
   ("an open question read by name", exploit("def xPeek (s : Settings) : Bool := s `hidden != 0"), ["xPeek reads an open question by name"]),
   ("a file that can't be imported", badname, ["can't be imported", "My Notes.lean"]),
+  ("two phrases behind one word that no case tells apart", edit("Arguments/Areas/Voting/Phrases.lean", "end Phrases", "/-- Most aren't made worse off. -/\n@[phrase \"majority\"]\ndef MostArentWorseOff (m : Measure) : Bool := (m.filter fun e => decide (0 ≤ e)).length * 2 > m.length\n\nend Phrases"),
+    ["Phrases.MostArentHurt and Phrases.MostArentWorseOff both stand behind \"majority\", and no case tells them apart"]),
+  ("one idea under two words", edit("Arguments/Areas/Voting/Phrases.lean", "end Phrases", "/-- More than half gain. -/\n@[phrase \"popular\"]\ndef MostAreBetterOff (m : Measure) : Bool := 2 * (m.filter fun e => decide (0 < e)).length > m.length\n\nend Phrases"),
+    ["Phrases.MostAreBetterOff and Phrases.MostGain are defined the same way"]),
   ("a file with no record", edit("Arguments/Government/Conflict.lean", "@[argument] def", "def"), ["Government/Conflict has 0 records"]),
 ]
 

@@ -46,13 +46,15 @@ theorem losing_say_is_worse (r s : Regime) (none : ¬ HaveSay r) (say : HaveSay 
 
 #premises losing_say_is_worse
 
--- Madison's "faction", roughly, is `Phrases.GroupThatAbuses`.
+-- Madison's "faction" is `Phrases.GroupThatAbuses`. Here the rulers are united by ruling together, share an
+-- interest, and abuse others' rights.
 
 /-- Taking away people's say doesn't end faction. It puts one in charge. -/
 theorem taking_away_say_leaves_a_faction (r : Regime) (none : ¬ HaveSay r) :
-    ∃ g, Rules g r ∧ Phrases.GroupThatAbuses SharesInterest (Abuses · r) g :=
+    ∃ g, Rules g r ∧
+      Phrases.GroupThatAbuses (Rules · r) (fun _ => False) SharesInterest (Abuses · r) (fun _ => False) g :=
   have ⟨g, rules, shares⟩ := someone_rules r none
-  ⟨g, rules, shares, unchecked_rulers_abuse r g none rules⟩
+  ⟨g, rules, rules, .inr shares, .inl (unchecked_rulers_abuse r g none rules)⟩
 
 #premises taking_away_say_leaves_a_faction
 

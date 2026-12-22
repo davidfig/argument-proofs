@@ -6,6 +6,8 @@
   library show <id>                    one argument, phrase, case, claim or result, with what it's linked to
   library word <word>                  the ideas behind an everyday word, and the cases that tell them apart
   library search <text>                find anything that says this
+  library duplicates [id] [--text <what a new phrase would say>]
+                                       phrases that may be one idea under two names, or that a new one would repeat
   library waiting                      challenges only a person can settle
   library new <Folder/Name> --area <area> --title <title>      start an argument's file
   library try <file.lean> [--as Arguments/X.lean]              what would this break? (changes nothing)
@@ -90,14 +92,67 @@ def search(args):
             if text in json.dumps({a: b for a, b in x.items() if a != "lean"}, ensure_ascii=False).lower()]
     show(args, hits, "\n".join(f"{h['kind'].rstrip('s')} {h['id']}: {h['says']}" for h in hits) or "nothing")
 
+STOP = set("a an the and or of to in on at by for is are be it its that this who whom what which whoever as if so "
+             "than then not no nor can could would should their they them there one any some every each all".split())
+def stem(w):
+    for end in ("ing", "ed", "er", "es", "ly", "e", "s"):
+        if w.endswith(end) and len(w) - len(end) >= 3: return w[:-len(end)]
+    return w
+def words(text): return {stem(w) for w in re.findall(r"[a-z']+", text.lower()) if w not in STOP and len(w) > 2}
+def overlap(a, b): return len(a & b) / len(a | b) if a and b else 0.0
+def body(p): return re.sub(r"\s+", " ", p["lean"].split(":=", 1)[-1]).strip()
+
+def compare(lib, p, q):
+    """How alike two phrases look, with the reasons, and any case that tells them apart."""
+    score, why, apart = 0.0, [], []
+    same_type = p.get("type") == q.get("type")
+    if same_type: why.append(f"same type ({p['type']})")
+    for t in lib["tables"]:
+        if p["id"] not in t["phrases"] or q["id"] not in t["phrases"]: continue
+        a, b = t["cells"][t["phrases"].index(p["id"])], t["cells"][t["phrases"].index(q["id"])]
+        known = [(c, x, y) for c, x, y in zip(t["cases"], a, b) if x is not None and y is not None]
+        differ = [c.split(".")[-1] for c, x, y in known if x != y]
+        apart += differ
+        if known and not differ: score += 3; why.append(f"same answer on all {len(known)} cases both are tried on")
+        elif len(known) >= 5 and len(differ) <= len(known) // 5: score += 1; why.append(f"differ on only {len(differ)} of {len(known)} cases")
+    if same_type and body(p) == body(q): score += 3; why.append("the same definition")
+    parts = overlap(set(p.get("builtFrom", [])), set(q.get("builtFrom", [])))
+    if parts >= 0.6 and len(p.get("builtFrom", [])) >= 2: score += 1.5 * parts; why.append(f"built from mostly the same parts ({parts:.0%})")
+    text = overlap(words(p["says"]), words(q["says"]))
+    if text >= 0.3: score += 2 * text; why.append(f"described in similar words ({text:.0%})")
+    if apart: score -= 1
+    if not same_type: score /= 2
+    return score, why, apart
+
+def duplicates(args):
+    lib = load(); ps = lib["phrases"]
+    if args.text:
+        mine = words(args.text)
+        hits = sorted(((overlap(mine, words(p["says"] + " " + p["word"])), p) for p in ps), key=lambda h: -h[0])
+        hits = [(v, p) for v, p in hits if v > 0][:8]
+        show(args, [{"id": p["id"], "word": p["word"], "says": p["says"], "likeness": round(v, 2)} for v, p in hits],
+             "\n".join(f"{v:.0%}  {p['id']} (\"{p['word']}\"): {p['says']}" for v, p in hits) or
+             "nothing in the library is described like that")
+        return
+    only = find(lib, args.id)[1]["id"] if args.id else None
+    found = []
+    for i, p in enumerate(ps):
+        for q in ps[i + 1:]:
+            if only and only not in (p["id"], q["id"]): continue
+            score, why, apart = compare(lib, p, q)
+            if score >= 1.5 or (only and score > 0):
+                found.append({"phrases": [p["id"], q["id"]], "words": [p["word"], q["word"]], "score": round(score, 2),
+                              "why": why, "toldApartBy": sorted(set(apart))})
+    found.sort(key=lambda f: -f["score"])
+    lines = []
+    for f in found:
+        lines.append(f"{f['score']:.1f}  {f['phrases'][0]} (\"{f['words'][0]}\") and {f['phrases'][1]} (\"{f['words'][1]}\")")
+        lines.append("     " + "; ".join(f["why"]) + (f". Told apart by {', '.join(f['toldApartBy'])}." if f["toldApartBy"] else ". No case tells them apart."))
+    show(args, found, "\n".join(lines) or "no phrases look alike")
+
 def waiting(args):
     hits = [c for c in load()["challenges"] if c["outcome"] == "undecided"]
     show(args, hits, "\n".join(f"{c['id']}, to {c['to']}: {c['says']}" for c in hits) or "nothing is waiting")
-
-def add_import(root, module):
-    path = os.path.join(root, "Arguments.lean")
-    text, line = open(path).read(), f"import {module}\n"
-    if line not in text: open(path, "w").write(line + text)
 
 def lean(s): return json.dumps(s, ensure_ascii=False)
 
@@ -128,8 +183,7 @@ namespace {space}
 
 end {space}
 ''')
-    add_import(ROOT, path[:-5].replace("/", "."))
-    print(f"{path}, and it's imported in Arguments.lean")
+    print(f"{path}. scripts/imports adds it to Arguments.lean on the next check.")
 
 def try_(args):
     source = os.path.abspath(args.file)
@@ -141,7 +195,6 @@ def try_(args):
         shutil.rmtree(os.path.join(copy, ".lake/checking"), ignore_errors=True)
         os.makedirs(os.path.dirname(os.path.join(copy, target)), exist_ok=True)
         shutil.copyfile(source, os.path.join(copy, target))
-        add_import(copy, target[:-5].replace("/", "."))
         code = subprocess.call([os.path.join(copy, "scripts/watch.sh"), "--once"], cwd=copy)
     print("Nothing in the library was changed.")
     sys.exit(code)
@@ -190,6 +243,7 @@ def command(name, run, *names, reads=True):
 command("check", check, reads=False)
 command("list", list_).add_argument("area", nargs="?")
 command("show", show_, "id"); command("word", word, "word"); command("search", search, "text"); command("waiting", waiting)
+c = command("duplicates", duplicates); c.add_argument("id", nargs="?"); c.add_argument("--text")
 c = command("new", new, "path", reads=False); c.add_argument("--area", required=True); c.add_argument("--title", required=True)
 command("try", try_, "file", reads=False).add_argument("--as", dest="as_")
 command("packet", packet, "id", reads=False)

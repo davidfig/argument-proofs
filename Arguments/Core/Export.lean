@@ -148,8 +148,13 @@ def libraryJson (L : Library) : CommandElabM Json := do
       ("cases", names (inArea .case n)), ("claims", names (inArea .claim n))]
   let phrases ← (L.all .phrase).mapM fun n => do
     let users := ((L.usedBy n).toList.filterMap fun u => (L.argumentOf u).map (·.1)).eraseDups
+    let some i := env.find? n | return Json.null
+    let ty := toString (← liftTermElabM (ppExpr i.type))
+    -- What the definition is built from, inside the library: for finding phrases that may be one idea.
+    let parts := (i.value?.map (·.getUsedConstants) |>.getD #[]).filter fun c => c != n && L.ds.any (·.1 == c)
     return Json.mkObj ((← place L n) ++ [("area", orNull (L.areaOf n)), ("says", ← says n),
-      ("word", (phraseExt.getParam? env n).getD ""), ("usedBy", names users), ("madeBy", orNull (L.madeBy n))])
+      ("word", (phraseExt.getParam? env n).getD ""), ("usedBy", names users), ("madeBy", orNull (L.madeBy n)),
+      ("type", ty), ("builtFrom", Json.arr (parts.toList.eraseDups.toArray.map fun c => Json.str (toString c)))])
   let cases ← (L.all .case).mapM fun n => do
     return Json.mkObj ((← place L n) ++ [("area", orNull (L.areaOf n)), ("says", ← says n),
       ("verdict", if openCaseExt.hasTag env n then "open" else "clear"), ("madeBy", orNull (L.madeBy n)),
