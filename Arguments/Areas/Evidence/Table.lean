@@ -10,6 +10,7 @@ def hearings : List (Lean.Name × (Σ p w, Hearing p w)) := [
   (``stoppedClock, ⟨_, _, stoppedClock⟩), (``alwaysSaysYoureWell, ⟨_, _, alwaysSaysYoureWell⟩),
   (``fallibleWitness, ⟨_, _, fallibleWitness⟩), (``knownLiar, ⟨_, _, knownLiar⟩),
   (``nineRepeatIt, ⟨_, _, nineRepeatIt⟩), (``secondWitness, ⟨_, _, secondWitness⟩), (``sameTeacher, ⟨_, _, sameTeacher⟩), (``sharedBlindSpot, ⟨_, _, sharedBlindSpot⟩),
+  (``followerWhoChoosesWell, ⟨_, _, followerWhoChoosesWell⟩),
   (``carefulRepeater, ⟨_, _, carefulRepeater⟩), (``oneAgainstTwo, ⟨_, _, oneAgainstTwo⟩),
   (``freeButProud, ⟨_, _, freeButProud⟩), (``hiddenCopy, ⟨_, _, hiddenCopy⟩),
   (``rareIllnessTest, ⟨_, _, rareIllnessTest⟩), (``untriedThermometer, ⟨_, _, untriedThermometer⟩)]

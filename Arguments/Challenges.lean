@@ -363,4 +363,39 @@ namespace Challenges
   outcome := .upheld
   reply := "Right. The case now says what it models, and the theorem proves each counts alone."
 
+@[challenge] def five1 : Challenge where
+  to := `Evidence.NeverUnlessTheFirstDoesAddsNothing
+  date := "2026-12-23"
+  says := "This was called 'only repeats', and it also covers a friend who reads the scan perfectly and speaks up only to confirm. So the clash refuted a claim nobody makes."
+  outcome := .upheld
+  reply := "Right, and it was the worst mistake here. A mere repeater is now someone whose answer depends only on what the first person said, and it's proved that they add nothing. The friend who chooses doctors is described as knowing something you don't."
+
+@[challenge] def five2 : Challenge where
+  to := `Believing.FiveAgree.five_can_be_worth_less_than_two
+  date := "2026-12-23"
+  says := "It said the other three can only be wrong when those two are. Each of them is also wrong alone."
+  outcome := .upheld
+  reply := "Right, it was backwards. Whenever the two are both wrong about bad work, so are the other three."
+
+@[challenge] def five3 : Challenge where
+  to := `Believing.FiveAgree.record
+  date := "2026-12-23"
+  says := "'14 to 1 is the least it could be' had no proof, and it's only true if the pairs are wrong together 3 times in 60 on good work as well as bad. If that holds only for bad work, it's 10 to 1."
+  outcome := .upheld
+  reply := "Right. The condition is now stated, and the least is proved for any five who meet it."
+
+@[challenge] def five4 : Challenge where
+  to := `Believing.FiveAgree.record
+  date := "2026-12-23"
+  says := "Even odds beforehand are built in and never said. If one piece of work in ten is good, 14 to 1 leaves it about 61% likely."
+  outcome := .upheld
+  reply := "Right. The first step and an ending now say so."
+
+@[challenge] def five5 : Challenge where
+  to := `Believing.FiveAgree.record
+  date := "2026-12-23"
+  says := "It said that counting how often all five are wrong together answers the question. How often all five pass good work matters too. And with work of varying difficulty five are better than two."
+  outcome := .upheld
+  reply := "Right. It now asks for both counts, and the opponent's reply gives the ordinary case."
+
 end Challenges

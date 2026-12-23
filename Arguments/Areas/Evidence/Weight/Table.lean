@@ -8,6 +8,7 @@ open Phrases Cases
 
 def seconds : List (Lean.Name × (Σ p w, Hearing p w)) := [
   (``secondWitness, ⟨_, _, secondWitness⟩), (``sameTeacher, ⟨_, _, sameTeacher⟩), (``sharedBlindSpot, ⟨_, _, sharedBlindSpot⟩),
+  (``followerWhoChoosesWell, ⟨_, _, followerWhoChoosesWell⟩),
   (``nineRepeatIt, ⟨_, _, nineRepeatIt⟩), (``carefulRepeater, ⟨_, _, carefulRepeater⟩),
   (``hiddenCopy, ⟨_, _, hiddenCopy⟩)]
 

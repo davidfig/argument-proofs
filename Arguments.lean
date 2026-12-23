@@ -32,6 +32,7 @@ import Arguments.Areas.Standing.Phrases
 import Arguments.Areas.Standing.Table
 import Arguments.Areas.Voting.Phrases
 import Arguments.Areas.Voting.Table
+import Arguments.Believing.FiveAgree
 import Arguments.Believing.SecondOpinion
 import Arguments.Believing.TenPeople
 import Arguments.Challenges

@@ -166,6 +166,19 @@ than the first alone gave you. -/
   now p := if p = 0 then none else some .saysSo
   actual := 3
 
+/-- A doctor may be good (right three times in four) or no better than guessing, and you can't tell which. A
+friend who can tell repeats what this one says if the doctor is good, and otherwise says nothing, and you know
+that about your friend. The doctor told you, and now your friend says it too. CLEAR: more reason than the doctor
+alone gave you. The friend has no opinion of their own about the illness, and does know something you don't:
+whether this doctor is good. -/
+@[clear_case] def followerWhoChoosesWell : Hearing 2 16 where
+  isSo w := w.val < 8
+  says p w := if p = 0 || w.val % 8 < 4 then yesOrNo ([0, 4, 5].contains (w.val % 8) != decide (w.val < 8))
+    else .saysNothing
+  before p := if p = 0 then some .saysSo else none
+  now p := if p = 0 then none else some .saysSo
+  actual := 1
+
 /-- One witness says it's so and two just as good, who saw it for themselves, deny it. CLEAR: no reason to
 believe it, though someone told you so. -/
 @[clear_case] def oneAgainstTwo : Hearing 3 54 where

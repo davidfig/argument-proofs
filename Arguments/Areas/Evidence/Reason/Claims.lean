@@ -26,6 +26,8 @@ open Phrases Cases
 @[claim] def SameTeacher (e : MoreReason) : Prop := e.moreReason sameTeacher
 /-- Two who were taught to miss the same things, and not to see the same things that aren't there, still add something. -/
 @[claim] def SharedBlindSpot (e : MoreReason) : Prop := e.moreReason sharedBlindSpot
+/-- Someone who only repeats a source, and is good at choosing which sources to repeat, adds something. -/
+@[claim] def FollowerWhoChoosesWell (e : MoreReason) : Prop := e.moreReason followerWhoChoosesWell
 /-- Someone who passes on what they heard, but not when it strikes them as false, adds something. -/
 @[claim] def CarefulRepeater (e : MoreReason) : Prop := e.moreReason carefulRepeater
 /-- One witness saying so is no reason when two just as good deny it. -/
@@ -38,6 +40,15 @@ open Phrases Cases
 it's no more reason than you had. -/
 @[claim] def BoundToSayItNoReason (e : MoreReason) : Prop :=
   ∀ {people ways : Nat} (h : Hearing people ways), h.seems = h.says → ¬ MightNotHaveHeardIt h → ¬ e.moreReason h
+
+/-- If what someone answers depends only on what the first person answered, and you know that, they add nothing.
+Alvin Goldman ("Experts: Which Ones Should You Trust?", 2001) says this of a follower who believes whatever their
+guru does. David Coady ("When Experts Disagree", 2006) replies that whom someone chose to follow can tell you
+something. Both fit here: a follower who chooses is answering to more than what the guru said. (Goldman from
+summaries and Coady from the abstract and summaries, not the full texts.) -/
+@[claim] def MereRepeaterAddsNothing (e : MoreReason) : Prop :=
+  ∀ {ways : Nat} (h : Hearing 2 ways), h.seems = h.says → (h.before 0).isSome = true → h.before 1 = none →
+    h.now 0 = none → (∃ f : Answer → Answer, ∀ w, h.says 1 w = f (h.says 0 w)) → ¬ e.moreReason h
 
 /-! ## Turned away -/
 
@@ -71,6 +82,17 @@ it's no more reason than you had. -/
 
 @[clash] theorem every_voice_adds_counts_the_rumor (e : MoreReason) (every : EveryVoiceAdds e)
     (rumor : NineRepeatIt e) : False := rumor (every nineRepeatIt ⟨1, by decide, by decide⟩ (by decide))
+
+/-- Someone who never says it unless the first person does adds nothing. It sounds like the claim that a mere
+follower adds nothing, and covers more: they may have been careful about when to follow, or have looked for
+themselves. -/
+@[contested] def NeverUnlessTheFirstDoesAddsNothing (e : MoreReason) : Prop :=
+  ∀ {ways : Nat} (h : Hearing 2 ways), h.before 0 = some .saysSo → h.now 0 = none → h.now 1 = some .saysSo →
+    (∀ w, h.says 1 w = .saysSo → h.says 0 w = .saysSo) → ¬ e.moreReason h
+
+@[clash] theorem choosing_whom_to_follow_can_add (e : MoreReason) (nothing : NeverUnlessTheFirstDoesAddsNothing e)
+    (chooses : FollowerWhoChoosesWell e) : False :=
+  nothing followerWhoChoosesWell rfl rfl rfl (by decide +kernel) chooses
 
 /-- If anyone says so, that's a reason, whoever denies it. -/
 @[contested] def OnlyCountTheYeses (e : MoreReason) : Prop :=
@@ -124,6 +146,33 @@ theorem bound_to_say_it {p w : Nat} (h : Hearing p w) (bound : ¬ MightNotHaveHe
 theorem bound (s : Settings) : BoundToSayItNoReason (moreReasons s) := fun h r b m =>
   bound_to_say_it h b ((when_youre_right_about_them s h r).mp m)
 
+theorem repeater (s : Settings) : MereRepeaterAddsNothing (moreReasons s) := by
+  intro ways h r first quiet still ⟨f, only⟩ m
+  have m := (when_youre_right_about_them s h r).mp m
+  obtain ⟨a, ha⟩ := Option.isSome_iff_exists.mp first
+  have b : ∀ w, fits h.says h.before w = (h.says 0 w == a) := fun w => by
+    simp [fits, List.finRange_succ, ha, quiet]
+  have said : ∀ w, fits h.says h.before w = true → h.says 1 w = f a := fun w hw => by
+    rw [b w] at hw; rw [only w, eq_of_beq hw]
+  by_cases fit : ∀ c, h.now 1 = some c → f a = c
+  · refine bound_to_say_it h (fun ⟨w, hb, hn⟩ => ?_) m
+    have : fits h.says h.now w = true := by
+      cases e : h.now 1 with
+      | none => simp [fits, List.finRange_succ, still, e]
+      | some c => simp [fits, List.finRange_succ, still, e, said w hb, fit c e]
+    rw [this] at hn; exact absurd hn (by decide)
+  · obtain ⟨c, hc⟩ := Classical.not_forall.mp fit
+    obtain ⟨e, ne⟩ := Classical.not_imp.mp hc
+    have never : fitAfter h h.says true = 0 := by
+      unfold fitAfter count
+      refine List.countP_eq_zero.mpr fun w _ hw => ?_
+      simp only [Bool.and_eq_true] at hw
+      have := hw.2.2
+      simp [fits, List.finRange_succ, still, e, said w hw.2.1] at this
+      exact ne this
+    unfold MoreLikelyThanBefore raisesTheOdds at m
+    rw [never] at m; omega
+
 theorem clock (s : Settings) : StoppedClock (moreReasons s) := fun m =>
   absurd ((when_youre_right_about_them s _ rfl).mp m) (by unfold MoreLikelyThanBefore; decide +kernel)
 theorem well (s : Settings) : TestThatSaysYoureWell (moreReasons s) := fun m =>
@@ -141,6 +190,8 @@ theorem careful (s : Settings) : CarefulRepeater (moreReasons s) :=
 theorem teacher (s : Settings) : SameTeacher (moreReasons s) :=
   (when_youre_right_about_them s _ rfl).mpr (by unfold MoreLikelyThanBefore; decide +kernel)
 theorem blind_spot (s : Settings) : SharedBlindSpot (moreReasons s) :=
+  (when_youre_right_about_them s _ rfl).mpr (by unfold MoreLikelyThanBefore; decide +kernel)
+theorem follower (s : Settings) : FollowerWhoChoosesWell (moreReasons s) :=
   (when_youre_right_about_them s _ rfl).mpr (by unfold MoreLikelyThanBefore; decide +kernel)
 theorem outnumbered (s : Settings) : OneAgainstTwo (moreReasons s) := fun m =>
   absurd ((when_youre_right_about_them s _ rfl).mp m) (by unfold MoreLikelyThanBefore; decide +kernel)

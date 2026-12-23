@@ -59,4 +59,57 @@ theorem independent_adds_its_full_weight (h : Hearing people ways) (ind : OnlyTh
     _ = b * mT * (c * nF) := by rw [f]
     _ = b * c * (mT * nF) := by ac_rfl
 
+/-! ## Medicine's formula
+
+Two medical tests can go wrong together, and medicine records that twice: once among people who are ill and
+once among people who are well. Each is a covariance, how much oftener the two come up together than chance
+would have it. (Equations 6 to 8 of Subtil, Oliveira and Pacheco, "The cost of not having a perfect reference in
+diagnostic accuracy studies", 2016, https://arxiv.org/abs/1608.06677. None of this is new here. What's shown is
+that it agrees with this library's phrases.) -/
+
+/-- How much oftener what you'd heard and what you hear now come together than chance would have it, among the
+ways it's so, or isn't. It's medicine's covariance times the square of the number of ways, so it stays a whole
+number. -/
+def beyondChance (h : Hearing people ways) (so : Bool) : Int :=
+  (fitAfter h h.says so : Int) * ways' h so - (fitBefore h h.says so : Int) * fitNow h so
+
+/-- "Nothing links them but the truth" is medicine's conditional independence: both covariances are zero. -/
+theorem independent_iff_none_beyond_chance (h : Hearing people ways) :
+    OnlyTheTruthLinksThem h ↔ ∀ so, beyondChance h so = 0 := by
+  unfold OnlyTheTruthLinksThem beyondChance ways' fitNow
+  constructor
+  · intro i so
+    have := congrArg (Nat.cast (R := Int)) (i so)
+    push_cast at this; omega
+  · intro z so
+    have := z so
+    have e : ((fitAfter h h.says so * (count fun w => h.isSo w == so) : Nat) : Int) =
+        ((fitBefore h h.says so * (count fun w => h.isSo w == so && fits h.says h.now w) : Nat) : Int) := by
+      push_cast; omega
+    exact Int.ofNat.inj e
+
+/-- The two weights differ by what's beyond chance on each side. -/
+theorem weights_differ_by (h : Hearing people ways) :
+    (((weightGiven h).1 * (weightAlone h).2 : Nat) : Int) - ((weightGiven h).2 * (weightAlone h).1 : Nat) =
+      beyondChance h true * (fitBefore h h.says false * fitNow h false) -
+        beyondChance h false * (fitBefore h h.says true * fitNow h true) := by
+  unfold beyondChance weightGiven weightAlone
+  push_cast
+  grind
+
+/-- Exactly when a second voice counts for less than it would alone: when their coming together beyond chance is
+greater, for its size, where it isn't so than where it is. -/
+theorem counts_for_less_iff (h : Hearing people ways) : AddsLessThanAlone h ↔
+    beyondChance h true * (fitBefore h h.says false * fitNow h false) <
+      beyondChance h false * (fitBefore h h.says true * fitNow h true) := by
+  have := weights_differ_by h
+  unfold AddsLessThanAlone; omega
+
+/-- And exactly when it counts for more. -/
+theorem counts_for_more_iff (h : Hearing people ways) : AddsMoreThanAlone h ↔
+    beyondChance h false * (fitBefore h h.says true * fitNow h true) <
+      beyondChance h true * (fitBefore h h.says false * fitNow h false) := by
+  have := weights_differ_by h
+  unfold AddsMoreThanAlone; omega
+
 end Phrases

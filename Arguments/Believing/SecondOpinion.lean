@@ -109,13 +109,16 @@ theorem wrong_together_counts_once (s : Settings) (h : Hearing 2 ways) (r : h.se
       says := "Which mistakes they share matters, not how many. Two radiologists who miss the same faint tumors are wrong together as often as the students, and the second counts for more: 2 to 1 becomes 6 to 1." },
     { verdict := .follows, by_ := ``matching_stories_count_against,
       says := "And agreeing too well can count against it." },
+    { verdict := .follows, by_ := ``Phrases.counts_for_less_iff,
+      says := "Exactly when it counts for less is known. Medicine measures how often two tests come up together beyond chance, once for the ill and once for the well. The second counts for less when that's greater, for its size, where it isn't so." },
     { verdict := .follows, by_ := ``wrong_together_counts_once,
       says := "Two who'd answer the same in every case, and are known to, are worth one, however good each is." }]
   opponent := "You can't know which mistakes they share, so in practice you count heads."
   endings := [
+    .fact "How often do two AIs both accept something false? Gorbett, Shaham and Jana (\"Decomposing and Detecting Shared Error Across Models\", 2026, https://arxiv.org/abs/2611.38906) measured it. On three of their datasets, 8 to 37% of what two models both accepted was false.",
     .fact "When it isn't so and one says it is, how often does the other? Past cases where the truth came out give a sample, not the answer.",
     .model "Several AIs trained the same way are students of one teacher. Before counting their agreement, measure how often they raise the same false alarms. Shared blind spots don't count against a yes.",
-    .model "Between the extremes, nothing here ties a measured rate of shared false alarms to a weight. That's the next step.",
+    .proved "How much two agreeing are worth, given how good each is and how often they come together on each side. The formula is from medical testing (Subtil, Oliveira and Pacheco, 2016).",
     .model "Someone who knows what the first said, and says it partly because of that."]
   adds := [`Phrases.AddsItsFullWeight, `Phrases.AddsLessThanAlone, `Phrases.AddsMoreThanAlone, `Cases.sameTeacher, `Evidence.SameTeacher,
     `Cases.sharedBlindSpot, `Evidence.SharedBlindSpot]
