@@ -1,4 +1,4 @@
-import Arguments.Areas.Evidence.Ledger
+import Arguments.Areas.Evidence.Enough.Claims
 import Arguments.Areas.Power.Claims
 import Arguments.Core.Record
 
@@ -35,8 +35,10 @@ theorem same_mistakes_are_copies {ways : Nat} (s : Settings) (h : Hearing 2 ways
 
 /-! ## Agreement isn't always a good sign -/
 
-/-- Two suspects are asked for their story. Each alone would be some reason to believe it. But honest
-people often leave something out, and these two only both give it in full if they agreed on it. -/
+/-- Two suspects are asked whether they were together that night. The model has no details, only yes and no.
+Each alone would be some reason to believe it. If it's true, each speaks up only some of the time, and not
+always the same times. If it's false, they both speak up whenever either does, as people who'd agreed a story
+beforehand would. -/
 def matchingStories (first both : Bool) : Hearing 2 12 where
   isSo w := w.val < 6
   says p w := if (if p = 0 then w.val < 4 || (6 ≤ w.val && w.val < 9) else 2 ≤ w.val && w.val < 9)

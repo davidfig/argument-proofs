@@ -1,9 +1,13 @@
 import Arguments.Areas.Areas
 import Arguments.Areas.Bridges
-import Arguments.Areas.Evidence.Hearing
-import Arguments.Areas.Evidence.Ledger
+import Arguments.Areas.Evidence.Enough.Claims
+import Arguments.Areas.Evidence.Enough.Phrases
 import Arguments.Areas.Evidence.Phrases
+import Arguments.Areas.Evidence.Reason.Claims
+import Arguments.Areas.Evidence.Reason.Phrases
 import Arguments.Areas.Evidence.Table
+import Arguments.Areas.Evidence.Weight.Phrases
+import Arguments.Areas.Evidence.Weight.Table
 import Arguments.Areas.Governing.Escape.Claims
 import Arguments.Areas.Governing.Escape.Phrases
 import Arguments.Areas.Governing.Rule.Claims
@@ -26,6 +30,7 @@ import Arguments.Areas.Standing.Phrases
 import Arguments.Areas.Standing.Table
 import Arguments.Areas.Voting.Phrases
 import Arguments.Areas.Voting.Table
+import Arguments.Believing.SecondOpinion
 import Arguments.Believing.TenPeople
 import Arguments.Challenges
 import Arguments.Core.Check

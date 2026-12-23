@@ -54,7 +54,7 @@ def unlisted(root): open(os.path.join(root, "Arguments/Loose.lean"), "w").write(
 def exploit(body):
     def go(root):
         open(os.path.join(root, "Arguments/Areas/Evidence/Exploit.lean"), "w").write(
-            "import Arguments.Areas.Evidence.Ledger\nnamespace Evidence\nopen Phrases Cases\n" + body + "\nend Evidence\n")
+            "import Arguments.Areas.Evidence.Enough.Claims\nnamespace Evidence\nopen Phrases Cases\n" + body + "\nend Evidence\n")
     return go
 def badname(root): open(os.path.join(root, "Arguments/My Notes.lean"), "w").write("-- nothing\n")
 
@@ -80,7 +80,7 @@ TESTS = [
   ("an open question settled where it's answered", edit("Arguments/Areas/Governing/Say/Claims.lean", ".tooYoung => (s.yes youthIsAReason)", ".tooYoung => true"), ["Say/Claims.lean"]),
   ("an open question shown only one way", edit("Arguments/Areas/Governing/Say/Claims.lean", "theorem young_open", "example"), ["Governing.TooYoungToVote is an open question, but it isn't shown"]),
   ("a claim shown for one setting only", edit("Arguments/Areas/Governing/Say/Claims.lean", "theorem tourist (s : Settings) : Tourist (sayComplaints s)", "example (s : Settings) : Tourist (sayComplaints s)"), ["Governing.Tourist is accepted, but nothing shows"]),
-  ("an open question under another's name", edit("Arguments/Areas/Evidence/Ledger.lean", "@[knob] def strict : Knob := ⟨decl_name%⟩", "@[knob] def strict : Knob := ⟨`Evidence.goesByWhatYouCanTell⟩"), ["Evidence.strict is an open question named"]),
+  ("an open question under another's name", edit("Arguments/Areas/Evidence/Enough/Claims.lean", "@[knob] def strict : Knob := ⟨decl_name%⟩", "@[knob] def strict : Knob := ⟨`Evidence.goesByWhatYouCanTell⟩"), ["Evidence.strict is an open question named"]),
   ("a meaning no setting reaches", exploit("@[claim] def XFalse (e : MoreReason) : Prop := False\n@[meaning] def xVoid (v : Empty) : MoreReason := nomatch v\ntheorem x_false : ∀ v : Empty, XFalse (xVoid v) := fun v => nomatch v"),
     ["xVoid is a meaning, but it has to take all of Settings", "Evidence.XFalse is accepted, but nothing shows"]),
   ("a second meaning for one dispute", exploit("@[meaning] def xLax (s : Settings) : MoreReason := ⟨fun _ => True⟩\n@[claim] def XLiarCounts (e : MoreReason) : Prop := e.moreReason knownLiar\ntheorem x_liar (s : Settings) : XLiarCounts (xLax s) := trivial"),

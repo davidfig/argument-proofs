@@ -328,4 +328,39 @@ namespace Challenges
   outcome := .upheld
   reply := "Right on both. The complaint is now only for people who aren't sworn backers, the claim is narrower, and a changing country is listed as something the model can't say."
 
+@[challenge] def opinion1 : Challenge where
+  to := `Believing.SecondOpinion.record
+  date := "2026-12-21"
+  says := "It says the fact to find out is how often the two are wrong together. Two radiologists who miss the same tumors are wrong together as often as the two students, and the second counts for more, not less."
+  outcome := .upheld
+  reply := "Right, and it changes the lesson for AI. What counts is how often they raise the same false alarms. Shared misses don't count against a yes. The radiologists are now a clear case."
+
+@[challenge] def opinion2 : Challenge where
+  to := `Believing.SecondOpinion.record
+  date := "2026-12-21"
+  says := "'Doubles' isn't what it refutes. It refutes 'counts in full', and an independent witness who's right nine times in ten takes 2 to 1 to 18 to 1."
+  outcome := .upheld
+  reply := "Right. The claim is now 'worth as much as the first would be alone'."
+
+@[challenge] def opinion3 : Challenge where
+  to := `Cases.secondWitness
+  date := "2026-12-21"
+  says := "Seeing it for yourself doesn't make two witnesses independent. Two people can look through the same fog."
+  outcome := .upheld
+  reply := "Right. The case now says nothing that would mislead one would mislead the other, and the theorem says that's built in."
+
+@[challenge] def opinion4 : Challenge where
+  to := `Believing.SecondOpinion.wrong_together_counts_once
+  date := "2026-12-21"
+  says := "It covers only exact copies you know to be copies, and a record of past cases is only a sample."
+  outcome := .upheld
+  reply := "Right. It now says so, and tying a measured rate to a weight is listed as the next step."
+
+@[challenge] def opinion5 : Challenge where
+  to := `Believing.SecondOpinion.matching_stories_count_against
+  date := "2026-12-21"
+  says := "The model has no story details, only yes and no, and it didn't prove that each suspect alone counts for something."
+  outcome := .upheld
+  reply := "Right. The case now says what it models, and the theorem proves each counts alone."
+
 end Challenges

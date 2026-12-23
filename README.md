@@ -41,7 +41,7 @@ python3 scripts/test_checks.py   # breaks a copy on purpose, to make sure the ch
 
 | | |
 | --- | --- |
-| `Arguments/Areas/` | The shared part. In governing, one folder per thing in dispute (`Rule/`, `Escape/`, `Say/`, `Vote/`), each with `Phrases.lean` (definitions and cases) and `Claims.lean` (claims, open questions, the library's meaning and its proofs) |
+| `Arguments/Areas/` | The shared part. In governing, one folder per thing in dispute (`Rule/`, `Escape/`, `Say/`, `Vote/`), each with `Phrases.lean` (definitions and cases) and `Claims.lean` (claims, open questions, the library's meaning and its proofs). Evidence is laid out the same way: `Reason/`, `Enough/`, and `Weight/` for how much a second voice adds |
 | `Arguments/Freedom/` | What is it to be free, to want something, for something to be yours |
 | `Arguments/Government/` | Madison (`Federalist10/`), `Brutus/`, and the wider debate (`Ratification/`) |
 | `Arguments/Believing/` | When is someone's word a reason to believe it? |

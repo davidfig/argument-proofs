@@ -1,18 +1,13 @@
-import Arguments.Areas.Evidence.Hearing
+import Arguments.Areas.Evidence.Reason.Phrases
 import Arguments.Core.Settings
 
-/-! What the library holds about being told things, all true together. Two things are in dispute, each with
-its own open questions, and one claim is about both. -/
+/-! What the library holds about when what you hear gives you more reason to believe it. How much reason is
+enough is in `Enough/`. -/
 
 /-- What's in dispute: when what you hear gives you more reason to believe it. -/
 structure Evidence.MoreReason where
   /-- What you hear gives you more reason to believe it than you had. -/
   moreReason : {people ways : Nat} → Hearing people ways → Prop
-
-/-- What's in dispute: when you have enough reason to believe it. -/
-structure Evidence.EnoughReason where
-  /-- After hearing it, you have enough reason to believe it. -/
-  enoughReason : {people ways : Nat} → Hearing people ways → Prop
 
 namespace Evidence
 open Phrases Cases
@@ -27,6 +22,10 @@ open Phrases Cases
 @[claim] def KnownLiar (e : MoreReason) : Prop := ¬ e.moreReason knownLiar
 /-- Nine people who'd repeat whatever the witness said add nothing to it. -/
 @[claim] def NineRepeatIt (e : MoreReason) : Prop := ¬ e.moreReason nineRepeatIt
+/-- Two students of one teacher, who share some of their mistakes, still add something. -/
+@[claim] def SameTeacher (e : MoreReason) : Prop := e.moreReason sameTeacher
+/-- Two who were taught to miss the same things, and not to see the same things that aren't there, still add something. -/
+@[claim] def SharedBlindSpot (e : MoreReason) : Prop := e.moreReason sharedBlindSpot
 /-- Someone who passes on what they heard, but not when it strikes them as false, adds something. -/
 @[claim] def CarefulRepeater (e : MoreReason) : Prop := e.moreReason carefulRepeater
 /-- One witness saying so is no reason when two just as good deny it. -/
@@ -35,10 +34,6 @@ open Phrases Cases
 @[claim] def FreeButProud (e : MoreReason) : Prop := ¬ e.moreReason freeButProud
 /-- A second witness who saw it for themselves adds something. -/
 @[claim] def SecondWitness (e : MoreReason) : Prop := e.moreReason secondWitness
-/-- A positive test for a rare illness is a reason, and not enough of one. -/
-@[claim] def RareIllness (m : MoreReason) (e : EnoughReason) : Prop :=
-  m.moreReason rareIllnessTest ∧ ¬ e.enoughReason rareIllnessTest
-
 /-- If you're right about what they'd say, and they were bound to say it given what you'd already heard,
 it's no more reason than you had. -/
 @[claim] def BoundToSayItNoReason (e : MoreReason) : Prop :=
@@ -92,21 +87,13 @@ it's no more reason than you had. -/
 /-- OPEN: does a second witness give you more reason, if they only copied the first and you can't tell? -/
 @[open_question] def HiddenCopy (e : MoreReason) : Prop := e.moreReason hiddenCopy
 
-/-- OPEN: is one witness who's right four times in five enough to believe it? -/
-@[open_question] def OneWitnessIsEnough (e : EnoughReason) : Prop := e.enoughReason fallibleWitness
-
 /-! ## The open questions, and the library's answer for each way of settling them -/
 
 /-- Whether a reason goes by what you can tell about them, or by what they're really like. -/
 @[knob] def goesByWhatYouCanTell : Knob := ⟨decl_name%⟩
-/-- Whether being believed takes more than being likelier than not. -/
-@[knob] def strict : Knob := ⟨decl_name%⟩
 
 @[meaning] def moreReasons (s : Settings) : MoreReason where
   moreReason h := if s.yes goesByWhatYouCanTell then SeemsMoreLikelyThanBefore h else MoreLikelyThanBefore h
-
-@[meaning] def enoughReasons (s : Settings) : EnoughReason where
-  enoughReason h := TimesLikelierThanNot (if s.yes strict then 9 else 1) h
 
 instance {p w : Nat} (h : Hearing p w) (s : Fin p → Fin w → Answer) : Decidable (raisesTheOdds h s) := by
   unfold raisesTheOdds; infer_instance
@@ -151,17 +138,14 @@ theorem second (s : Settings) : SecondWitness (moreReasons s) :=
   (when_youre_right_about_them s _ rfl).mpr (by unfold MoreLikelyThanBefore; decide +kernel)
 theorem careful (s : Settings) : CarefulRepeater (moreReasons s) :=
   (when_youre_right_about_them s _ rfl).mpr (by unfold MoreLikelyThanBefore; decide +kernel)
+theorem teacher (s : Settings) : SameTeacher (moreReasons s) :=
+  (when_youre_right_about_them s _ rfl).mpr (by unfold MoreLikelyThanBefore; decide +kernel)
+theorem blind_spot (s : Settings) : SharedBlindSpot (moreReasons s) :=
+  (when_youre_right_about_them s _ rfl).mpr (by unfold MoreLikelyThanBefore; decide +kernel)
 theorem outnumbered (s : Settings) : OneAgainstTwo (moreReasons s) := fun m =>
   absurd ((when_youre_right_about_them s _ rfl).mp m) (by unfold MoreLikelyThanBefore; decide +kernel)
 theorem proud (s : Settings) : FreeButProud (moreReasons s) := fun m =>
   absurd ((when_youre_right_about_them s _ rfl).mp m) (by unfold MoreLikelyThanBefore; decide +kernel)
-theorem rare (s : Settings) : RareIllness (moreReasons s) (enoughReasons s) :=
-  ⟨(when_youre_right_about_them s _ rfl).mpr (by unfold MoreLikelyThanBefore; decide +kernel), by
-    show ¬ TimesLikelierThanNot (if s.yes strict then 9 else 1) rareIllnessTest
-    cases s.yes strict
-    · show ¬ 1 * _ < _; decide +kernel
-    · show ¬ 9 * _ < _; decide +kernel⟩
-
 theorem untried_open : (∃ s, UntriedThermometer (moreReasons s)) ∧ ∃ s, ¬ UntriedThermometer (moreReasons s) :=
   ⟨⟨Settings.none, show raisesTheOdds untriedThermometer untriedThermometer.says by decide +kernel⟩,
    ⟨Settings.none.set goesByWhatYouCanTell 1, show ¬ raisesTheOdds untriedThermometer untriedThermometer.seems by decide +kernel⟩⟩
@@ -179,11 +163,5 @@ theorem one_ruling_settles_both (s : Settings) : UntriedThermometer (moreReasons
       (show ¬ raisesTheOdds hiddenCopy hiddenCopy.says by decide +kernel)
   · exact iff_of_false (show ¬ raisesTheOdds untriedThermometer untriedThermometer.seems by decide +kernel)
       (fun n => n (show raisesTheOdds hiddenCopy hiddenCopy.seems by decide +kernel))
-
-theorem enough_open : (∃ s, OneWitnessIsEnough (enoughReasons s)) ∧ ∃ s, ¬ OneWitnessIsEnough (enoughReasons s) :=
-  ⟨⟨Settings.none, show 1 * fitAfter fallibleWitness fallibleWitness.says false <
-      fitAfter fallibleWitness fallibleWitness.says true by decide +kernel⟩,
-   ⟨Settings.none.set strict 1, show ¬ 9 * fitAfter fallibleWitness fallibleWitness.says false <
-      fitAfter fallibleWitness fallibleWitness.says true by decide +kernel⟩⟩
 
 end Evidence

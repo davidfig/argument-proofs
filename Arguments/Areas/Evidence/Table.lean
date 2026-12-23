@@ -1,4 +1,4 @@
-import Arguments.Areas.Evidence.Ledger
+import Arguments.Areas.Evidence.Enough.Claims
 import Arguments.Core.Record
 
 /-! Every phrase about being told things, tried on every case. -/
@@ -9,7 +9,7 @@ open Phrases Cases
 def hearings : List (Lean.Name × (Σ p w, Hearing p w)) := [
   (``stoppedClock, ⟨_, _, stoppedClock⟩), (``alwaysSaysYoureWell, ⟨_, _, alwaysSaysYoureWell⟩),
   (``fallibleWitness, ⟨_, _, fallibleWitness⟩), (``knownLiar, ⟨_, _, knownLiar⟩),
-  (``nineRepeatIt, ⟨_, _, nineRepeatIt⟩), (``secondWitness, ⟨_, _, secondWitness⟩),
+  (``nineRepeatIt, ⟨_, _, nineRepeatIt⟩), (``secondWitness, ⟨_, _, secondWitness⟩), (``sameTeacher, ⟨_, _, sameTeacher⟩), (``sharedBlindSpot, ⟨_, _, sharedBlindSpot⟩),
   (``carefulRepeater, ⟨_, _, carefulRepeater⟩), (``oneAgainstTwo, ⟨_, _, oneAgainstTwo⟩),
   (``freeButProud, ⟨_, _, freeButProud⟩), (``hiddenCopy, ⟨_, _, hiddenCopy⟩),
   (``rareIllnessTest, ⟨_, _, rareIllnessTest⟩), (``untriedThermometer, ⟨_, _, untriedThermometer⟩)]

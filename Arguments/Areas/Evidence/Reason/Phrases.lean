@@ -57,15 +57,6 @@ def MoreLikelyThanBefore (h : Hearing people ways) : Prop := raisesTheOdds h h.s
 @[phrase "reason to believe"]
 def SeemsMoreLikelyThanBefore (h : Hearing people ways) : Prop := raisesTheOdds h h.seems
 
-/-- After hearing them, it's more likely so than not. -/
-@[phrase "reason to believe"]
-def MoreLikelyThanNot (h : Hearing people ways) : Prop := fitAfter h h.says false < fitAfter h h.says true
-
-/-- After hearing them, it's more than `t` times likelier to be so than not. -/
-@[phrase "reason to believe"]
-def TimesLikelierThanNot (t : Nat) (h : Hearing people ways) : Prop :=
-  t * fitAfter h h.says false < fitAfter h h.says true
-
 /-- What was asked about is so, this time. -/
 @[phrase "reliable"]
 def RightThisTime (h : Hearing people ways) : Prop := h.isSo h.actual = true
@@ -147,13 +138,33 @@ false, which half of the witness's mistakes do. CLEAR: a little more reason, tho
   actual := 0
 
 /-- A witness who's right two times in three told you, and now a second does, just as good, who saw it
-for themselves. CLEAR: more reason than one gave you. -/
+for themselves, and nothing that would mislead one would mislead the other. CLEAR: more reason than one gave you. -/
 @[clear_case] def secondWitness : Hearing 2 18 where
   isSo w := w.val < 9
   says p w := yesOrNo (((if p = 0 then w.val % 3 else w.val / 3 % 3) == 2) != decide (w.val < 9))
   before p := if p = 0 then some .saysSo else none
   now p := if p = 0 then none else some .saysSo
   actual := 0
+
+/-- Two students of the same teacher, each right two times in three. Some of their mistakes are their own, and
+some they learned together. Among those they share are saying it's so when it isn't. The first told you, and now the second
+does. CLEAR: more reason than the first alone gave you. -/
+@[clear_case] def sameTeacher : Hearing 2 18 where
+  isSo w := w.val < 9
+  says p w := yesOrNo ((if p = 0 then w.val % 9 < 3 else [0, 1, 5].contains (w.val % 9)) != decide (w.val < 9))
+  before p := if p = 0 then some .saysSo else none
+  now p := if p = 0 then none else some .saysSo
+  actual := 3
+
+/-- Two radiologists, each right two times in three, who were taught to miss the same faint tumors. They don't
+see tumors that aren't there in the same places. The first saw one, and now the second does. CLEAR: more reason
+than the first alone gave you. -/
+@[clear_case] def sharedBlindSpot : Hearing 2 18 where
+  isSo w := w.val < 9
+  says p w := yesOrNo ((if p = 0 then w.val % 9 < 3 else [0, 1, 2, 9, 12, 13].contains w.val) != decide (w.val < 9))
+  before p := if p = 0 then some .saysSo else none
+  now p := if p = 0 then none else some .saysSo
+  actual := 3
 
 /-- One witness says it's so and two just as good, who saw it for themselves, deny it. CLEAR: no reason to
 believe it, though someone told you so. -/
