@@ -16,7 +16,7 @@ that others had. -/
 namespace Brutus.Answerable
 open Phrases
 
-variable {n : Nat} (w : World) (watch : w.Regime → Watched n)
+variable {n : Nat} (w : World) (watch : w.Regime → _root_.Regime n)
 
 /-- MEANING: Brutus's "answerable" is `CalledToAccount`. -/
 def AnswerableMeans : Prop := ∀ r, w.Answerable r ↔ CalledToAccount (watch r)
@@ -54,7 +54,7 @@ def concerted {n : Nat} (A : Aims n) (a : A.Aim) : Nat :=
 /-- Madison's first reason, as stated: in a large society no aim gets more than half the people
 sharing it and knowing it. It covers removing a bad ruler as much as oppressing a minority, so it
 leaves the officer answerable to nobody, on Brutus's terms. -/
-theorem first_reason_cuts_both_ways (A : Aims n) (oppress : A.Aim) (g : Watched n)
+theorem first_reason_cuts_both_ways (A : Aims n) (oppress : A.Aim) (g : _root_.Regime n)
     (removeThem : A.Aim)
     -- what moving against the ruler is: those who'd move are those sharing that aim and knowing it
     (moving_is_that_aim : ∀ p, movers g p = (A.shares removeThem p && A.knowsOthersShare removeThem p))

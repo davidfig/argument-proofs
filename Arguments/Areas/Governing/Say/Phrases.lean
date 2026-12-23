@@ -30,6 +30,10 @@ structure Regime (n : Nat) where
   keepersReplaced : (Fin n → Bool) → Bool := fun _ => false
   /-- Who will back the ruler whatever happens. -/
   alwaysBacks : Fin n → Bool := fun _ => false
+  /-- Who would learn that the ruler was ruling badly. Unless a case says otherwise, everyone would. -/
+  learns : Fin n → Bool := fun _ => true
+  /-- Who would also know that enough others had learned for moving against the ruler to be worth it. -/
+  knowsOthersKnow : Fin n → Bool := fun _ => true
 
 /-- A place where nobody can replace whoever does the removing, and nobody's mind is made up. -/
 @[reducible] def Regime.of {n : Nat} (removed : (Fin n → Bool) → Bool) (badlyNow : Bool) (person : Fin n)
@@ -64,6 +68,21 @@ def HasASayInWhoRules : Prop := VoiceCounts g g.person
 /-- Asked of someone who isn't one of them: their objection could still tip it, given the people who will back the ruler whatever happens. -/
 @[phrase "good government"]
 def CouldEverTipIt : Prop := ∃ w, (∀ p, g.alwaysBacks p = true → w p = false) ∧ Tips g w g.person
+
+/-- Who would move against a bad ruler: those who learn of it, and know others have too. -/
+def movers : Fin n → Bool := fun p => g.learns p && g.knowsOthersKnow p
+
+/-- At least three quarters would learn the ruler was ruling badly, and know that others had. Brutus No. 1:
+the power to remove a ruler is no power if nobody would know to use it (accepted by the library's owner,
+2026-12-23). -/
+def WordWouldGetOut : Prop := 3 * n ≤ 4 * count (movers g)
+
+instance : Decidable (WordWouldGetOut g) := by unfold WordWouldGetOut; infer_instance
+
+/-- Where nothing says otherwise, everyone would hear. -/
+theorem word_gets_out_by_default {r : (Fin 5 → Bool) → Bool} {b : Bool} {p : Fin 5} {x : Excuse} :
+    WordWouldGetOut (Regime.of r b p x) := by
+  show 3 * 5 ≤ 4 * count (fun _ : Fin 5 => true && true); decide
 
 /-- Others have a say in who rules, and they don't. -/
 @[phrase "excluded"]
@@ -140,5 +159,23 @@ win. CLEAR: a complaint. Their vote is a say on paper only. Ruled by the library
 /-- Every governor goes after a year, whatever anyone thinks, and the next is picked by lot. OPEN: nobody has
 to be trusted to remove a bad one, and nobody has a say. -/
 @[open_case] def governorsGoOnTime : Regime 5 := .of everyoneGoesOnTime false 4 .noExcuse
+
+/-! ### Who would hear (Brutus No. 1, ¶26 and ¶28) -/
+
+/-- Most people can vote the ruler out, and the misconduct would be in every paper. Everyone would
+know, and know that everyone else did. CLEAR: answerable. -/
+@[clear_case] def votedOutAndEveryoneHears : Regime 5 := .of mostCanRemoveThem true 4 .noExcuse
+
+/-- Most people can vote the ruler out, but the misconduct happens far away and nobody would hear of
+it. CLEAR: not answerable, whatever the rule says, and a complaint about having no say. -/
+@[clear_case] def votedOutButNobodyHears : Regime 5 :=
+  { (Regime.of mostCanRemoveThem true 4 .noExcuse : Regime 5) with
+    learns := fun _ => false, knowsOthersKnow := fun _ => false }
+
+/-- Most people can vote the ruler out, and everyone would hear, but each would hear alone and
+think they were the only one who minded: Brutus's Georgia and New Hampshire. CLEAR: not answerable.
+Whether a real country is like this is a question of fact, and it's Brutus's premise, not this case. -/
+@[clear_case] def everyoneHearsAlone : Regime 5 :=
+  { (Regime.of mostCanRemoveThem true 4 .noExcuse : Regime 5) with knowsOthersKnow := fun _ => false }
 
 end Cases

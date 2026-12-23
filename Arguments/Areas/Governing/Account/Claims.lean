@@ -6,7 +6,7 @@ import Arguments.Core.Settings
 /-- What's in dispute: when people can object that their ruler can't be called to account. -/
 structure Governing.AccountComplaint where
   /-- People can object that, if the ruler ruled badly, nothing would come of it. -/
-  complaintThatNobodyWouldAct : {n : Nat} → Watched n → Prop
+  complaintThatNobodyWouldAct : {n : Nat} → Regime n → Prop
 
 namespace Governing
 open Phrases Cases
