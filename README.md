@@ -83,3 +83,7 @@ It can't:
 - Say whether a premise about the world is true. That takes evidence.
 - Choose between values. It can show that two don't fit together, not which to give up.
 - Tell whether the translation is fair to the author. A counterexample may only show that the translation left something out.
+
+## License
+
+[MIT](LICENSE)
