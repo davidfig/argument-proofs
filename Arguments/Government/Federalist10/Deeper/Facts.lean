@@ -21,47 +21,61 @@ theorem property_divides_explained : PropertyDivides actual :=
 
 /-! ## Difference breeds faction -/
 
-axiom GroupsForm : actual.Regime → Prop
-/-- Some groups want things they can only get at others' expense. -/
-axiom GoalsClash : actual.Regime → Prop
-/-- FACT: people who agree, or share an interest, form groups. -/
-axiom like_join_like :
-  ∀ r, actual.opinionsDiffer r ∨ actual.interestsDiffer r → GroupsForm r
-/-- FACT: some groups' goals can only be met at others' expense. -/
-axiom some_goals_clash : ∀ r, GroupsForm r → GoalsClash r
-/-- FACT: people favor themselves, so a group whose goal costs others will still pursue it. -/
-axiom people_favor_themselves : ∀ r, GoalsClash r → actual.faction r
+/-- A group wants something it can only get at others' expense. -/
+axiom GoalCostsOthers : actual.Regime → actual.Group → Prop
+/-- FACT: people who agree, or share an interest, form groups and act together. -/
+axiom like_join_like : ∀ r, actual.opinionsDiffer r ∨ actual.interestsDiffer r →
+  ∃ g, actual.united r g ∧ (actual.sharesPassion r g ∨ actual.sharesInterest r g)
+/-- FACT: among the groups that form, some want what they can only get at others' expense. -/
+axiom some_goals_clash : ∀ r, (∃ g, actual.united r g ∧ (actual.sharesPassion r g ∨ actual.sharesInterest r g)) →
+  ∃ g, actual.united r g ∧ (actual.sharesPassion r g ∨ actual.sharesInterest r g) ∧ GoalCostsOthers r g
+/-- FACT: people favor themselves, so what such a group wants goes against others' rights or the common good. -/
+axiom people_favor_themselves : ∀ r g, GoalCostsOthers r g →
+  actual.againstRights r g ∨ actual.againstCommonGood r g
 
-theorem difference_breeds_faction_explained : DifferenceBreedsFaction actual :=
-  fun r d => people_favor_themselves r (some_goals_clash r (like_join_like r d))
+theorem difference_breeds_faction_explained : DifferenceBreedsFaction actual := fun r d =>
+  have ⟨g, u, why, costs⟩ := some_goals_clash r (like_join_like r d)
+  ⟨g, u, why, people_favor_themselves r g costs⟩
 
 /-! ## Conscience fails -/
 
-/-- Members of the majority feel little personal blame for what it does. -/
-axiom BlameSpreadsThin : actual.Regime → Prop
+/-- Members of the group feel little personal blame for what it does. -/
+axiom BlameSpreadsThin : actual.Regime → actual.Group → Prop
 /-- FACT: in a crowd big enough to rule, nobody feels personally to blame. -/
-axiom crowds_spread_blame : ∀ r, actual.majorityCanUnite r → BlameSpreadsThin r
-/-- FACT: where the people rule, a united majority that gains from abuse and feels no blame will commit it. -/
-axiom blameless_majorities_abuse : ∀ r, actual.popular r → actual.faction r →
-  actual.majorityCanUnite r → BlameSpreadsThin r → actual.oppressive r
+axiom crowds_spread_blame : ∀ r g, actual.majority r g → BlameSpreadsThin r g
+/-- FACT: where the people rule, a majority faction that feels no blame gets what it wants. -/
+axiom blameless_majorities_abuse : ∀ r g, actual.popular r → actual.Faction r g →
+  actual.majority r g → BlameSpreadsThin r g → actual.prevails r g
 
 theorem conscience_fails_explained : ConscienceFails actual :=
-  fun r p f u => blameless_majorities_abuse r p f u (crowds_spread_blame r u)
+  fun r g p m f => blameless_majorities_abuse r g p f m (crowds_spread_blame r g m)
 
-/-! ## A small society's majority can unite -/
+/-! ## In a small society some faction has a majority
+
+With "faction" defined, this needs one more claim than it used to. A small society having a
+majority interest isn't enough: that majority has to want something at the others' expense. -/
 
 axiom FewInterests : actual.Regime → Prop
 axiom CanFindEachOther : actual.Regime → Prop
 /-- FACT: a small society has only a few distinct interests. -/
 axiom small_has_few_interests : ∀ r, ¬ actual.large r → FewInterests r
+/-- FACT: with few interests, one of them is shared by a majority. -/
+axiom few_means_a_majority_interest : ∀ r, FewInterests r →
+  ∃ g, actual.majority r g ∧ actual.sharesInterest r g
 /-- FACT: in a small society, people who want the same thing can find each other. -/
 axiom small_is_close : ∀ r, ¬ actual.large r → CanFindEachOther r
-/-- FACT: with few interests, one of them has a majority; if its members can find each other, they unite. -/
-axiom few_and_close_unite :
-  ∀ r, FewInterests r → CanFindEachOther r → actual.majorityCanUnite r
+/-- FACT: people who share an interest and can find each other act together. -/
+axiom close_interests_unite : ∀ r g, CanFindEachOther r → actual.sharesInterest r g → actual.united r g
+/-- FACT: where there's faction at all, a majority sharing an interest wants something at the others'
+expense. Madison: a majority can "sacrifice to its ruling passion or interest both the public good
+and the rights of other citizens". This is the claim the old version left unstated. -/
+axiom majority_interest_wrongs : ∀ r g, actual.HasFaction r → actual.majority r g →
+  actual.sharesInterest r g → actual.againstRights r g ∨ actual.againstCommonGood r g
 
-theorem small_means_united_explained : SmallMeansUnited actual :=
-  fun r s => few_and_close_unite r (small_has_few_interests r s) (small_is_close r s)
+theorem small_means_united_explained : SmallMeansUnited actual := fun r s f =>
+  have ⟨g, most, shares⟩ := few_means_a_majority_interest r (small_has_few_interests r s)
+  ⟨g, most, close_interests_unite r g (small_is_close r s) shares, .inr shares,
+    majority_interest_wrongs r g f most shares⟩
 
 /-! ## Direct rule means a small society -/
 
@@ -112,10 +126,10 @@ theorem available_is_not_chosen :
   steps := [
     { verdict := .follows, by_ := ``difference_breeds_faction_explained,
       says := "Like joins like, some goals clash, and people favor themselves. So difference breeds faction." },
+    { verdict := .follows, by_ := ``small_means_united_explained,
+      says := "In a small country one interest has a majority and its people can find each other. It's a faction only if that majority wants something at the others' expense, a claim the argument needs and doesn't defend." },
     { verdict := .follows, by_ := ``conscience_fails_explained,
       says := "In a crowd nobody feels to blame, so conscience won't stop a majority." },
-    { verdict := .follows, by_ := ``small_means_united_explained,
-      says := "A small country has few interests, and people who can find each other." },
     { verdict := .fails, by_ := ``many_interests_can_include_a_majority,
       says := "Many interests can still include a majority." },
     { verdict := .fails, by_ := ``small_factions_can_team_up,
@@ -125,6 +139,7 @@ theorem available_is_not_chosen :
   opponent := "Crowds have consciences too: people in them also hold each other back."
   endings := [
     .fact "Does being in a large majority make people feel less to blame?",
-    .fact "Do small societies have only a few interests?"]
+    .fact "Do small societies have only a few interests?",
+    .fact "Does a majority that shares an interest always want something at the others' expense?"]
 
 end Federalist10.Deeper

@@ -14,14 +14,15 @@ theorem from_values (people : PeopleMustRule actual) (rights : RightsBeatMajorit
   rest_of_argument actual
     (faction_from_liberty actual (liberty_from_say people) free_minds_differ
       difference_breeds_faction_explained)
-    people rights conscience_fails_explained small_means_united_explained
+    people rights common_good_first conscience_fails_explained small_means_united_explained
     direct_means_small_explained
 
-/-- One value is enough: equal standing. -/
+/-- Equal standing, plus the common good. With faction defined Madison's way, equal standing alone
+no longer reaches far enough: it covers rights, not the common good. -/
 theorem large_republic_from_equality : Conclusion actual :=
   from_values people_from_equality rights_from_equality
 
-/-- A different single value is also enough: no one left open to abuse. -/
+/-- Protection from abuse, plus the common good. -/
 theorem large_republic_from_protection : Conclusion actual :=
   from_values people_from_protection rights_from_protection
 
@@ -71,12 +72,12 @@ theorem blocking_is_not_neutral :
   area := `Areas.government
   partOf := some `Federalist10.Whole.record
   question := "Does the whole argument still stand on the smaller pieces?"
-  says := "Yes, from either value alone. A version that asks only for the best government available closes a gap in the original."
+  says := "Yes, from either of two values plus the common good. Once faction means what Madison says, neither value covers a majority that harms everyone's long-run good without wronging anyone in particular. A version that asks only for the best government available closes a gap in the original."
   steps := [
     { verdict := .follows, by_ := ``large_republic_from_equality,
-      says := "Equal standing alone is enough of a value." },
+      says := "Equal standing gives the people's rule and rights; the common good has to be added." },
     { verdict := .follows, by_ := ``large_republic_from_protection,
-      says := "So is protection from abuse." },
+      says := "So does protection from abuse, with the same addition." },
     { verdict := .follows, by_ := ``best_is_large,
       says := "If large is safer and possible, the best government is large." },
     { verdict := .fails, by_ := ``blocking_is_not_neutral,

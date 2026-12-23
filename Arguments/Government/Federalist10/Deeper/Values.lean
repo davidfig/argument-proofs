@@ -37,26 +37,37 @@ axiom EqualStanding : actual.Regime → Prop
 axiom equal_standing : ∀ r, actual.acceptable r → EqualStanding r
 /-- MEANING: ruling people who have no say treats them as lesser. -/
 axiom no_say_is_unequal : ∀ r, ¬ actual.popular r → ¬ EqualStanding r
-/-- MEANING: a majority that overrides others' rights treats them as lesser. -/
-axiom oppression_is_unequal : ∀ r, actual.oppressive r → ¬ EqualStanding r
+/-- MEANING: a group that gets its way against others' rights treats them as lesser. -/
+axiom oppression_is_unequal : ∀ r g, actual.prevails r g → actual.againstRights r g → ¬ EqualStanding r
 
 theorem people_from_equality : PeopleMustRule actual :=
   fun r a => Classical.byContradiction fun n => no_say_is_unequal r n (equal_standing r a)
 theorem rights_from_equality : RightsBeatMajorities actual :=
-  fun r a o => oppression_is_unequal r o (equal_standing r a)
+  fun r g a wins against => oppression_is_unequal r g wins against (equal_standing r a)
 
 /-! ## The same two values: the protection route -/
 
 axiom RulersAbuse : actual.Regime → Prop
 /-- VALUE: no one should be left open to abuse, by rulers or by a majority. -/
-axiom no_abuse : ∀ r, actual.acceptable r → ¬ RulersAbuse r ∧ ¬ actual.oppressive r
+axiom no_abuse : ∀ r, actual.acceptable r →
+  ¬ RulersAbuse r ∧ ∀ g, actual.prevails r g → ¬ actual.againstRights r g
 /-- FACT: rulers the people can't remove end up abusing them. -/
 axiom unremovable_rulers_abuse : ∀ r, ¬ actual.popular r → RulersAbuse r
 
 theorem people_from_protection : PeopleMustRule actual :=
   fun r a => Classical.byContradiction fun n => (no_abuse r a).1 (unremovable_rulers_abuse r n)
 theorem rights_from_protection : RightsBeatMajorities actual :=
-  fun r a => (no_abuse r a).2
+  fun r g a => (no_abuse r a).2 g
+
+/-! ## The common good beats majorities
+
+Neither route above reaches it. A majority that harms everyone's long-run good, say by running
+up debts the next generation pays, needn't violate anyone's rights or treat anyone as lesser.
+So it stands as its own value. -/
+
+/-- VALUE: what a majority wants doesn't outweigh "the permanent and aggregate interests of the
+community". -/
+axiom common_good_first : CommonGoodBeatsMajorities actual
 
 /-! ## The growth route, which points the other way -/
 
@@ -99,8 +110,8 @@ theorem sharing_can_add_independence :
   title := "Under Madison's values"
   area := `Areas.government
   partOf := some `Federalist10.Whole.record
-  question := "Why must the people rule, and why do rights beat majorities?"
-  says := "Either of two values gives both: nobody is treated as lesser, or nobody is left open to abuse. A third, that people should grow by governing themselves, points the other way."
+  question := "Why must the people rule, and why do rights and the common good beat majorities?"
+  says := "Either of two values gives the first two: nobody is treated as lesser, or nobody is left open to abuse. Neither gives the common good, which has to stand as its own value. A third, that people should grow by governing themselves, points the other way."
   steps := [
     { verdict := .follows, by_ := ``people_from_equality,
       says := "If nobody may be treated as lesser, the people must rule." },
@@ -116,6 +127,7 @@ theorem sharing_can_add_independence :
   endings := [
     .value "Nobody is entitled to treat others as lesser.",
     .value "No one should be left open to abuse.",
+    .value "The common good holds even against a majority.",
     .fact "Do people develop judgment only by governing themselves?"]
 
 end Federalist10.Deeper
