@@ -2,6 +2,8 @@ import Arguments.Areas.Areas
 import Arguments.Areas.Bridges
 import Arguments.Areas.Evidence.Enough.Claims
 import Arguments.Areas.Evidence.Enough.Phrases
+import Arguments.Areas.Evidence.HowMuch.Claims
+import Arguments.Areas.Evidence.HowMuch.Phrases
 import Arguments.Areas.Evidence.Phrases
 import Arguments.Areas.Evidence.Reason.Claims
 import Arguments.Areas.Evidence.Reason.Phrases
@@ -34,6 +36,7 @@ import Arguments.Areas.Voting.Phrases
 import Arguments.Areas.Voting.Table
 import Arguments.Believing.FiveAgree
 import Arguments.Believing.SecondOpinion
+import Arguments.Believing.StrengthOrMovement
 import Arguments.Believing.TenPeople
 import Arguments.Challenges
 import Arguments.Core.Check

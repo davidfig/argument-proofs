@@ -1,0 +1,182 @@
+[
+  {
+    "id": "N1",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "Noor's desk mate Tom tells Noor the branch office is closing in spring. A week later Priya, from another floor, tells Noor the same thing. Noor asks how Priya knows, and Priya says, \"Tom told me, that's all I've got.\"",
+    "claim": "The branch office is closing in spring."
+  },
+  {
+    "id": "N2",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "Walter reads about a large, careful trial in which copper bracelets did no better for sore joints than plain look-alikes. The next day Walter's aunt, who is honest and sensible, says her hands have hurt much less since she started wearing one.",
+    "claim": "Copper bracelets relieve joint pain."
+  },
+  {
+    "id": "N3",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "Staff at a small software firm have heard vague talk that it is being sold. Nobody had asked the management about it. Then the chief executive emails everyone to say, \"There is no truth to any rumour that we are being sold.\"",
+    "claim": "The firm is being sold."
+  },
+  {
+    "id": "N4",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "At a check-up, a nurse tells Marta that her blood pressure is high, though she had rushed to get there and was nervous. Over the next two weeks she takes it at home each morning, sitting quietly, with a good cuff. Nearly every reading is high.",
+    "claim": "Marta has high blood pressure."
+  },
+  {
+    "id": "N5",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "In September 1983 Stanislav Petrov was on duty at a Soviet early-warning centre when the new satellite system reported a missile launched from the United States. Minutes later the same system reported four more. Petrov had been taught that a real American attack would be massive, and had doubts about how ready the system was.",
+    "claim": "The United States had launched missiles at the Soviet Union."
+  },
+  {
+    "id": "N6",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "On the evening before the Challenger launch in January 1986, engineers at the company that made the booster rockets advised against launching in the cold, because of worries about the rubber seals. NASA managers on the call challenged the advice sharply. The company asked for a break to talk privately, then its managers came back and recommended launching, with no new test results.",
+    "claim": "It was safe to launch the next morning."
+  },
+  {
+    "id": "N7",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "Jonah asks a chatbot which year a small town's library opened, and it answers 1911. Jonah types, \"Are you sure?\" It replies, \"Yes, I'm certain. The library opened in 1911.\" It gives no source and hasn't looked anything up.",
+    "claim": "The library opened in 1911."
+  },
+  {
+    "id": "N8",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "Elif is hiring an analyst, and the candidate's CV looks good. Elif phones the candidate's last manager and asks how strong the analysis work was. The manager pauses and says, \"Always on time, and very pleasant to have around.\"",
+    "claim": "The candidate is a strong analyst."
+  },
+  {
+    "id": "N9",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "Water is coming through Sam's kitchen ceiling, and Sam suspects the bathroom refitted upstairs last month. The plumber who did the refit comes to look, and says, \"That's my joint that failed. I'll have to fix it at my own cost.\"",
+    "claim": "The leak comes from the bathroom refit."
+  },
+  {
+    "id": "N10",
+    "question": "Does the last thing they hear give them more reason to believe the claim than they had just before it?",
+    "text": "A small study reports that crows can remember a hostile person's face for years. Ines, who studies animals, thinks it is probably a fluke. Then a researcher who had publicly mocked the study runs a larger version to show it was wrong, and announces that the crows did remember.",
+    "claim": "Crows can remember a hostile person's face for years."
+  },
+  {
+    "id": "W1",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "Hannah reads in her morning paper that a film star has been taken to hospital. At lunch she sees the same story in a second paper. Both stories say at the bottom that they come from the same news agency, and neither paper adds anything.",
+    "claim": "The film star has been taken to hospital."
+  },
+  {
+    "id": "W2",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "In autumn 1845 George Airy, Britain's Astronomer Royal, was given John Couch Adams's calculation of where an unseen planet must be, based on oddities in the path of Uranus. In summer 1846 Airy read Urbain Le Verrier's calculation, done in France without knowledge of Adams's work, which put the planet in almost the same place. Both had worked from the known observations of Uranus and made a similar starting guess about the planet's distance.",
+    "claim": "There was an unseen planet near that place in the sky."
+  },
+  {
+    "id": "W3",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "After a hit-and-run, a man who had been drinking heavily tells an officer the car's full number plate. An hour later, across town, a teenager known for making up stories gives the same officer the same full plate. The two don't know each other and haven't spoken, and the plate hasn't been made public.",
+    "claim": "The car had that number plate."
+  },
+  {
+    "id": "W4",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "A doctor tells Luis that his chest pain comes from a strained muscle, and writes that in his notes. Luis sees a second doctor at the same practice, who reads the notes first, examines him briefly and says it's a strained muscle.",
+    "claim": "Luis's chest pain comes from a strained muscle."
+  },
+  {
+    "id": "W5",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "Dana's brother and sister have argued about everything since childhood, and her brother takes the other side whenever he can. Her sister says their father's driving has become dangerous. When Dana tells her brother what their sister said, he goes quiet and says, \"She's right about that.\"",
+    "claim": "Their father's driving has become dangerous."
+  },
+  {
+    "id": "W6",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "In March 1989 two chemists in Utah announced that they had produced nuclear fusion in a simple tabletop setup at room temperature. In April a newspaper reader learned that a team at Texas A&M University said it had also measured extra heat from the same kind of setup. The Texas team had built its own equipment, working from what was known of the Utah method.",
+    "claim": "Fusion was taking place in the Utah chemists' setup."
+  },
+  {
+    "id": "W7",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "Grace asks a chatbot who designed an old bridge in her county, and it names an engineer. She asks a second chatbot, made by a different company, and it names the same engineer. Neither one gives a source, and she knows both learned from much the same public web pages.",
+    "claim": "That engineer designed the bridge."
+  },
+  {
+    "id": "W8",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "A couple want to know how old their barn is. An expert who studies the growth rings in its beams says the trees were cut in the winter of 1788. Later an archivist, who hasn't heard about the beams, finds a builder's bill for the barn dated 1789.",
+    "claim": "The barn was built around 1789."
+  },
+  {
+    "id": "W9",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "Owen's blood is tested at a hospital, which reports that he is low in iron. His insurer has a fresh sample taken a few days later and sent to a different laboratory. That laboratory isn't told about the first result, and also reports low iron.",
+    "claim": "Owen is low in iron."
+  },
+  {
+    "id": "W10",
+    "question": "Does the second source count for as much as it would have if they'd never heard the first?",
+    "text": "A city councillor asks an economist whether a rent cap would shrink the number of homes for rent, and is told it would. The councillor then asks a second economist, who has studied different cities with different figures and also says it would. The councillor learns that both trained under the same professor, who is well known for holding that view.",
+    "claim": "A rent cap would shrink the number of homes for rent."
+  },
+  {
+    "id": "B1",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "At Sally Clark's trial in England in 1999, the jury heard that two of her baby sons had died suddenly, about a year apart. A well-known children's doctor told them the chance of two such natural deaths in a family like hers was 1 in 73 million. The medical experts disagreed about what the bodies showed, and she said she had done nothing.",
+    "claim": "Sally Clark killed her sons."
+  },
+  {
+    "id": "B2",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "In 1847 a colleague follows Ignaz Semmelweis's work in Vienna. In the maternity ward staffed by doctors and students, who came to births from cutting up corpses, far more mothers had been dying of fever than in the ward staffed by midwives, who didn't. After Semmelweis made the doctors and students wash their hands in a chlorine solution, deaths in their ward fell from about 18 in 100 in April to about 2 in 100 in June, and stayed low in the months after.",
+    "claim": "Something carried on the doctors' and students' hands had been causing most of the extra deaths."
+  },
+  {
+    "id": "B3",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "In 1990 a New York jury tried three teenagers for the rape of a jogger in Central Park. It saw or heard about confessions made after long hours with the police, which the teenagers said were forced, and which disagreed on important details. It also heard that the semen found did not match any of them, and the prosecution said that another attacker must have got away.",
+    "claim": "These three teenagers took part in the rape."
+  },
+  {
+    "id": "B4",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Felix has bought one ticket in a lottery that sold a million tickets and has one winner. The draw was held an hour ago, and Felix hasn't seen the result. A friend who hasn't seen it either says, \"You know you've lost.\"",
+    "claim": "Felix's ticket lost."
+  },
+  {
+    "id": "B5",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Amira's husband says he worked late at the office on Thursday. A friend of hers, who has met him several times, says she saw him that evening through the window of a restaurant across town. The friend is honest and says she's fairly sure. Amira has never known her husband to lie to her.",
+    "claim": "Amira's husband was in the restaurant on Thursday evening."
+  },
+  {
+    "id": "B6",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Yuki is visiting a town for the first time and stops a woman walking a dog. The woman says without hesitating that the train station is two streets down on the left. Yuki knows nothing else about her.",
+    "claim": "The train station is two streets down on the left."
+  },
+  {
+    "id": "B7",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Colin pays the bills at a building firm. An email arrives from a regular supplier's usual address, saying the supplier has changed banks and giving a new account for this month's large payment. It is well written and mentions the right invoice. Colin hasn't spoken to anyone there.",
+    "claim": "The supplier has changed banks."
+  },
+  {
+    "id": "B8",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "A hospital's scan-reading software marks a spot on a woman's lung scan as cancer. In the hospital's own checks, the software has been right slightly more often than its specialists. An experienced specialist then looks at the same spot and says it's an old scar, and no further tests have been done yet.",
+    "claim": "The spot is cancer."
+  },
+  {
+    "id": "B9",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Rosa has a serious peanut allergy and tells her friend so before a dinner. When she arrives, the friend says, \"There are no peanuts in anything. I cooked it all myself, I read every label, and I cleaned the kitchen first.\" The friend is careful and has cooked for Rosa safely many times.",
+    "claim": "There are no peanuts in the food."
+  },
+  {
+    "id": "B10",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "A historian is studying a battle between two medieval towns. The winning town's chronicle says its army won. The losing town's chronicle, written separately, admits the defeat and laments it, and the losing town's accounts show ransom payments for its captured men soon after.",
+    "claim": "The first town won the battle."
+  }
+]

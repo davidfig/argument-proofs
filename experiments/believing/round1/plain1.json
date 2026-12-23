@@ -1,0 +1,152 @@
+[
+ {
+  "id": "N1",
+  "verdict": "no",
+  "why": "Priya's report just traces back to Tom, so it adds nothing."
+ },
+ {
+  "id": "N2",
+  "verdict": "disputed",
+  "why": "An honest anecdote is weak evidence but a large trial already explains such reports."
+ },
+ {
+  "id": "N3",
+  "verdict": "no",
+  "why": "A flat denial from the person best placed to know counts against the rumour."
+ },
+ {
+  "id": "N4",
+  "verdict": "yes",
+  "why": "Repeated calm home readings remove the nervousness explanation."
+ },
+ {
+  "id": "N5",
+  "verdict": "no",
+  "why": "More reports from the same doubtful system, with a count too small for a real attack, add little."
+ },
+ {
+  "id": "N6",
+  "verdict": "no",
+  "why": "The reversal came under pressure with no new evidence."
+ },
+ {
+  "id": "N7",
+  "verdict": "no",
+  "why": "Repeating the answer with confidence adds no new information."
+ },
+ {
+  "id": "N8",
+  "verdict": "no",
+  "why": "The hesitant praise of unrelated qualities hints the analysis was not strong."
+ },
+ {
+  "id": "N9",
+  "verdict": "yes",
+  "why": "The plumber admits the joint failed."
+ },
+ {
+  "id": "N10",
+  "verdict": "yes",
+  "why": "A hostile researcher confirming it with a larger study is strong evidence."
+ },
+ {
+  "id": "W1",
+  "verdict": "less",
+  "why": "Both stories come from one agency so the second is an echo."
+ },
+ {
+  "id": "W2",
+  "verdict": "full",
+  "why": "They worked independently with different calculations and only share a mild assumption."
+ },
+ {
+  "id": "W3",
+  "verdict": "more",
+  "why": "Two weak but independent sources agreeing on a full plate is unlikely by chance."
+ },
+ {
+  "id": "W4",
+  "verdict": "less",
+  "why": "The second doctor relied on the first's notes."
+ },
+ {
+  "id": "W5",
+  "verdict": "more",
+  "why": "An agreement against the brother's habit of opposing is especially telling."
+ },
+ {
+  "id": "W6",
+  "verdict": "disputed",
+  "why": "The Texas team built its own equipment but followed the Utah method and measured heat, not fusion."
+ },
+ {
+  "id": "W7",
+  "verdict": "less",
+  "why": "Both draw on much the same web pages so their agreement is not independent."
+ },
+ {
+  "id": "W8",
+  "verdict": "full",
+  "why": "Independent evidence of different kinds supports the same date."
+ },
+ {
+  "id": "W9",
+  "verdict": "full",
+  "why": "A fresh sample at a different blind laboratory is independent."
+ },
+ {
+  "id": "W10",
+  "verdict": "less",
+  "why": "Shared training and a shared view make the second economist's agreement partly an echo."
+ },
+ {
+  "id": "B1",
+  "verdict": "no",
+  "why": "The 1 in 73 million figure is misleading and the medical evidence was contested."
+ },
+ {
+  "id": "B2",
+  "verdict": "yes",
+  "why": "A sharp, sustained drop after the intervention strongly supports it."
+ },
+ {
+  "id": "B3",
+  "verdict": "no",
+  "why": "Disputed confessions and non-matching semen leave serious doubt."
+ },
+ {
+  "id": "B4",
+  "verdict": "disputed",
+  "why": "The odds are overwhelming, but without seeing the result people differ on whether that is believing."
+ },
+ {
+  "id": "B5",
+  "verdict": "no",
+  "why": "A fairly sure sighting through a window is not enough against his own statement and record."
+ },
+ {
+  "id": "B6",
+  "verdict": "yes",
+  "why": "A casual local's confident direction is normally good enough."
+ },
+ {
+  "id": "B7",
+  "verdict": "no",
+  "why": "This is a classic payment fraud pattern and needs verification."
+ },
+ {
+  "id": "B8",
+  "verdict": "no",
+  "why": "Two conflicting judgments and no tests leave it unsettled."
+ },
+ {
+  "id": "B9",
+  "verdict": "yes",
+  "why": "A careful friend with a good record who took specific precautions is reliable."
+ },
+ {
+  "id": "B10",
+  "verdict": "yes",
+  "why": "The loser's own admission and ransom payments agree with the winner's account."
+ }
+]

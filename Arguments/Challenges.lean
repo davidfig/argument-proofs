@@ -398,4 +398,39 @@ namespace Challenges
   outcome := .upheld
   reply := "Right. It now asks for both counts, and the opponent's reply gives the ordinary case."
 
+@[challenge] def strength1 : Challenge where
+  to := `Cases.matchingPlate
+  date := "2026-12-23"
+  says := "The numbers contradict the story. A witness who's right half the time can't also name each of 25 wrong plates one time in ten. With numbers that fit, the teenager can move you exactly as far as alone."
+  outcome := .upheld
+  reply := "Right. There are now 17 plates and the wrong answers are spread over the other 16, with a teenager who's honest one time in five."
+
+@[challenge] def strength2 : Challenge where
+  to := `Believing.StrengthOrMovement.record
+  date := "2026-12-23"
+  says := "The reasons for how far you move were only prose, and one was wrong: after the first blood test you weren't nearly sure. What matters is whether the first voice left you below even."
+  outcome := .upheld
+  reply := "Right, and it's the better result. That rule is now proved in general, and the same laboratories are tried on a common condition and a rare one."
+
+@[challenge] def strength3 : Challenge where
+  to := `Believing.StrengthOrMovement.record
+  date := "2026-12-23"
+  says := "The best reply, that the match shows the teenager was honest, wasn't answered, and the file said the model couldn't cover it."
+  outcome := .upheld
+  reply := "Right on both. It's now a step: the match does show honesty and doesn't add strength. The opponent's reply is now the one that wins, where something else links the witnesses."
+
+@[challenge] def strength4 : Challenge where
+  to := `Evidence.SameTeacherWorthMentioning
+  date := "2026-12-23"
+  says := "The clear cases don't put the line between 1.1 and 3.2. They allow 1.06 to 3.99. The other ends were borrowed or chosen."
+  outcome := .upheld
+  reply := "Right. The range is now what the cases allow, and whether to go by strength at all is listed as a question."
+
+@[challenge] def strength5 : Challenge where
+  to := `Phrases.AddsItsFullWeight
+  date := "2026-12-23"
+  says := "It's true of a copy once you're already certain, because nothing can add anything then. And someone who denies it was said to move you less when they moved you more."
+  outcome := .upheld
+  reply := "Right on both. Full weight now needs you to be in doubt, and movement counts in either direction."
+
 end Challenges

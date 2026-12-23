@@ -1,0 +1,182 @@
+[
+  {
+    "id": "N1",
+    "verdict": "no",
+    "why": "Priya is only passing on what Tom said, and Noor already had that from Tom.",
+    "real": false
+  },
+  {
+    "id": "N2",
+    "verdict": "disputed",
+    "why": "Some would call one honest report a small push in favour, while others would say people like the aunt turn up whether or not the bracelets work, so it adds nothing.",
+    "real": false
+  },
+  {
+    "id": "N3",
+    "verdict": "disputed",
+    "why": "A direct denial normally counts against a claim, but an unprompted one from someone with reason to hide a sale can fairly raise suspicion.",
+    "real": false
+  },
+  {
+    "id": "N4",
+    "verdict": "yes",
+    "why": "The calm home readings remove the main innocent explanation for the first one and are fresh measurements.",
+    "real": false
+  },
+  {
+    "id": "N5",
+    "verdict": "disputed",
+    "why": "More launches could be seen as more signs of attack, but the same possibly faulty system was repeating itself and five missiles still did not look like a real attack.",
+    "real": true
+  },
+  {
+    "id": "N6",
+    "verdict": "no",
+    "why": "The advice changed after pushback from the customer rather than because of any new finding, so the reversal told NASA little about the seals.",
+    "real": true
+  },
+  {
+    "id": "N7",
+    "verdict": "no",
+    "why": "The chatbot would very likely say it was sure either way, so the repeat adds nothing to its first answer.",
+    "real": false
+  },
+  {
+    "id": "N8",
+    "verdict": "no",
+    "why": "A manager asked directly about the work who praises only punctuality and manners is most likely avoiding bad news.",
+    "real": false
+  },
+  {
+    "id": "N9",
+    "verdict": "yes",
+    "why": "The plumber has looked at it, knows the job, and is saying something that costs them money.",
+    "real": false
+  },
+  {
+    "id": "N10",
+    "verdict": "yes",
+    "why": "A larger test run by someone hoping for the opposite result is strong fresh support.",
+    "real": false
+  },
+  {
+    "id": "W1",
+    "verdict": "less",
+    "why": "Both papers are repeating one agency report, so the second is hardly a separate source.",
+    "real": false
+  },
+  {
+    "id": "W2",
+    "verdict": "disputed",
+    "why": "The two worked separately, which speaks for full weight, but they shared the same observations and a similar guess, so an error there could have misled both.",
+    "real": true
+  },
+  {
+    "id": "W3",
+    "verdict": "more",
+    "why": "Alone the teenager's word would be nearly worthless, but matching a full plate the teenager couldn't have known about is very hard to explain unless it is right.",
+    "real": false
+  },
+  {
+    "id": "W4",
+    "verdict": "less",
+    "why": "The second doctor had already seen the first one's answer and may have leaned on it, though the examination still counts for something.",
+    "real": false
+  },
+  {
+    "id": "W5",
+    "verdict": "more",
+    "why": "Agreeing with the sister goes against the brother's strong habit, so knowing she said it first makes his word more telling.",
+    "real": false
+  },
+  {
+    "id": "W6",
+    "verdict": "disputed",
+    "why": "It was a separate team with its own equipment, but it was copying a method and could have copied its measuring mistakes, in the middle of great excitement.",
+    "real": true
+  },
+  {
+    "id": "W7",
+    "verdict": "less",
+    "why": "Both probably learned from the same pages, so one mistake there would show up in both answers.",
+    "real": false
+  },
+  {
+    "id": "W8",
+    "verdict": "full",
+    "why": "The timber and the bill are unrelated kinds of evidence, and neither expert knew of the other's finding.",
+    "real": false
+  },
+  {
+    "id": "W9",
+    "verdict": "full",
+    "why": "It was a new sample tested elsewhere by people who didn't know the first result.",
+    "real": false
+  },
+  {
+    "id": "W10",
+    "verdict": "disputed",
+    "why": "The second did separate work on separate cities, but the shared training may have steered both towards the same answer.",
+    "real": false
+  },
+  {
+    "id": "B1",
+    "verdict": "no",
+    "why": "The figure wrongly treated the two deaths as unconnected and ignored how rare double murder is too, and the medical evidence was in dispute.",
+    "real": true
+  },
+  {
+    "id": "B2",
+    "verdict": "yes",
+    "why": "The gap between the wards, the corpse work and the sharp, lasting fall after washing all point to the same cause, even with nobody able to say what the something was.",
+    "real": true
+  },
+  {
+    "id": "B3",
+    "verdict": "no",
+    "why": "Contested confessions that clash with each other, from teenagers after long questioning, are not enough when the physical evidence points to someone else.",
+    "real": true
+  },
+  {
+    "id": "B4",
+    "verdict": "disputed",
+    "why": "It is overwhelmingly likely, but many people feel that long odds alone don't entitle Felix to simply believe it before checking the result.",
+    "real": false
+  },
+  {
+    "id": "B5",
+    "verdict": "disputed",
+    "why": "Some would trust an honest friend who knows his face, while others would say a glimpse through a window doesn't outweigh the word of a husband who has never been known to lie.",
+    "real": false
+  },
+  {
+    "id": "B6",
+    "verdict": "yes",
+    "why": "She seems local, has no reason to mislead anyone, and is speaking about something people nearby easily know.",
+    "real": false
+  },
+  {
+    "id": "B7",
+    "verdict": "no",
+    "why": "This is just what a thief using a hacked mailbox would send, and a phone call to a known number would settle it.",
+    "real": false
+  },
+  {
+    "id": "B8",
+    "verdict": "disputed",
+    "why": "Some would go with the reader that has the better record, while others would say a clear disagreement from an experienced specialist leaves the matter open.",
+    "real": false
+  },
+  {
+    "id": "B9",
+    "verdict": "yes",
+    "why": "The friend knows what matters, checked it directly, and has a long record of getting it right, which is enough even with a lot at stake.",
+    "real": false
+  },
+  {
+    "id": "B10",
+    "verdict": "yes",
+    "why": "The losers had every reason not to say so, and their payment records back it up.",
+    "real": false
+  }
+]

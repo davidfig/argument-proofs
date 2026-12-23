@@ -22,7 +22,7 @@ theorem second_is_independent : OnlyTheTruthLinksThem secondWitness := by
 /-- So their word counts in full. On its own it would take even odds to 2 to 1; after the first witness it
 takes 2 to 1 to 4 to 1. -/
 theorem second_counts_in_full : AddsItsFullWeight secondWitness :=
-  independent_adds_its_full_weight _ second_is_independent
+  independent_adds_its_full_weight _ (by decide +kernel) second_is_independent
 
 /-! ## Less, or more, when they share mistakes -/
 
@@ -96,7 +96,7 @@ theorem wrong_together_counts_once (s : Settings) (h : Hearing 2 ways) (r : h.se
   says := "A second person who agrees adds as much reason as they would have alone."
   steps := [
     { verdict := .follows, by_ := ``independent_adds_its_full_weight,
-      says := "If nothing links them but the truth, the second counts in full: independent witnesses multiply the odds." },
+      says := "If nothing links them but the truth, and you weren't already certain, the second counts in full: independent witnesses multiply the odds." },
     { verdict := .follows, by_ := ``second_counts_in_full,
       says := "A second witness who saw it for themselves takes 2 to 1 to 4 to 1." },
     { verdict := .fails, by_ := ``agreement_doesnt_always_count_in_full,

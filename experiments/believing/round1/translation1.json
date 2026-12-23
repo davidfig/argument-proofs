@@ -1,0 +1,2244 @@
+[
+ {
+  "id": "N1",
+  "fits": "yes",
+  "missing": "",
+  "note": "Tom is usually right about such things, about 3 times in 4 when he says it. Priya has nothing but Tom's word, so she says it exactly when he does.",
+  "people": [
+   "Tom",
+   "Priya (only passing on Tom's word)"
+  ],
+  "rows": [
+   {
+    "weight": 30,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 20,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 140,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N2",
+  "fits": "yes",
+  "missing": "",
+  "note": "Bracelets working is a 1 in 10 idea, and a careful trial gets it right 9 times in 10. An aunt who wears one would report feeling better about half the time if they work and 3 times in 10 if they don't, since aches come and go and hope helps.",
+  "people": [
+   "trial",
+   "aunt"
+  ],
+  "rows": [
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "weight": 9,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 9,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "weight": 48,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 112,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "weight": 6,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 14,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "no",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N3",
+  "fits": "yes",
+  "missing": "",
+  "note": "The vague talk makes a sale about 30% likely. A chief executive who is selling mostly keeps quiet but denies it about a quarter of the time; one who isn't selling usually wouldn't bother with vague talk nobody had asked about, and denies it slightly less often.",
+  "people": [
+   "chief executive"
+  ],
+  "rows": [
+   {
+    "weight": 4,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 8,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "weight": 18,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "weight": 16,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "weight": 54,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "no"
+  ]
+ },
+ {
+  "id": "N4",
+  "fits": "yes",
+  "missing": "",
+  "note": "About 3 adults in 10 have high blood pressure. A rushed, nervous reading is high about 30% of the time without it; two weeks of calm readings rarely mislead.",
+  "people": [
+   "nurse's reading",
+   "two weeks of home readings (grouped as one)"
+  ],
+  "rows": [
+   {
+    "weight": 48,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 6,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 2,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 40,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 94,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N5",
+  "fits": "poorly",
+  "missing": "The model can't say how many missiles were reported. I used 'silent' for the second source when it would have reported something other than just a few more, such as a massive attack. A real attack should also be rarer than the weights allow.",
+  "note": "A real attack is rare and, if it came, would most likely be massive, so a report of only four more fits only the unlikely small attack. A fault in a new system would repeat itself about half the time.",
+  "people": [
+   "satellite system, first report",
+   "same system, report of just four more"
+  ],
+  "rows": [
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "weight": 12,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 12,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "weight": 172,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N6",
+  "fits": "yes",
+  "missing": "",
+  "note": "Earlier flights had come back, so safe is about 70% likely beforehand; engineers object mostly when there is real danger. Under NASA's pressure and with no new results, the managers would come round about as often either way, slightly less if it was unsafe.",
+  "people": [
+   "company's engineers",
+   "company's managers after the break"
+  ],
+  "rows": [
+   {
+    "weight": 16,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 120,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 30,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 20,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "no",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N7",
+  "fits": "yes",
+  "missing": "",
+  "note": "A first answer on an obscure date is right about 6 times in 10. Asked if it's sure without looking anything up, it mostly repeats itself, and backs down only a little more often when wrong. 'No' means it gives another year or backs down.",
+  "people": [
+   "chatbot's first answer",
+   "same chatbot asked if it's sure"
+  ],
+  "rows": [
+   {
+    "weight": 54,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 6,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 32,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 8,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 90,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N8",
+  "fits": "yes",
+  "missing": "",
+  "note": "The manager was asked directly about analysis and didn't answer, so I count that as silent on the claim. Managers of strong analysts nearly always say so; managers of weak ones usually dodge.",
+  "people": [
+   "CV",
+   "last manager"
+  ],
+  "rows": [
+   {
+    "weight": 41,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "weight": 6,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 18,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "weight": 6,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "weight": 12,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "silent",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "silent"
+  ]
+ },
+ {
+  "id": "N9",
+  "fits": "yes",
+  "missing": "",
+  "note": "A recent refit above the leak makes it about 60% likely. The plumber would pay for admitting it, so would sometimes deny it when true and almost never claim it when false.",
+  "people": [
+   "plumber"
+  ],
+  "rows": [
+   {
+    "weight": 72,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 30,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "weight": 18,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 64,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "weight": 15,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N10",
+  "fits": "yes",
+  "missing": "",
+  "note": "Set so that after the small study Ines still thinks a fluke more likely than not. A larger study by someone hoping to show the opposite would very rarely confirm it by mistake.",
+  "people": [
+   "small study",
+   "hostile researcher's larger study"
+  ],
+  "rows": [
+   {
+    "weight": 19,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 39,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 126,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W1",
+  "fits": "yes",
+  "missing": "",
+  "note": "Both papers just print the same agency story, so they say the same in every way. The agency is rarely wrong about such things.",
+  "people": [
+   "first paper",
+   "second paper"
+  ],
+  "rows": [
+   {
+    "weight": 16,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 179,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W2",
+  "fits": "yes",
+  "missing": "",
+  "note": "A planet near that particular place is about 1 in 10 beforehand. The calculations were done separately, but shared observations and a shared starting guess could lead both to the same wrong place, so joint error is likelier than by chance. 'No' means it points elsewhere or nowhere.",
+  "people": [
+   "Adams's calculation",
+   "Le Verrier's calculation"
+  ],
+  "rows": [
+   {
+    "weight": 12,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 2,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 8,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 8,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 160,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W3",
+  "fits": "poorly",
+  "missing": "With whole-number weights up to 200, naming one particular wrong plate has to be about 1 in 13, when hitting on the same full plate by chance is really one in many thousands or millions.",
+  "note": "The drunk man gets it right half the time and the teenager a third of the time, with no link between them. 'No' means giving another plate or none.",
+  "people": [
+   "man who had been drinking",
+   "teenager"
+  ],
+  "rows": [
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 12,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 12,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 144,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W4",
+  "fits": "yes",
+  "missing": "",
+  "note": "Muscle strain is a common cause, about 60%. Having read the notes and looked only briefly, the second doctor would go along with the first about 3 times in 4 even if the first was wrong.",
+  "people": [
+   "first doctor",
+   "second doctor (read the first's notes)"
+  ],
+  "rows": [
+   {
+    "weight": 97,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 9,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 9,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 18,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 6,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 6,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 50,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W5",
+  "fits": "yes",
+  "missing": "",
+  "note": "Dangerous driving is about 30% likely beforehand. Once the sister has spoken the brother tends to contradict, even when she's right, and would almost never agree with her if she were wrong.",
+  "people": [
+   "sister",
+   "brother"
+  ],
+  "rows": [
+   {
+    "weight": 18,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 27,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 7,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "weight": 8,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 29,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "weight": 105,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W6",
+  "fits": "yes",
+  "missing": "",
+  "note": "Tabletop fusion is a long shot, about 1 in 10. The Texas team had its own equipment, but the same method could mislead both the same way, so I made its mistake likelier when Utah had made one. I count its extra heat as saying yes.",
+  "people": [
+   "Utah chemists",
+   "Texas A&M team"
+  ],
+  "rows": [
+   {
+    "weight": 13,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 14,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 6,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 156,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W7",
+  "fits": "yes",
+  "missing": "",
+  "note": "Any one named engineer is about 1 in 4 beforehand. Having learned from the same pages, the two mostly get it right together or repeat the same mistake; 'no' means naming someone else.",
+  "people": [
+   "first chatbot",
+   "second chatbot"
+  ],
+  "rows": [
+   {
+    "weight": 32,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 8,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 132,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W8",
+  "fits": "yes",
+  "missing": "",
+  "note": "A date around 1789 is about 1 in 10 beforehand. Rings and paperwork go wrong for unrelated reasons, so I kept them separate; each would point to 1789 wrongly about 1 time in 13. 'No' means another date or nothing found.",
+  "people": [
+   "tree-ring expert",
+   "archivist's bill"
+  ],
+  "rows": [
+   {
+    "weight": 9,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 9,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 12,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 12,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 144,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W9",
+  "fits": "yes",
+  "missing": "",
+  "note": "About 1 in 4 people tested are low in iron. Each test catches it 8 times in 10 and is wrongly low 1 time in 12, with separate samples and laboratories making separate mistakes.",
+  "people": [
+   "hospital test",
+   "second laboratory's test"
+  ],
+  "rows": [
+   {
+    "weight": 32,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 8,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 8,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 2,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 11,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 11,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 121,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W10",
+  "fits": "yes",
+  "missing": "",
+  "note": "The councillor starts undecided. The second used different figures, but the shared professor makes it likelier that both would hold the view even if it were wrong.",
+  "people": [
+   "first economist",
+   "second economist"
+  ],
+  "rows": [
+   {
+    "weight": 75,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 20,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 15,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 15,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 50,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "B1",
+  "fits": "yes",
+  "missing": "No place for how sure a jury has to be.",
+  "note": "Two natural deaths are very rare, but so is a mother killing two babies, so given two deaths I put killing at 40%. The figure would likely be quoted against her either way, and disagreeing experts and a denial are common in both. I split the experts into two sides.",
+  "people": [
+   "children's doctor with the 1 in 73 million figure",
+   "medical experts for the prosecution",
+   "medical experts for the defence",
+   "Sally Clark"
+  ],
+  "rows": [
+   {
+    "weight": 50,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 20,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 60,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 30,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 30,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "yes",
+   "no",
+   "no"
+  ]
+ },
+ {
+  "id": "B2",
+  "fits": "yes",
+  "missing": "",
+  "note": "The idea was new, so 1 in 5 beforehand. The wards could differ for many other reasons, but so big and lasting a fall right after the washing would rarely come from something else.",
+  "people": [
+   "comparison of the two wards",
+   "fall in deaths after hand-washing"
+  ],
+  "rows": [
+   {
+    "weight": 32,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 2,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 46,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 109,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "id": "B3",
+  "fits": "yes",
+  "missing": "No place for how sure a jury has to be.",
+  "note": "Teenagers picked up by the police are guilty about 30% of the time beforehand. Long questioning gets confessions with clashing details from a third or so of the innocent; a mismatch is nearly certain if innocent and about 30% likely if guilty in a group. The prosecution and the teenagers would say what they said either way.",
+  "people": [
+   "confessions with clashing details",
+   "semen evidence",
+   "prosecution",
+   "teenagers at trial"
+  ],
+  "rows": [
+   {
+    "weight": 8,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 16,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 25,
+    "so": true,
+    "says": [
+     "silent",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 11,
+    "so": true,
+    "says": [
+     "silent",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 45,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 93,
+    "so": false,
+    "says": [
+     "silent",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "silent",
+     "yes",
+     "yes",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "no",
+   "yes",
+   "no"
+  ]
+ },
+ {
+  "id": "B4",
+  "fits": "poorly",
+  "missing": "The real chance of winning is 1 in a million, but the smallest the weights allow is 1 in 200. Nor is there a place for the belief resting only on odds.",
+  "note": "The friend knows only the odds and would say it either way. The chance of winning is as small as the weights allow.",
+  "people": [
+   "friend, who hasn't seen the result"
+  ],
+  "rows": [
+   {
+    "weight": 199,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B5",
+  "fits": "yes",
+  "missing": "",
+  "note": "His being in that restaurant on a given evening is about 1 in 20, and he'd be truthful about it at least half the time. The friend might take a stranger for him through a window about 1 time in 50.",
+  "people": [
+   "husband",
+   "friend"
+  ],
+  "rows": [
+   {
+    "weight": 3,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 2,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 2,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 186,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "no",
+   "yes"
+  ]
+ },
+ {
+  "id": "B6",
+  "fits": "yes",
+  "missing": "",
+  "note": "That spot is about 1 in 5 beforehand. Someone walking a dog is probably local, and rarely gives wrong directions without hesitating; 'no' means pointing elsewhere.",
+  "people": [
+   "woman walking a dog"
+  ],
+  "rows": [
+   {
+    "weight": 37,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "weight": 2,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 140,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "weight": 18,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B7",
+  "fits": "yes",
+  "missing": "No place for how much is at stake in the large payment.",
+  "note": "Suppliers seldom change banks, about 1 in 50 in a given month. Fraud from a broken-into mailbox that knows the right invoice is a well-known trick, and I made it about as common as a genuine notice.",
+  "people": [
+   "email from the supplier's address"
+  ],
+  "rows": [
+   {
+    "weight": 3,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 193,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B8",
+  "fits": "yes",
+  "missing": "",
+  "note": "About 3 in 10 such spots are cancer. The software is right about 85% of the time and the specialist a little over 80%, judging separately.",
+  "people": [
+   "scan-reading software",
+   "specialist"
+  ],
+  "rows": [
+   {
+    "weight": 41,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 7,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 2,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 17,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "weight": 24,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 95,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "no"
+  ]
+ },
+ {
+  "id": "B9",
+  "fits": "yes",
+  "missing": "No place for how serious a mistake would be.",
+  "note": "A careful friend who had been warned would almost never have peanuts in the food, and would nearly always know and say if there were. The one remaining way is a trace nobody noticed.",
+  "people": [
+   "friend who cooked"
+  ],
+  "rows": [
+   {
+    "weight": 190,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "weight": 4,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B10",
+  "fits": "yes",
+  "missing": "",
+  "note": "Either town could have won. Towns often boast falsely of winning, but one that won would almost never write that it lost; ransoms are likelier for the losing side but possible for a winner.",
+  "people": [
+   "winning town's chronicle",
+   "losing town's chronicle",
+   "losing town's accounts"
+  ],
+  "rows": [
+   {
+    "weight": 40,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "weight": 15,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 20,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "weight": 10,
+    "so": true,
+    "says": [
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "weight": 5,
+    "so": true,
+    "says": [
+     "silent",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "weight": 27,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "weight": 3,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 60,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "weight": 9,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "weight": 1,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "yes",
+   "yes"
+  ]
+ }
+]

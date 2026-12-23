@@ -24,4 +24,14 @@ def num (s : Settings) (k : Knob) : Nat := s k.name
 /-- The same, but with this question answered this way. -/
 def set (s : Settings) (k : Knob) (v : Nat) : Settings := fun n => if n == k.name then v else s n
 
+/-- How this question is answered, if it's an amount that nearly everyone would put somewhere from `low` to
+`high`. For "how much is too much?" and the like: the clear cases settle both ends, and where the line falls
+between them stays open. Answers past `high` count as `high`. -/
+def between (s : Settings) (k : Knob) (low high : Nat) : Nat := low + min (s.num k) (high - low)
+
+theorem low_le_between (s : Settings) (k : Knob) (low high : Nat) : low ≤ s.between k low high := Nat.le_add_right _ _
+
+theorem between_le_high (s : Settings) (k : Knob) {low high : Nat} (h : low ≤ high) : s.between k low high ≤ high := by
+  unfold between; omega
+
 end Settings

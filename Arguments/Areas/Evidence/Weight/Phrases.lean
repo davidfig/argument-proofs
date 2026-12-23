@@ -22,9 +22,13 @@ def weightGiven (h : Hearing people ways) : Nat × Nat :=
 def weightAlone (h : Hearing people ways) : Nat × Nat :=
   (fitNow h true * ways' h false, ways' h true * fitNow h false)
 
-/-- What you hear now adds as much as it would if it were all you'd heard. -/
+/-- After what you'd already heard, it could still be so and could still not be. -/
+abbrev StillInDoubt (h : Hearing people ways) : Prop := 0 < fitBefore h h.says true ∧ 0 < fitBefore h h.says false
+
+/-- What you hear now adds as much as it would if it were all you'd heard. If you were already certain, nothing
+could add anything, so this is false. -/
 @[phrase "counts in full"]
-def AddsItsFullWeight (h : Hearing people ways) : Prop :=
+def AddsItsFullWeight (h : Hearing people ways) : Prop := StillInDoubt h ∧
   (weightGiven h).1 * (weightAlone h).2 = (weightGiven h).2 * (weightAlone h).1
 
 /-- What you hear now adds less than it would if it were all you'd heard. -/
@@ -37,13 +41,14 @@ def AddsLessThanAlone (h : Hearing people ways) : Prop :=
 def AddsMoreThanAlone (h : Hearing people ways) : Prop :=
   (weightGiven h).2 * (weightAlone h).1 < (weightGiven h).1 * (weightAlone h).2
 
-/-- If nothing links them but the truth, what you hear now adds its full weight: independent witnesses
-multiply the odds. -/
-theorem independent_adds_its_full_weight (h : Hearing people ways) (ind : OnlyTheTruthLinksThem h) :
-    AddsItsFullWeight h := by
+/-- If nothing links them but the truth, and you weren't already certain, what you hear now adds its full weight:
+independent witnesses multiply the odds. -/
+theorem independent_adds_its_full_weight (h : Hearing people ways) (doubt : StillInDoubt h)
+    (ind : OnlyTheTruthLinksThem h) : AddsItsFullWeight h := by
+  refine ⟨doubt, ?_⟩
   have t := ind true
   have f := ind false
-  unfold AddsItsFullWeight weightGiven weightAlone ways' fitNow
+  unfold weightGiven weightAlone ways' fitNow
   simp only at t f ⊢
   generalize fitAfter h h.says true = a at t ⊢
   generalize fitAfter h h.says false = c at f ⊢
