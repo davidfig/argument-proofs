@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A web of 5,000 arguments</title>
+<meta name="claude:search" content="Sketch: the argument library as a web of ideas at 5,000 arguments, with categories found from shared ideas, fast pivots between groupings, and walking from idea to idea.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#17181a);--panel:light-dark(#ffffff,#1f2023);--ink:light-dark(#16171a,#ececea);--soft:light-dark(#5d6066,#a3a6ad);--faint:light-dark(#d9dad6,#34363b);--dot:light-dark(#b9bbb6,#4b4e55);--line:light-dark(#9fa29c,#5a5d64);--lit:light-dark(#1f6fd1,#4b97f0);--warm:light-dark(#c2410c,#f08a4b);--chip:light-dark(#f0f0ed,#2a2c30)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;}body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+button{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--faint)}
+h1{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em}
+#trail{font-size:14px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#trail button{background:none;border:0;padding:2px 0;color:var(--lit);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#trail span.here{color:var(--ink);font-weight:600}
+.pivots{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.pivots .lab{font-size:13px;color:var(--soft);margin-right:4px}
+.pivots button{border:1px solid var(--faint);background:var(--panel);border-radius:7px;padding:5px 10px;cursor:pointer;font-size:14px;display:flex;gap:6px;align-items:center}
+.pivots button kbd{font:11px ui-monospace,monospace;color:var(--soft);border:1px solid var(--faint);border-radius:4px;padding:0 4px}
+.pivots button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pivots button[aria-pressed=true] kbd{color:var(--bg);border-color:var(--bg)}
+#search{margin-left:auto;position:relative}
+#search input{font:inherit;padding:6px 10px;border:1px solid var(--faint);border-radius:7px;background:var(--panel);color:var(--ink);width:230px}
+#sug{position:absolute;right:0;top:36px;width:280px;background:var(--panel);border:1px solid var(--faint);border-radius:8px;box-shadow:0 8px 24px #0002;z-index:5;display:none;max-height:340px;overflow:auto}
+#sug button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 10px;cursor:pointer}
+#sug button:hover,#sug button.on{background:var(--chip)}
+#sug small{color:var(--soft)}
+main{display:grid;grid-template-columns:1fr 360px;flex:1;min-height:0}
+#stage{position:relative;overflow:hidden;min-height:420px}
+canvas,svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg{display:none}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--faint);border-radius:8px;padding:7px 10px;max-width:320px;font-size:13px;box-shadow:0 6px 18px #0002;display:none;z-index:3}
+#tip b{display:block;font-weight:600;font-size:14px}
+#hint{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--soft);background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 8px;border-radius:6px;max-width:calc(100% - 28px)}
+aside{border-left:1px solid var(--faint);background:var(--panel);overflow:auto;padding:16px 18px 40px}
+aside h2{font-size:18px;margin:0 0 4px;line-height:1.25}
+aside h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin:20px 0 6px;font-weight:600}
+aside p{margin:6px 0}
+.muted{color:var(--soft)}
+.tag{display:inline-block;font-size:12px;border-radius:5px;padding:1px 6px;background:var(--chip);color:var(--soft);margin-right:4px}
+.tag.real{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button,.row{border:1px solid var(--faint);background:var(--chip);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:14px}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--faint);padding:7px 0;cursor:pointer}
+.list button:hover{color:var(--lit)}
+.list small{display:block;color:var(--soft)}
+.bars{display:grid;grid-template-columns:minmax(0,1fr) 90px 52px;gap:3px 8px;align-items:center;font-size:13px}
+.bars i{display:block;height:8px;border-radius:2px;background:var(--lit)}
+.bars .base{position:relative;height:8px;background:var(--faint);border-radius:2px}
+.bars .base em{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink)}
+.bars span:nth-child(3n){text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.over{color:var(--warm);font-weight:600}
+.act{display:inline-block;margin-top:10px;background:var(--ink);color:var(--bg);border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
+a{color:var(--lit)}
+svg text{fill:var(--ink);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+svg .edge{stroke:var(--line);stroke-linecap:round}
+svg .node{cursor:pointer}
+svg .node circle{stroke:var(--bg);stroke-width:2}
+svg .el{fill:var(--soft);font-size:11px}
+@media (max-width:820px){body{display:block;height:auto}main{grid-template-columns:1fr;grid-template-rows:62vh auto}aside{border-left:0;border-top:1px solid var(--faint)}#search{margin-left:0}#search input{width:100%}}
+@media (forced-colors:active){.pivots button[aria-pressed=true]{outline:3px solid CanvasText}}
+</style>
+</head>
+<body>
+<header>
+  <h1>A web of 5,000 arguments</h1>
+  <nav id="trail" aria-label="Where you are"></nav>
+  <div class="pivots" id="pivots" role="group" aria-label="Group by"></div>
+  <div id="search"><input id="q" type="search" placeholder="Find an idea…" autocomplete="off" aria-label="Find an idea"><div id="sug" role="listbox"></div></div>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="cv" aria-label="Every argument as a dot, grouped"></canvas>
+    <svg id="sv" aria-label="Ideas and how they connect"></svg>
+    <div id="tip"></div>
+    <div id="hint"></div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script>
+const REAL=/*REAL*/null
+// ---------- seeded randomness, so every visit builds the same library and the same layout
+let seed=20261221
+const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const picker=(w)=>{const t=w.reduce((a,b)=>a+b,0);return()=>{let r=R()*t;for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i}return w.length-1}}
+const zipf=(n,s)=>picker([...Array(n)].map((_,i)=>1/Math.pow(i+1,s)))
+const $=s=>document.querySelector(s)
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+
+// ---------- the made-up library. Topics are hidden: the page has to find the categories from shared ideas.
+const TOPICS=[
+ ['Power over others','v','free, consent, coercion, autonomy, rights, privacy, surveillance, domination, interference, self-ownership, choice, permission'],
+ ['Being ruled','v','tyranny, good government, answerable, excluded, legitimacy, authority, obedience, sovereignty, rule of law, office, removal, accountability'],
+ ['Votes and majorities','v','democracy, majority, vote, representation, minority, quorum, election, veto, deliberation, referendum, ballot, turnout'],
+ ['Forms of government','f','faction, large, republic, federation, states, union, separation of powers, checks, branches, constitution, ratification, nation'],
+ ['Right and wrong','v','just, self-defense, punishment, desert, fairness, harm, retribution, mercy, innocence, guilt, proportion, restitution'],
+ ['Being treated as an equal','v','equal, equality of opportunity, inequality, status, discrimination, merit, luck, privilege, rank, dignity, respect, envy'],
+ ['Work and money','f','ownership, property, theft, inheritance, contract, promise, exchange, market, price, wages, debt, poverty'],
+ ['Evidence','f','reason to believe, reliable, independent, news, doesn\'t work, evidence, testimony, witness, rumour, proof, certainty, doubt'],
+ ['Mind and knowledge','m','knowledge, truth, error, expertise, opinion, ignorance, learning, understanding, memory, perception, illusion, belief'],
+ ['Mind and knowledge','m','will, desire, want, intention, habit, addiction, emotion, reason, character, weakness of will, temptation, regret'],
+ ['Right and wrong','m','person, identity, self, body, death, life, birth, childhood, adult, capacity, guardian, dependency'],
+ ['Right and wrong','v','family, marriage, parent, child, care, duty to kin, household, love, loyalty, friendship, neighbour, community'],
+ ['Right and wrong','v','duty, obligation, supererogation, blame, praise, responsibility, excuse, negligence, oath, gratitude, apology, forgiveness'],
+ ['Right and wrong','v','welfare, happiness, suffering, wellbeing, need, health, pleasure, pain, flourishing, utility, benefit, cost'],
+ ['Law and punishment','v','war, peace, violence, killing, enemy, soldier, civilian, surrender, occupation, terrorism, deterrence, alliance'],
+ ['Law and punishment','f','law, crime, court, judge, jury, trial, precedent, statute, police, prison, sentence, appeal'],
+ ['Power over others','m','speech, censorship, lie, deception, persuasion, propaganda, insult, offence, press, secrecy, honesty, silence'],
+ ['Power over others','m','religion, faith, toleration, conscience, sacred, church, heresy, ritual, secular, blasphemy, worship, doubt'],
+ ['Nature and time','f','nature, animals, environment, future generations, pollution, species, wilderness, climate, resource, land, water, harvest'],
+ ['Work and money','f','work, labour, employer, strike, trade union, profession, leisure, exploitation, slavery, servitude, skill, automation'],
+ ['Evidence','f','school, teacher, student, curriculum, test, grade, spending, class size, literacy, university, apprenticeship, homework'],
+ ['Evidence','f','experiment, measurement, model, theory, hypothesis, cause, correlation, prediction, chance, statistic, sample, bias'],
+ ['Art and meaning','m','beauty, art, taste, style, imitation, originality, meaning, interpretation, author, audience, fiction, tragedy'],
+ ['Nature and time','f','time, change, progress, tradition, history, future, past, revolution, reform, decline, custom, generation'],
+]
+const LINKS=[[0,16],[0,17],[1,15],[4,15],[6,19],[7,21],[8,21],[10,9],[11,10],[13,12],[14,4],[20,19],[23,3],[5,19],[2,5],[0,6],[8,7],[22,16],[18,23],[12,4]]
+const ENDS=['value','fact','meaning','model','proved']
+const ENDNAME={value:'A judgment people have to make',fact:'A fact to go and check',meaning:'What a word should mean',model:'Something it can\'t say yet',proved:'Proved outright',none:'Ends nowhere yet'}
+const ENDW={v:[5,2,2,1,.15],f:[1.2,5,1,2,.15],m:[2,1,5,1.2,.2]}
+const HAPPEN=['breaks','splits','open','fails','clean']
+const HAPPENNAME={breaks:'Broke an older idea',splits:'Found two ideas in one word',open:'Left something open',fails:'Something it tried fails',clean:'Everything followed'}
+
+const words=[],wordIx=new Map()
+TOPICS.forEach((t,ti)=>{t.nb=[ti===0?TOPICS.length-1:ti-1,(ti+1)%TOPICS.length];t.w=[]})
+LINKS.forEach(([a,b])=>{TOPICS[a].nb.push(b);TOPICS[b].nb.push(a)})
+TOPICS.forEach((t,ti)=>t[2].split(', ').forEach(n=>{if(wordIx.has(n))return;const w={name:n,topic:ti,defs:[],args:[]};wordIx.set(n,words.length);words.push(w);t.w.push(w)}))
+if(REAL)for(const n of Object.keys(REAL.words))if(!wordIx.has(n)){const w={name:n,topic:7,defs:[],args:[]};wordIx.set(n,words.length);words.push(w);TOPICS[7].w.push(w)}
+// senses: real words keep their real definitions; made-up ones get 1 to 4 rival senses
+for(const w of words){
+  const real=REAL?.words[w.name]
+  if(real?.length)w.defs=real.map(d=>({id:d.id,says:d.says,real:true,uses:d.uses,args:0}))
+  else{const n=1+picker([5,4,2,1])();for(let i=0;i<n;i++)w.defs.push({id:w.name+'#'+(i+1),says:null,uses:[],args:0})}
+}
+const defIx=new Map();words.forEach((w,wi)=>w.defs.forEach((d,di)=>{d.word=wi;d.n=di;defIx.set(d.id,d)}))
+// some made-up senses are built from another idea's sense, mostly nearby
+for(const w of words)for(const d of w.defs)if(!d.real&&R()<.3){const t=TOPICS[R()<.6?w.topic:TOPICS[w.topic].nb[Math.floor(R()*TOPICS[w.topic].nb.length)]];const o=t.w[Math.floor(R()*t.w.length)];if(o!==w)d.uses.push(o.defs[0].id)}
+for(const w of words)for(const d of w.defs)d.uses=d.uses.filter(u=>defIx.has(u))
+
+const TEMPL=[(a,b)=>`Is ${a} a kind of ${b}?`,(a,b)=>`Does ${a} need ${b}?`,(a,b)=>`When ${a} and ${b} pull apart`,(a,b)=>`${cap(a)} without ${b}`,(a,b)=>`Can there be ${a} with no ${b}?`,(a,b)=>`What ${a} owes to ${b}`,(a,b)=>`Is too little ${b} a loss of ${a}?`,(a,b)=>`Who decides on ${a}?`,(a,b)=>`Does ${b} explain ${a}?`,(a,b)=>`${cap(a)}, from the bottom`]
+const cap=s=>s[0].toUpperCase()+s.slice(1)
+const topicPick=picker(TOPICS.map((_,i)=>1/Math.pow(1+((i*7)%TOPICS.length),.55)))
+const inTopic=TOPICS.map(t=>zipf(t.w.length,1.05))
+const args=[]
+for(let i=0;i<5000;i++){
+  const home=topicPick(),k=2+picker([3,4,2,1])(),ws=[]
+  for(let j=0;j<k*3&&ws.length<k;j++){
+    const r=R(),t=j===0||r<.66?home:r<.94?TOPICS[home].nb[Math.floor(R()*TOPICS[home].nb.length)]:Math.floor(R()*TOPICS.length)
+    let w=TOPICS[t].w[inTopic[t]()];if(w.name!=='free'&&R()<.025)w=words[wordIx.get('free')]
+    if(!ws.includes(w))ws.push(w)
+  }
+  const defs=ws.map(w=>w.defs[w.defs.length>1?zipf(w.defs.length,1.2)():0])
+  const v={},steps=3+Math.floor(R()*11)
+  for(const [kind,p] of [['breaks',.07],['splits',.1],['open',.12],['fails',.24]])if(R()<p)v[kind]=1+Math.floor(R()*2)
+  v.follows=steps-Object.values(v).reduce((a,b)=>a+b,0)
+  let area=TOPICS[home][0];if(R()<.14)area=TOPICS[TOPICS[home].nb[Math.floor(R()*TOPICS[home].nb.length)]][0]
+  let parent=-1,depth=0;if(R()<.7){for(let back=1;back<60&&i-back>=0;back++){const p=args[i-Math.floor(R()*Math.min(i,400))-1];if(p&&p.home===home&&p.depth<5){parent=p;depth=p.depth+1;break}}}
+  args.push({i,home,title:TEMPL[Math.floor(R()*TEMPL.length)](ws[0].name,(ws[1]??ws[0]).name),defs,v,steps,area,depth,ends:ENDS[picker(ENDW[TOPICS[home][1]])()],real:false})
+}
+if(REAL)for(const a of REAL.args){
+  const defs=[...new Map(a.defs.map(([w,id])=>[id,defIx.get(id)])).values()].filter(Boolean)
+  args.push({i:args.length,id:a.id,title:a.title,question:a.question,defs,v:a.v,steps:a.steps,area:a.area,depth:a.depth,ends:a.ends??'none',real:true})
+}
+for(const a of args){
+  a.words=[...new Set(a.defs.map(d=>d.word))]
+  a.defs.forEach(d=>d.args++)
+  a.words.forEach(w=>words[w].args.push(a.i))
+  a.happen=HAPPEN.find(h=>a.v[h]>0)??'clean'
+}
+
+// ---------- categories found from the ideas arguments share (Louvain, deterministic)
+function louvain(n,edges,gamma){
+  let adj=[...Array(n)].map(()=>new Map());for(const [a,b,w] of edges){if(a===b)continue;adj[a].set(b,(adj[a].get(b)??0)+w);adj[b].set(a,(adj[b].get(a)??0)+w)}
+  let member=[...Array(n).keys()],self=Array(n).fill(0)
+  for(let level=0;level<4;level++){
+    const N=adj.length,deg=adj.map((m,i)=>[...m.values()].reduce((a,b)=>a+b,0)+2*self[i]),m2=deg.reduce((a,b)=>a+b,0)||1
+    const com=[...Array(N).keys()],tot=deg.slice();let moved=true,any=false
+    for(let pass=0;pass<30&&moved;pass++){moved=false
+      for(let i=0;i<N;i++){const c0=com[i];tot[c0]-=deg[i];const wc=new Map();for(const [j,w] of adj[i])wc.set(com[j],(wc.get(com[j])??0)+w)
+        let best=c0,gain=(wc.get(c0)??0)-gamma*tot[c0]*deg[i]/m2
+        for(const [c,w] of wc){const g=w-gamma*tot[c]*deg[i]/m2;if(g>gain+1e-9||(Math.abs(g-gain)<1e-9&&c<best)){gain=g;best=c}}
+        com[i]=best;tot[best]+=deg[i];if(best!==c0){moved=true;any=true}}}
+    if(!any)break
+    const ids=[...new Set(com)],re=new Map(ids.map((c,k)=>[c,k]));member=member.map(m=>re.get(com[m]))
+    const nadj=ids.map(()=>new Map()),nself=ids.map(()=>0);self.forEach((w,i)=>nself[re.get(com[i])]+=w);adj.forEach((m,i)=>{for(const [j,w] of m){const a=re.get(com[i]),b=re.get(com[j]);if(a!==b)nadj[a].set(b,(nadj[a].get(b)??0)+w);else nself[a]+=w/2}});adj=nadj;self=nself
+  }
+  return member
+}
+const pairW=new Map(),pk=(a,b)=>a<b?a*4096+b:b*4096+a
+for(const a of args)for(let x=0;x<a.words.length;x++)for(let y=x+1;y<a.words.length;y++){const k=pk(a.words[x],a.words[y]);pairW.set(k,(pairW.get(k)??0)+1)}
+const together=(a,b)=>pairW.get(pk(a,b))??0
+const comm=louvain(words.length,[...pairW].map(([k,w])=>[Math.floor(k/4096),k%4096,w]),+(new URLSearchParams(location.search).get('g')??3.4))
+const used=words.map((w,i)=>i).filter(i=>words[i].args.length)
+const cats=[...new Set(used.map(i=>comm[i]))].map(c=>({c,words:used.filter(i=>comm[i]===c).sort((a,b)=>words[b].args.length-words[a].args.length)}))
+cats.forEach((c,k)=>{c.k=k;c.name=c.words.slice(0,3).map(i=>words[i].name).join(' · ');c.words.forEach(i=>words[i].cat=k)})
+for(const a of args){
+  if(!a.words.length){a.cat=-1;a.cats=[];continue}
+  const s=new Map();a.words.forEach((w,j)=>s.set(words[w].cat,(s.get(words[w].cat)??0)+(j===0?1.5:1)))
+  a.cat=[...s].sort((x,y)=>y[1]-x[1]||x[0]-y[0])[0][0];a.cats=[...s.keys()]
+}
+const bridge=new Map()
+for(const a of args)for(let x=0;x<a.cats.length;x++)for(let y=x+1;y<a.cats.length;y++){const k=pk(a.cats[x],a.cats[y]);bridge.set(k,(bridge.get(k)??0)+1)}
+
+// ---------- the ways to group
+const PIVOTS=[
+ {key:'cat',name:'Shared ideas',of:a=>a.cat,label:g=>g===-1?'Tied to no shared idea':cats[g].name,order:null},
+ {key:'area',name:'Area',of:a=>a.area,label:g=>g,order:null},
+ {key:'happen',name:'What happened',of:a=>a.happen,label:g=>HAPPENNAME[g],order:HAPPEN},
+ {key:'ends',name:'What it ends on',of:a=>a.ends,label:g=>ENDNAME[g],order:[...ENDS,'none']},
+ {key:'depth',name:'How far down',of:a=>a.depth,label:g=>g===0?'Top-level arguments':g===1?'One level down':`${g} levels down`,order:[0,1,2,3,4,5,6,7]},
+]
+let pivot=0
+const state={view:'all',lit:new Set(),litWhy:null,sel:null,idea:null,cat:null,trail:[]}
+
+// ---------- drawing everything
+const cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage')
+const probe=document.body.appendChild(document.createElement('i'));probe.style.display='none'
+const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color}
+let W=0,H=0,DPR=1,colors={}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const C=3.15 // spacing of dots inside a group
+const dots=args.map(a=>({a,x:0,y:0,vx:0,vy:0,tx:0,ty:0,s:0,delay:0}))
+let groups=[],cam={x:0,y:0,k:1},camT={x:0,y:0,k:1},labelBoxes=[]
+function resize(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;DPR=devicePixelRatio||1;cv.width=W*DPR;cv.height=H*DPR;colors={dot:css('--dot'),lit:css('--lit'),ink:css('--ink'),soft:css('--soft'),line:css('--line'),bg:css('--bg'),faint:css('--faint')};fit(true);kick()}
+function similarity(A,B){const a=new Map();for(const i of A.items)for(const w of args[i].words)a.set(w,(a.get(w)??0)+1);let s=0;const b=new Map();for(const i of B.items)for(const w of args[i].words)b.set(w,(b.get(w)??0)+1);for(const [w,n] of a)if(b.has(w))s+=Math.min(n,b.get(w));return s/Math.min(A.items.length,B.items.length)}
+function layout(first){
+  const P=PIVOTS[pivot],m=new Map()
+  for(const d of dots){const g=P.of(d.a);if(!m.has(g))m.set(g,[]);m.get(g).push(d.a.i)}
+  let keys=[...m.keys()]
+  keys=P.order?P.order.filter(k=>m.has(k)):keys.sort((x,y)=>m.get(y).length-m.get(x).length)
+  groups=keys.map((k,j)=>({key:k,label:P.label(k),items:m.get(k),r:C*Math.sqrt(m.get(k).length)+10,x:0,y:0}))
+  if(P.order){ // a row, wrapped, in the dimension's own order
+    const total=groups.reduce((s,g)=>s+4*g.r*g.r,0),maxW=Math.sqrt(total*2.2);let x=0,y=0,rowH=0
+    for(const g of groups){if(x>0&&x+2*g.r>maxW){x=0;y+=rowH+46;rowH=0}g.x=x+g.r;g.y=y+g.r;x+=2*g.r+34;rowH=Math.max(rowH,2*g.r)}
+  }else{ // gravity: groups that share ideas pull together, all of them fall toward the middle, none overlap
+    const n=groups.length,S=[...Array(n)].map(()=>Array(n).fill(0))
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)S[i][j]=S[j][i]=P.key==='cat'?(bridge.get(pk(groups[i].key,groups[j].key))??0)/Math.sqrt(groups[i].items.length*groups[j].items.length):similarity(groups[i],groups[j])
+    groups.forEach((g,i)=>{const a=i*2.39996,r=40*Math.sqrt(i+1)*3;g.x=Math.cos(a)*r;g.y=Math.sin(a)*r})
+    for(let it=0;it<500;it++){const al=1-it/500
+      for(let i=0;i<n;i++){const A=groups[i];A.x-=A.x*.012*al;A.y-=A.y*.012*al
+        for(let j=i+1;j<n;j++){const B=groups[j];let dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1;const want=A.r+B.r+48
+          let f=0;if(d<want)f=(want-d)*.5;else if(S[i][j]>0)f=-(d-want)*Math.min(.05,S[i][j]*.25)*al
+          dx/=d;dy/=d;const wa=B.r*B.r/(A.r*A.r+B.r*B.r),wb=1-wa;A.x-=dx*f*wa;A.y-=dy*f*wa;B.x+=dx*f*wb;B.y+=dy*f*wb}}}
+  }
+  const catOrder=a=>a.cat
+  for(const g of groups){
+    g.items.sort((x,y)=>{const A=args[x],B=args[y];return (state.lit.has(y)-state.lit.has(x))||(catOrder(A)-catOrder(B))||(x-y)})
+    g.items.forEach((i,j)=>{const d=dots[i],ang=j*2.39996,r=C*Math.sqrt(j+.5);d.tx=g.x+Math.cos(ang)*r;d.ty=g.y+Math.sin(ang)*r})
+  }
+  if(first){groups.forEach((g,gi)=>g.items.forEach((i,j)=>{const d=dots[i];d.x=g.x+(R()-.5)*4;d.y=g.y+(R()-.5)*4;d.s=0;d.delay=gi*3+j*.012}))}
+  if(reduce)for(const d of dots){d.x=d.tx;d.y=d.ty;d.s=1;d.delay=0}
+  fit(false);kick()
+}
+function fit(now){if(!groups.length)return;let a=1e9,b=1e9,c=-1e9,e=-1e9;for(const g of groups){a=Math.min(a,g.x-g.r);b=Math.min(b,g.y-g.r-26);c=Math.max(c,g.x+g.r);e=Math.max(e,g.y+g.r)}
+  const k=Math.min((W-40)/(c-a),(H-70)/(e-b));camT={k,x:W/2-(a+c)/2*k,y:H/2-(b+e)/2*k+8};if(now||reduce)cam={...camT}}
+let raf=0,still=0
+function kick(){still=0;if(!raf)raf=requestAnimationFrame(frame)}
+function frame(){raf=0;let moving=0
+  for(const d of dots){if(d.delay>0){d.delay-=1;moving++;continue}
+    if(d.s<1){d.s=Math.min(1,d.s+.08);moving++}
+    const ax=(d.tx-d.x)*.035,ay=(d.ty-d.y)*.035;d.vx=(d.vx+ax)*.84;d.vy=(d.vy+ay)*.84;d.x+=d.vx;d.y+=d.vy;if(Math.abs(d.vx)+Math.abs(d.vy)>.02)moving++}
+  for(const k of ['x','y','k']){cam[k]+=(camT[k]-cam[k])*.14;if(Math.abs(camT[k]-cam[k])>(k==='k'?.0005:.3))moving++}
+  draw();if(moving||still++<2)raf=requestAnimationFrame(frame)}
+function draw(){
+  if(state.view!=='all')return
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H)
+  ctx.save();ctx.translate(cam.x,cam.y);ctx.scale(cam.k,cam.k)
+  const P=PIVOTS[pivot],selG=state.sel?.type==='group'?state.sel.key:null
+  if(P.key==='cat'){ // lines between categories: how many arguments use ideas from both
+    const pos=new Map(groups.map(g=>[g.key,g]));let mx=1;for(const w of bridge.values())mx=Math.max(mx,w)
+    for(const [k,w] of bridge){const A=pos.get(Math.floor(k/4096)),B=pos.get(k%4096);if(!A||!B)continue
+      const hot=selG!==null&&(A.key===selG||B.key===selG);if(!hot&&w<mx*.16)continue
+      ctx.strokeStyle=hot?colors.lit:colors.line;ctx.globalAlpha=hot?.7:.22;ctx.lineWidth=Math.max(.6,Math.sqrt(w)*.55)/Math.sqrt(cam.k);ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke()}
+    ctx.globalAlpha=1}
+  const anyLit=state.lit.size>0
+  for(const d of dots){if(d.delay>0)continue;const lit=state.lit.has(d.a.i);ctx.fillStyle=lit?colors.lit:colors.dot;ctx.globalAlpha=anyLit&&!lit?.55:1
+    ctx.beginPath();ctx.arc(d.x,d.y,1.35*d.s,0,6.283);ctx.fill()}
+  ctx.globalAlpha=1;ctx.strokeStyle=colors.ink;ctx.lineWidth=1/cam.k*1.4
+  for(const d of dots)if(d.a.real&&d.delay<=0){ctx.beginPath();ctx.arc(d.x,d.y,2.6,0,6.283);ctx.stroke()}
+  if(hover){ctx.strokeStyle=colors.ink;ctx.lineWidth=2/cam.k;ctx.beginPath();ctx.arc(hover.x,hover.y,3.4,0,6.283);ctx.stroke()}
+  if(state.sel?.type==='arg'){const d=dots[state.sel.i];ctx.fillStyle=colors.ink;ctx.beginPath();ctx.arc(d.x,d.y,2.4,0,6.283);ctx.fill()}
+  ctx.restore()
+  // labels, in screen space; titles appear once zoomed in far enough
+  labelBoxes=[];const taken=[]
+  const put=(x,y,w,h)=>{for(const t of taken)if(x<t[0]+t[2]&&x+w>t[0]&&y<t[1]+t[3]&&y+h>t[1])return false;taken.push([x,y,w,h]);return true}
+  ctx.textBaseline='alphabetic'
+  for(const g of groups){const sx=cam.x+g.x*cam.k,sy=cam.y+(g.y-g.r)*cam.k-8;const big=g.r*cam.k>60
+    ctx.font=`600 ${big?14:12.5}px -apple-system,BlinkMacSystemFont,sans-serif`;let t=g.label;const max=Math.max(110,g.r*cam.k*2.4);while(ctx.measureText(t).width>max&&t.length>8)t=t.slice(0,-2);if(t!==g.label)t=t.trimEnd()+'…'
+    const n=g.items.length.toLocaleString(),lit=g.items.filter(i=>state.lit.has(i)).length
+    ctx.font='12px -apple-system,sans-serif';const sub=anyLit?`${lit.toLocaleString()} of ${n}`:n;const wsub=ctx.measureText(sub).width
+    ctx.font=`600 ${big?14:12.5}px -apple-system,BlinkMacSystemFont,sans-serif`;const wt=ctx.measureText(t).width,w=wt+wsub+10
+    const x=sx-w/2,y=sy-14;if(!put(x-3,y-2,w+6,19))continue
+    ctx.fillStyle=colors.bg;ctx.globalAlpha=.85;ctx.fillRect(x-3,y-2,w+6,19);ctx.globalAlpha=1
+    ctx.fillStyle=selG===g.key?colors.lit:colors.ink;ctx.fillText(t,x,sy);ctx.font='12px -apple-system,sans-serif';ctx.fillStyle=lit&&anyLit?colors.lit:colors.soft;ctx.fillText(sub,x+wt+10,sy)
+    labelBoxes.push({g,x:x-3,y:y-2,w:w+6,h:19})}
+  if(cam.k>2.2){ctx.font='12px -apple-system,sans-serif';const cand=[];for(const d of dots){const x=cam.x+d.x*cam.k,y=cam.y+d.y*cam.k;if(x<0||y<0||x>W||y>H)continue;cand.push([(state.lit.has(d.a.i)?0:2)+(d.a.real?0:1)+(d.a.happen==='clean'?.5:0),d,x,y])}
+    cand.sort((p,q)=>p[0]-q[0]);let n=0
+    for(const [,d,x,y] of cand){if(n>70)break;let t=d.a.title;if(t.length>46)t=t.slice(0,44)+'…';const w=ctx.measureText(t).width+8;if(!put(x+5,y-8,w,16))continue;n++
+      ctx.fillStyle=colors.bg;ctx.globalAlpha=.8;ctx.fillRect(x+5,y-8,w,16);ctx.globalAlpha=1;ctx.fillStyle=state.lit.has(d.a.i)?colors.lit:colors.ink;ctx.fillText(t,x+9,y+4)}}
+}
+// ---------- hit testing on the canvas
+let hover=null
+const world=(x,y)=>[(x-cam.x)/cam.k,(y-cam.y)/cam.k]
+function dotAt(x,y){const [wx,wy]=world(x,y);let best=null,bd=(6/cam.k)**2+4;for(const d of dots){const e=(d.x-wx)**2+(d.y-wy)**2;if(e<bd){bd=e;best=d}}return best}
+const labelAt=(x,y)=>labelBoxes.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)?.g
+function groupAt(x,y){const [wx,wy]=world(x,y);return groups.find(g=>(g.x-wx)**2+(g.y-wy)**2<=g.r*g.r)}
+let drag=null
+cv.addEventListener('pointerdown',e=>{drag={x:e.offsetX,y:e.offsetY,cx:camT.x,cy:camT.y,moved:false};cv.setPointerCapture(e.pointerId)})
+cv.addEventListener('pointermove',e=>{
+  if(drag&&(drag.moved||Math.hypot(e.offsetX-drag.x,e.offsetY-drag.y)>4)){drag.moved=true;camT.x=cam.x=drag.cx+e.offsetX-drag.x;camT.y=cam.y=drag.cy+e.offsetY-drag.y;kick();return}
+  const l=labelAt(e.offsetX,e.offsetY),d=l?null:dotAt(e.offsetX,e.offsetY)
+  if(d!==hover){hover=d;kick()}
+  cv.style.cursor=l||d?'pointer':'grab'
+  const tip=$('#tip');if(d){const a=d.a;tip.innerHTML=`<b>${esc(a.title)}</b>${a.real?'<span class="tag real">real</span>':'<span class="tag">made up</span>'} ${esc(HAPPENNAME[a.happen])}<br><span class="muted">${a.words.map(w=>esc(words[w].name)).join(', ')||'no shared ideas'}</span>`;tip.style.display='block';const x=Math.min(e.offsetX+14,W-330);tip.style.left=x+'px';tip.style.top=(e.offsetY+16)+'px'}else tip.style.display='none'})
+cv.addEventListener('pointerleave',()=>{$('#tip').style.display='none';hover=null;kick()})
+cv.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was?.moved)return
+  const l=labelAt(e.offsetX,e.offsetY);if(l)return selectGroup(l.key)
+  const d=dotAt(e.offsetX,e.offsetY);if(d)return selectArg(d.a.i)
+  const g=groupAt(e.offsetX,e.offsetY);if(g)return selectGroup(g.key)
+  clearSel()})
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*.0022);const k=Math.max(.2,Math.min(40,camT.k*f));const [wx,wy]=world(e.offsetX,e.offsetY);camT.k=cam.k=k;camT.x=cam.x=e.offsetX-wx*k;camT.y=cam.y=e.offsetY-wy*k;kick()},{passive:false})
+cv.addEventListener('dblclick',e=>{const [wx,wy]=world(e.offsetX,e.offsetY);const k=camT.k*2.5;camT={k,x:e.offsetX-wx*k,y:e.offsetY-wy*k};kick()})
+
+// ---------- selection and the side panel
+function setLit(ids,why){state.lit=new Set(ids);state.litWhy=why;layout(false)}
+function selectGroup(key){const g=groups.find(x=>x.key===key);if(!g)return;state.sel={type:'group',key,pivot};setLit(g.items,{text:g.label,pivot});panel()}
+function selectArg(i){state.sel={type:'arg',i};panel();kick()}
+function clearSel(){state.sel=null;state.lit=new Set();state.litWhy=null;layout(false);panel()}
+function distribution(ids){
+  return PIVOTS.filter((P,pi)=>pi!==pivot).map(P=>{
+    const all=new Map(),mine=new Map();for(const a of args){const k=P.of(a);all.set(k,(all.get(k)??0)+1)}for(const i of ids){const k=P.of(args[i]);mine.set(k,(mine.get(k)??0)+1)}
+    let keys=[...mine.keys()];keys=P.order?P.order.filter(k=>mine.has(k)):keys.sort((x,y)=>mine.get(y)-mine.get(x))
+    const rows=keys.slice(0,7).map(k=>{const p=mine.get(k)/ids.length,base=all.get(k)/args.length,over=p>base*1.8&&mine.get(k)>=5
+      return `<span title="${esc(P.label(k))}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(P.label(k))}</span><span class="base"><i style="width:${Math.max(2,p*100)}%"></i><em style="left:${base*100}%"></em></span><span class="${over?'over':''}">${Math.round(p*100)}%</span>`}).join('')
+    return `<h3>By ${esc(P.name.toLowerCase())}</h3><div class="bars">${rows}</div>`}).join('')+`<p class="muted" style="font-size:12px;margin-top:8px">The black tick is the share across the whole library. Orange means at least nearly twice as common here.</p>`
+}
+const surprising=ids=>[...ids].sort((x,y)=>{const A=args[x],B=args[y];return (B.real-A.real)||(HAPPEN.indexOf(A.happen)-HAPPEN.indexOf(B.happen))||x-y})
+const argRow=i=>{const a=args[i];return `<button data-arg="${i}">${esc(a.title)} ${a.real?'<span class="tag real">real</span>':''}<small>${esc(HAPPENNAME[a.happen])} · ${esc(a.area)}</small></button>`}
+const ideaChip=w=>`<button data-idea="${w}">${esc(words[w].name)} <span class="muted">${words[w].args.length}</span></button>`
+function panel(){
+  const p=$('#panel'),P=PIVOTS[pivot]
+  if(state.view==='idea')return ideaPanel()
+  if(state.view==='cat')return catPanel()
+  if(state.sel?.type==='arg'){const a=args[state.sel.i]
+    p.innerHTML=`<h2>${esc(a.title)}</h2>${a.real?'<span class="tag real">real</span>':'<span class="tag">made up</span>'}${a.question?`<p class="muted">${esc(a.question)}</p>`:''}
+    <h3>The ideas it uses</h3>${a.defs.length?`<div class="list">${a.defs.map(d=>`<button data-idea="${d.word}">${esc(words[d.word].name)}${words[d.word].defs.length>1?` <span class="muted">sense ${d.n+1} of ${words[d.word].defs.length}</span>`:''}<small>${d.says?esc(d.says.slice(0,150))+(d.says.length>150?'…':''):'(a made-up sense)'}</small></button>`).join('')}</div>`:'<p class="muted">None yet. It isn\'t tied into the web, so it has no neighbours.</p>'}
+    <h3>About it</h3><p>${esc(HAPPENNAME[a.happen])}. ${a.steps} steps. Ends on: ${esc(ENDNAME[a.ends]?.toLowerCase())}. Area: ${esc(a.area)}. ${a.depth?`${a.depth} level${a.depth>1?'s':''} down.`:'Top-level.'}</p>
+    ${a.real?`<p><a href="https://library.codeflyover.app/argument/${encodeURIComponent(a.id)}" target="_blank" rel="noopener">Read the whole argument</a> <span class="muted">(the public copy may be older)</span></p>`:''}
+    <button class="act" data-back="1">Back</button>`;return}
+  if(state.sel?.type==='group'){const g=groups.find(x=>x.key===state.sel.key)
+    if(g){const top=new Map();for(const i of g.items)for(const w of args[i].words)top.set(w,(top.get(w)??0)+1)
+      const tw=[...top].sort((x,y)=>y[1]-x[1]).slice(0,14).map(x=>x[0])
+      p.innerHTML=`<h2>${esc(g.label)}</h2><p class="muted">${g.items.length.toLocaleString()} arguments, grouped by ${esc(P.name.toLowerCase())}. They stay lit when you group another way, so you can see where they go.</p>
+      ${P.key==='cat'&&g.key!==-1?`<button class="act" data-opencat="${g.key}">Go into these ideas</button>`:''}
+      <h3>Ideas they use most</h3><div class="chips">${tw.map(ideaChip).join('')}</div>
+      <h3>Most surprising first</h3><div class="list">${surprising(g.items).slice(0,6).map(argRow).join('')}</div>
+      <h3>Where they sit in the other groupings</h3>${distribution(g.items)}`;return}}
+  if(state.litWhy?.idea!==undefined){const w=words[state.litWhy.idea]
+    p.innerHTML=`<h2>Arguments that use “${esc(w.name)}”</h2><p class="muted">${w.args.length} lit. Group by something else to see where they land.</p><button class="act" data-idea="${state.litWhy.idea}">Walk from “${esc(w.name)}”</button><h3>Where they sit</h3>${distribution(w.args)}`;return}
+  if(state.lit.size&&state.litWhy?.text){p.innerHTML=`<h2>Where “${esc(state.litWhy.text)}” went</h2><p class="muted">${state.lit.size.toLocaleString()} arguments, picked under ${esc((state.litWhy.from??'').toLowerCase())}, now grouped by ${esc(P.name.toLowerCase())}. In each group they gather in the middle.</p><button class="act" data-clear="1">Clear</button><h3>Where they sit</h3>${distribution([...state.lit])}`;return}
+  const rows=groups.map(g=>`<button data-group="${esc(JSON.stringify(g.key))}">${esc(g.label)}<small>${g.items.length.toLocaleString()} arguments</small></button>`).join('')
+  p.innerHTML=`<h2>${args.length.toLocaleString()} arguments, ${words.filter(w=>w.args.length).length} ideas</h2>
+  <p class="muted">${(args.length-REAL.args.length).toLocaleString()} are made up to test the size. The ${REAL.args.length} real ones from the library are ringed.</p>
+  <p>Each dot is an argument. Under <b>Shared ideas</b> the groups aren't filed by hand: the page found them from which ideas get used together, and named each by its three most-used ideas. Lines join groups that share arguments.</p>
+  <p>Select a group, then press <kbd>1</kbd>–<kbd>5</kbd> to group another way. Its dots stay lit, so you see where they land. Scroll to zoom and titles appear.</p>
+  <h3>Groups, by ${esc(P.name.toLowerCase())}</h3><div class="list">${rows}</div>`
+}
+$('#panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
+  if(b.dataset.arg)return state.view==='all'?selectArg(+b.dataset.arg):(goAll(),selectArg(+b.dataset.arg))
+  if(b.dataset.idea)return openIdea(+b.dataset.idea,true)
+  if(b.dataset.group)return selectGroup(JSON.parse(b.dataset.group))
+  if(b.dataset.opencat)return openCat(+b.dataset.opencat)
+  if(b.dataset.back){state.sel=state.litWhy&&state.litWhy.pivot!==undefined?{type:'group',key:groups.find(g=>g.label===state.litWhy.text)?.key,pivot}:null;if(state.sel&&state.sel.key===undefined)state.sel=null;panel();kick()}
+  if(b.dataset.clear)return clearSel()
+  if(b.dataset.lightidea){goAll();setLit(words[+b.dataset.lightidea].args,{idea:+b.dataset.lightidea});state.sel=null;panel()}
+})
+
+// ---------- pivots
+const pv=$('#pivots');pv.innerHTML='<span class="lab">Group by</span>'+PIVOTS.map((P,i)=>`<button data-p="${i}" aria-pressed="${i===0}"><kbd>${i+1}</kbd>${esc(P.name)}</button>`).join('')
+pv.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPivot(+b.dataset.p)})
+function setPivot(i){if(state.view!=='all')goAll();pivot=i;pv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===i));if(state.sel?.type==='group'){const g=state.sel;state.sel=null;state.litWhy={...state.litWhy,from:PIVOTS[g.pivot].name}}layout(false);panel();trail()}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Escape'){e.target.value='';sugg('');e.target.blur()}return}
+  if(e.key>='1'&&e.key<=String(PIVOTS.length)){setPivot(+e.key-1);e.preventDefault()}
+  else if(e.key==='Escape'){if(state.view==='idea'&&state.trail.length>1){state.trail.pop();openIdea(state.trail.pop(),false)}else if(state.view!=='all')goAll();else clearSel()}
+  else if(e.key==='/'){$('#q').focus();e.preventDefault()}})
+
+// ---------- search for an idea
+const q=$('#q'),sug=$('#sug')
+function sugg(t){t=t.trim().toLowerCase();if(!t){sug.style.display='none';return}
+  const hits=words.map((w,i)=>[w,i]).filter(([w])=>w.args.length&&w.name.includes(t)).sort((a,b)=>(a[0].name.startsWith(t)?0:1)-(b[0].name.startsWith(t)?0:1)||b[0].args.length-a[0].args.length).slice(0,8)
+  sug.innerHTML=hits.length?hits.map(([w,i],k)=>`<button data-i="${i}" class="${k===0?'on':''}">${esc(w.name)} <small>${w.args.length} arguments${w.defs.length>1?`, ${w.defs.length} senses`:''}</small></button>`).join(''):'<p class="muted" style="padding:6px 10px;margin:0">No idea by that name.</p>';sug.style.display='block'}
+q.addEventListener('input',()=>sugg(q.value))
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=sug.querySelector('button');if(b)pickIdea(+b.dataset.i)}})
+sug.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickIdea(+b.dataset.i)})
+function pickIdea(i){q.value='';sug.style.display='none';q.blur();if(state.view==='all'){state.sel=null;setLit(words[i].args,{idea:i});panel()}else openIdea(i,true)}
+
+// ---------- going into ideas: a small graph that settles under gravity
+const sv=$('#sv');let sim=null
+function goAll(){state.view='all';state.trail=[];sv.style.display='none';cv.style.display='block';if(sim)cancelAnimationFrame(sim.raf);sim=null;trail();panel();kick();hint()}
+function runGraph(nodes,edges,keepFrom){
+  cv.style.display='none';sv.style.display='block';$('#tip').style.display='none';if(sim)cancelAnimationFrame(sim.raf)
+  const old=new Map((keepFrom??[]).map(n=>[n.id,n]))
+  nodes.forEach((n,i)=>{const o=old.get(n.id);if(o){n.x=o.x;n.y=o.y}else if(n.fx!==undefined){n.x=n.fx;n.y=n.fy}else{const a=i*2.39996,r=8+i*2;n.x=W/2+Math.cos(a)*r;n.y=H/2+Math.sin(a)*r}n.vx=0;n.vy=0;n.s=o?1:0})
+  const byId=new Map(nodes.map(n=>[n.id,n]));edges.forEach(e=>{e.a=byId.get(e.s);e.b=byId.get(e.t)})
+  sv.innerHTML=`<g class="edges">${edges.map((e,i)=>`<line class="edge" data-e="${i}" stroke-width="${e.w}" opacity="${e.o??.55}"/>`).join('')}</g><g class="elabels">${edges.map((e,i)=>e.label?`<text class="el" data-el="${i}" text-anchor="middle">${esc(e.label)}</text>`:'').join('')}</g>
+  <g>${nodes.map((n,i)=>`<g class="node" data-n="${i}" tabindex="0" role="button" aria-label="${esc(n.label)}"><circle r="${n.r}" fill="${n.fill}" ${n.ring?'stroke="var(--ink)" stroke-width="2"':''}/>${n.kind==='def'?'':`<text text-anchor="middle" dy="${n.r+15}" style="font-weight:${n.bold?650:400};font-size:${n.fs??13}px">${esc(n.label)}</text>`}${n.sub?`<text text-anchor="middle" dy="${n.r+29}" class="el">${esc(n.sub)}</text>`:''}</g>`).join('')}</g>`
+  const els=[...sv.querySelectorAll('.node')],lines=[...sv.querySelectorAll('line')],labs=new Map([...sv.querySelectorAll('[data-el]')].map(t=>[+t.dataset.el,t]))
+  let alpha=1;sim={nodes,raf:0}
+  const tick=()=>{
+    for(let i=0;i<nodes.length;i++){const A=nodes[i];if(A.fx!==undefined){A.vx+=(A.fx-A.x)*.08;A.vy+=(A.fy-A.y)*.08}else{A.vx+=(W/2-A.x)*.004*alpha;A.vy+=(H/2-A.y)*.004*alpha}
+      for(let j=i+1;j<nodes.length;j++){const B=nodes[j];let dx=B.x-A.x,dy=B.y-A.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2);const want=A.r+B.r+(A.pad??46)
+        const f=Math.min(8,(d<want?(want-d)*.12:0)+Math.max(600,W*H/180)*alpha/d2);dx/=d;dy/=d;if(A.fx===undefined){A.vx-=dx*f;A.vy-=dy*f}if(B.fx===undefined){B.vx+=dx*f;B.vy+=dy*f}}}
+    for(const e of edges){if(!e.a||!e.b)continue;const dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.hypot(dx,dy)||1,f=(d-e.len)*.012*(e.k??1);if(e.a.fx===undefined){e.a.vx+=dx/d*f;e.a.vy+=dy/d*f}if(e.b.fx===undefined){e.b.vx-=dx/d*f;e.b.vy-=dy/d*f}}
+    for(const n of nodes){n.vx*=.78;n.vy*=.78;n.x+=n.vx;n.y+=n.vy;n.x=Math.max(n.r+30,Math.min(W-n.r-30,n.x));n.y=Math.max(n.r+20,Math.min(H-n.r-40,n.y));if(n.s<1)n.s=Math.min(1,n.s+.06)}
+    nodes.forEach((n,i)=>els[i].setAttribute('transform',`translate(${n.x.toFixed(1)},${n.y.toFixed(1)}) scale(${reduce?1:(.2+.8*n.s).toFixed(3)})`))
+    edges.forEach((e,i)=>{if(!e.a||!e.b)return;const l=lines[i];l.setAttribute('x1',e.a.x);l.setAttribute('y1',e.a.y);l.setAttribute('x2',e.b.x);l.setAttribute('y2',e.b.y);const t=labs.get(i);if(t){t.setAttribute('x',(e.a.x+e.b.x)/2);t.setAttribute('y',(e.a.y+e.b.y)/2-4)}})
+    alpha*=.985;if(alpha>.02)sim.raf=requestAnimationFrame(tick)}
+  if(reduce){for(let i=0;i<260;i++)tick()}else tick()
+  return els
+}
+function openCat(k){
+  state.view='cat';state.cat=k;state.trail=[];const c=cats[k]
+  const inside=c.words.slice(0,26),set=new Set(inside),out=new Map()
+  for(const w of inside)for(const a of words[w].args)for(const x of args[a].words)if(!set.has(x))out.set(x,(out.get(x)??0)+1)
+  const outs=[...out].sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0])
+  const mx=Math.max(...inside.map(w=>words[w].args.length))
+  const nodes=[...inside.map(w=>({id:w,label:words[w].name,r:5+16*Math.sqrt(words[w].args.length/mx),fill:'var(--lit)',bold:words[w].args.length>mx*.4,sub:words[w].defs.length>1?`${words[w].defs.length} senses`:null})),
+    ...outs.map(w=>({id:w,label:words[w].name,r:5,fill:'var(--dot)',sub:'in '+cats[words[w].cat].name.split(' · ')[0]+'’s group',fs:12}))]
+  const edges=[];const all=[...inside,...outs]
+  for(const a of all){const best=all.filter(b=>b!==a).map(b=>[b,together(a,b)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,set.has(a)?3:2)
+    for(const [b,w] of best)if(!edges.some(e=>(e.s===a&&e.t===b)||(e.s===b&&e.t===a)))edges.push({s:a,t:b,w:Math.max(1,Math.sqrt(w)*.7),len:Math.min(W,H)/4,o:set.has(a)&&set.has(b)?.6:.3,n:w})}
+  const els=runGraph(nodes,edges)
+  wire(els,nodes,n=>openIdea(n.id,true),n=>`<b>${esc(n.label)}</b>${words[n.id].args.length} arguments use it${words[n.id].defs.length>1?`, in ${words[n.id].defs.length} different senses`:''}.`)
+  sv.querySelectorAll('line').forEach((l,i)=>{l.addEventListener('pointerenter',e=>tipAt(e,`Used together in ${edges[i].n} arguments`));l.addEventListener('pointerleave',()=>$('#tip').style.display='none')})
+  trail();panel();hint()
+}
+function openIdea(w,push){
+  const prev=sim?.nodes;state.view='idea';state.idea=w;if(push)state.trail.push(w);if(state.trail.length>9)state.trail.shift()
+  const me=words[w],nbs=new Map()
+  for(const a of me.args)for(const x of args[a].words)if(x!==w)nbs.set(x,(nbs.get(x)??0)+1)
+  const builtOn=new Set(),builds=new Set()
+  for(const d of me.defs)for(const u of d.uses){const o=defIx.get(u);if(o&&o.word!==w)builtOn.add(o.word)}
+  for(const o of words)for(const d of o.defs)for(const u of d.uses)if(defIx.get(u)?.word===w&&o!==me)builds.add(words.indexOf(o))
+  // hub cap: a common idea counts for less, so "free" doesn't crowd into every view
+  const ranked=[...nbs].map(([x,n])=>[x,n,n/Math.sqrt(words[x].args.length)]).sort((a,b)=>b[2]-a[2]).slice(0,12)
+  for(const x of [...builtOn,...builds])if(!ranked.some(r=>r[0]===x))ranked.push([x,nbs.get(x)??0,0])
+  const cx=W/2,cy=H/2-10
+  const nodes=[{id:'w'+w,label:me.name,r:20,fill:'var(--ink)',bold:true,fs:17,fx:cx,fy:cy,pad:90,sub:`${me.args.length} arguments`}]
+  me.defs.forEach((d,i)=>{const a=-Math.PI/2+(i-(me.defs.length-1)/2)*.55;nodes.push({id:'d'+d.id,kind:'def',label:`sense ${i+1}`,r:7,fill:d.real?'var(--ink)':'var(--soft)',def:d,fx:cx+Math.cos(a)*46,fy:cy+Math.sin(a)*46,pad:10})})
+  for(const [x,n] of ranked)nodes.push({id:'w'+x,label:words[x].name,r:5+Math.min(12,Math.sqrt(words[x].args.length)*.7),fill:'var(--lit)',word:x,sub:cats[words[x].cat]&&words[x].cat!==me.cat?'other group':null,fs:13})
+  const top=surprising(me.args).slice(0,6)
+  top.forEach(i=>nodes.push({id:'a'+i,label:args[i].title.length>38?args[i].title.slice(0,36)+'…':args[i].title,r:4.5,fill:'var(--warm)',arg:i,ring:args[i].real,fs:12,pad:60}))
+  const edges=[]
+  for(const [x,n] of ranked){const why=builtOn.has(x)?'defined with it':builds.has(x)?'defined from this':`${n} shared`;edges.push({s:'w'+w,t:'w'+x,w:Math.max(1,Math.sqrt(n)*.6),len:170,label:why,n,why})}
+  for(const i of top){edges.push({s:'w'+w,t:'a'+i,w:1,len:120,o:.35});for(const x of args[i].words)if(x!==w&&nodes.some(n=>n.id==='w'+x))edges.push({s:'a'+i,t:'w'+x,w:.8,len:110,o:.25,k:.4})}
+  const els=runGraph(nodes,edges,prev)
+  wire(els,nodes,n=>n.word!==undefined?openIdea(n.word,true):n.arg!==undefined?(goAll(),setLit(me.args,{idea:w}),selectArg(n.arg)):null,
+    n=>n.kind==='def'?`<b>${esc(me.name)}, ${n.label}</b>${n.def.says?esc(n.def.says):'A made-up sense.'}<br><span class="muted">${n.def.args} arguments use this sense</span>`:n.word!==undefined?`<b>${esc(n.label)}</b>Shares ${nbs.get(n.word)??0} arguments with “${esc(me.name)}”. ${words[n.word].args.length} in all.`:n.arg!==undefined?`<b>${esc(args[n.arg].title)}</b>${esc(HAPPENNAME[args[n.arg].happen])}`:`<b>${esc(n.label)}</b>`)
+  trail();panel();hint()
+}
+function tipAt(e,html){const r=stage.getBoundingClientRect(),t=$('#tip');t.innerHTML=html;t.style.display='block';t.style.left=Math.min(e.clientX-r.left+14,W-330)+'px';t.style.top=(e.clientY-r.top+16)+'px'}
+function wire(els,nodes,click,tip){els.forEach((el,i)=>{el.addEventListener('click',()=>click(nodes[i]));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click(nodes[i])}});el.addEventListener('pointerenter',e=>tipAt(e,tip(nodes[i])));el.addEventListener('pointerleave',()=>$('#tip').style.display='none')})}
+function ideaPanel(){const w=words[state.idea],p=$('#panel')
+  const nbs=new Map();for(const a of w.args)for(const x of args[a].words)if(x!==state.idea)nbs.set(x,(nbs.get(x)??0)+1)
+  p.innerHTML=`<h2>${esc(w.name)}</h2><p class="muted">${w.args.length} arguments use it. It belongs to the group <b>${esc(cats[w.cat]?.name??'')}</b>.</p>
+  <h3>${w.defs.length>1?`${w.defs.length} rival senses`:'Its sense'}</h3><div class="list">${w.defs.map((d,i)=>`<button disabled style="cursor:default">Sense ${i+1} ${d.real?'<span class="tag real">real</span>':''}<small>${d.says?esc(d.says):'(made up)'} · used by ${d.args}${d.uses.length?` · defined with ${[...new Set(d.uses.map(u=>defIx.get(u).word===state.idea?'another sense of it':words[defIx.get(u).word].name))].map(esc).join(', ')}`:''}</small></button>`).join('')}</div>
+  <p class="muted" style="font-size:13px">Shown around it: the ideas it's most often used with (a very common idea counts for less), anything it's defined with, and the six most surprising arguments that use it.</p>
+  <button class="act" data-lightidea="${state.idea}">Light these up in everything</button>
+  <h3>Arguments, most surprising first</h3><div class="list">${surprising(w.args).slice(0,8).map(argRow).join('')}</div>`}
+function catPanel(){const c=cats[state.cat],ids=args.filter(a=>a.cat===state.cat).map(a=>a.i)
+  $('#panel').innerHTML=`<h2>${esc(c.name)}</h2><p class="muted">${c.words.length} ideas, ${ids.length.toLocaleString()} arguments. Blue: ideas in this group, sized by how many arguments use them. Grey: the ideas from other groups they're most often used with. Each line joins an idea to the few it's used with most.</p>
+  <h3>Ideas with rival senses</h3><div class="chips">${c.words.filter(w=>words[w].defs.length>1).slice(0,16).map(ideaChip).join('')||'<span class="muted">None</span>'}</div>
+  <h3>Most surprising first</h3><div class="list">${surprising(ids).slice(0,6).map(argRow).join('')}</div>`}
+function trail(){const t=$('#trail'),parts=[`<button data-t="all">Everything</button>`]
+  if(state.view==='cat')parts.push(`<span class="here">${esc(cats[state.cat].name)}</span>`)
+  if(state.view==='idea')state.trail.forEach((w,i)=>parts.push(i===state.trail.length-1?`<span class="here">${esc(words[w].name)}</span>`:`<button data-t="${i}">${esc(words[w].name)}</button>`))
+  if(state.view==='all')parts[0]=`<span class="here">Everything</span>`
+  t.innerHTML=parts.join('<span>/</span>')}
+$('#trail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='all')return goAll();const i=+b.dataset.t;const w=state.trail[i];state.trail=state.trail.slice(0,i);openIdea(w,true)})
+function hint(){$('#hint').textContent=state.view==='all'?'Press 1–5 to regroup · select a group to follow it · scroll to zoom in · / to find an idea':state.view==='cat'?'Select an idea to walk from it · Esc goes back':'Select an idea to step to it · grey lines lead to arguments · Esc steps back'}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',resize)
+addEventListener('resize',()=>{resize();if(state.view==='idea')openIdea(state.idea,false);if(state.view==='cat')openCat(state.cat)})
+resize();layout(true);panel();trail();hint()
+window.__dbg={settle(){for(let i=0;i<600;i++){cancelAnimationFrame(raf);raf=0;frame()}cancelAnimationFrame(raf);raf=0},args,words,cats,groups:()=>groups,bridge,state}
+</script>
+</body>
+</html>

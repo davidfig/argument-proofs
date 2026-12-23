@@ -12,6 +12,11 @@ const LISTS = {
   tables: ['phrases', 'cases', 'cells'],
 }
 
+const unique = (items) => [...new Set(items)]
+// Most telling first: a step that broke an older idea says more about an argument than one that followed.
+export const HAPPENED = ['breaks', 'splits', 'fails', 'open', 'follows']
+export const ENDS = ['value', 'fact', 'meaning', 'model', 'proved']
+
 // `Schools.falling_short_isnt_enough` -> "Falling short isn't enough"
 export function humanize(id) {
   const parts = String(id ?? '').split('.')
@@ -102,6 +107,42 @@ export function buildLibrary(file) {
   for (const p of lib.phrases) for (const id of p.usedBy) push(users, p.id, id)
   lib.madeBy = (item) => lib.of(item?.kind === 'result' ? item.argument : item?.madeBy, 'argument')
   lib.usersOf = (id) => (users.get(id) ?? []).map((a) => lib.of(a, 'argument')).filter(Boolean)
+
+  // The ideas behind each word that an argument relies on, however far down: through its results,
+  // what they use in turn, and the phrases that say they're used by it.
+  const ideasOf = new Map()
+  lib.ideasOf = (argument) => {
+    if (ideasOf.has(argument.id)) return ideasOf.get(argument.id)
+    const seen = new Set()
+    const queue = [...argument.reuses, ...argument.adds, ...argument.steps.map((s) => s.by), ...lib.resultsIn(argument.id).map((r) => r.id)]
+    while (queue.length) {
+      const id = queue.pop()
+      if (!id || seen.has(id)) continue
+      seen.add(id)
+      const thing = lib.get(id)
+      if (thing?.kind === 'result') queue.push(...thing.uses)
+    }
+    for (const p of lib.phrases) if (p.usedBy.includes(argument.id)) seen.add(p.id)
+    const found = lib.phrases.filter((p) => p.word && seen.has(p.id))
+    ideasOf.set(argument.id, found)
+    return found
+  }
+  lib.wordsOf = (argument) => unique(lib.ideasOf(argument).map((p) => p.word)).sort((a, b) => a.localeCompare(b))
+  const byWord = new Map()
+  for (const a of lib.arguments) for (const word of lib.wordsOf(a)) push(byWord, word, a)
+  lib.argumentsFor = (word) => byWord.get(word) ?? []
+
+  // Which other ideas a definition is written with: other phrases named in its Lean.
+  const named = new Map(lib.phrases.map((p) => [p, new RegExp(`(?<![\\w'])${p.id.split('.').pop().replace(/[^\w]/g, '\\$&')}(?![\\w'])`)]))
+  lib.definedWith = (phrase) => lib.phrases.filter((q) => q !== phrase && q.word && named.get(q).test(phrase.lean ?? ''))
+
+  // What happened in an argument, by its most telling step, and where its digging mostly stopped.
+  lib.happened = (argument) => HAPPENED.find((v) => argument.steps.some((s) => s.verdict === v)) ?? (argument.steps.length ? 'follows' : null)
+  lib.endsOn = (argument) => {
+    const counts = new Map()
+    for (const e of argument.endings) if (e.kind) counts.set(e.kind, (counts.get(e.kind) ?? 0) + 1)
+    return [...counts].sort((a, b) => b[1] - a[1] || ENDS.indexOf(a[0]) - ENDS.indexOf(b[0]))[0]?.[0] ?? null
+  }
 
   // Challenges to an argument, or to anything it proved or brought in.
   lib.challengesAround = (argument) => {

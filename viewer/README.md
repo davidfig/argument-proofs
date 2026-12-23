@@ -11,6 +11,9 @@ Then open http://localhost:5420/. The page updates itself when `library.json` ch
 - `server.mjs`: serves the files and says when the library changes.
 - `web/data.js`: turns the file into something with lookups. Nothing else reads the format in `docs/library-format.md`.
 - `web/views.js`: one function per page, from the library to HTML. No DOM.
+  - **Group by** (`/groups`) sorts every argument by one thing about it: the ideas it relies on, area, what happened, what it ends on, how far down, how far dug. Keys 1–6 regroup. Select a group to follow its arguments, and they stay lit wherever they land.
+  - **Walking from an idea** (`/walk/<word>`) shows the ideas it's used with most, the ones it's defined with, and the arguments that use it, most surprising first. The way you came is kept in the address.
+- `sketches/`: experiments with made-up data. Nothing else uses them, and they aren't deployed.
 - `web/app.js`: addresses, opening and closing, the keyboard, the map's lines, reloading.
 - `test/`: `cd viewer && npm test` renders every page of the real library and of 300 made-up arguments, and follows every link. `node viewer/test/generate.mjs big.json 300` writes the made-up ones to a file for `--library`.
 

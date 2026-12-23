@@ -39,6 +39,7 @@ const folds = () => {
 
 function draw({ scroll = null, focus = false, unfold = null } = {}) {
   if (!lib) return
+  const before = spots()
   current = render(lib, here(), { open })
   page.innerHTML = current.body
   if (unfold) eachFold((fold, key) => { fold.open = unfold[key] ?? fold.open })
@@ -54,12 +55,16 @@ function draw({ scroll = null, focus = false, unfold = null } = {}) {
   if (scroll !== null) scrollTo(0, scroll)
   else if (target) target.scrollIntoView({ block: 'center' })
   else scrollTo(0, 0)
+  if (before) fly(before)
 }
 function go(url, { replace = false, focus = true } = {}) {
   if (!replace) remember()
   open = new Set()
-  history[replace ? 'replaceState' : 'pushState']({ open: [], scroll: 0 }, '', url)
-  draw({ focus })
+  // Regrouping keeps the reader where they are, so they can watch the arguments move.
+  const regroup = location.pathname === '/groups' && new URL(url, location.href).pathname === '/groups'
+  const scroll = regroup ? scrollY : null
+  history[replace ? 'replaceState' : 'pushState']({ open: [], scroll: scroll ?? 0 }, '', url)
+  draw({ focus: focus && !regroup, scroll })
 }
 
 // ---- Opening things in place ----
@@ -73,6 +78,44 @@ function toggle(button, want = button.getAttribute('aria-expanded') !== 'true') 
   body.hidden = !want
   button.setAttribute('aria-expanded', String(want))
   remember()
+}
+
+// ---- Regrouping: every argument flies from where it was to where it is now ----
+
+const still = matchMedia('(prefers-reduced-motion: reduce)')
+// Where each argument's chip is on the page, keyed by its id and which copy it is (one argument can be in several groups).
+function spots() {
+  if (!page.querySelector('.groups')) return null
+  const at = new Map()
+  for (const el of page.querySelectorAll('.chips a[data-id]')) {
+    const box = el.getBoundingClientRect()
+    const list = at.get(el.dataset.id) ?? []
+    list.push({ x: box.left + scrollX, y: box.top + scrollY })
+    at.set(el.dataset.id, list)
+  }
+  return at
+}
+function fly(before) {
+  if (still.matches || !page.querySelector('.groups')) return
+  const seen = new Map()
+  let n = 0
+  for (const el of page.querySelectorAll('.chips a[data-id]')) {
+    const copy = seen.get(el.dataset.id) ?? 0
+    seen.set(el.dataset.id, copy + 1)
+    const was = before.get(el.dataset.id)
+    const box = el.getBoundingClientRect()
+    const delay = Math.min(n++ * 6, 240)
+    // A copy that wasn't there before pops out of the first copy that was.
+    const from = was?.[copy] ?? was?.[0]
+    if (!from) {
+      el.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: delay + 120, easing: 'cubic-bezier(.2,.9,.3,1.25)', fill: 'backwards' })
+      continue
+    }
+    const dx = from.x - (box.left + scrollX)
+    const dy = from.y - (box.top + scrollY)
+    if (Math.abs(dx) + Math.abs(dy) < 1) continue
+    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 520, delay, easing: 'cubic-bezier(.25,.9,.3,1.08)', fill: 'backwards' })
+  }
 }
 
 // ---- The map's lines ----
@@ -184,6 +227,8 @@ addEventListener('keydown', (event) => {
     j: () => step(1),
     k: () => step(-1),
     u: () => current?.up && go(current.up),
+    Escape: current?.escape && (() => go(current.escape, { focus: false })),
+    ...Object.fromEntries(Object.entries(current?.keys ?? {}).map(([key, url]) => [key, () => go(url, { focus: false })])),
     m: () => current?.map && go(current.map),
     ArrowRight: opener && (() => (opener.getAttribute('aria-expanded') === 'true' ? step(1) : toggle(opener, true))),
     ArrowLeft: opener && (() => {

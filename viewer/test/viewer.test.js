@@ -6,12 +6,14 @@ import { openedBody, render } from '../web/views.js'
 import { generate } from './generate.mjs'
 
 const real = new URL('../../library.json', import.meta.url)
-const FIXED = ['/', '/words', '/claims', '/corrections', '/challenges', '/map', '/map?all=1', '/search', '/search?q=free']
+const BY = ['ideas', 'area', 'happened', 'ends', 'depth', 'stage']
+const FIXED = ['/', '/words', '/claims', '/corrections', '/challenges', '/map', '/map?all=1', '/search', '/search?q=free', '/groups', '/groups?by=nope&lit=nope',
+  ...BY.map((by) => `/groups?by=${by}`)]
 const PAGES = { areas: 'area', phrases: 'phrase', cases: 'case', claims: 'claim', arguments: 'argument', results: 'result' }
 
 // Renders every page and follows every link on it.
 function crawl(lib) {
-  const paths = [...FIXED, ...lib.words.map((w) => `/word/${encodeURIComponent(w)}`)]
+  const paths = [...FIXED, ...lib.words.flatMap((w) => [`/word/${encodeURIComponent(w)}`, `/walk/${encodeURIComponent(w)}`])]
   for (const [key, kind] of Object.entries(PAGES)) for (const item of lib[key]) {
     paths.push(`/${kind}/${encodeURIComponent(item.id)}`)
     if (kind !== 'area') paths.push(`/map/${encodeURIComponent(item.id)}`)
@@ -109,4 +111,37 @@ test('names', () => {
   assert.equal(humanize('Schools.high_spending_isnt_enough'), "High spending isn't enough")
   assert.equal(humanize('Phrases.NobodyCouldInterfere'), 'Nobody could interfere')
   assert.equal(humanize('Schools.record'), 'Schools')
+})
+test('regrouping keeps the same arguments lit, and walking keeps the way back', () => {
+  const lib = buildLibrary({
+    areas: [{ id: 'A', title: 'Area A', question: '?' }, { id: 'B', title: 'Area B', question: '?' }],
+    phrases: [
+      { id: 'P.Free', word: 'free, or not', says: 'free', lean: 'def Free := True', usedBy: ['X', 'Y'] },
+      { id: 'P.Just', word: 'just', says: 'just', lean: 'def Just := Free ∧ True', usedBy: ['Y'] },
+    ],
+    arguments: [
+      { id: 'X', title: 'Ex', area: 'A', steps: [{ says: 's', verdict: 'breaks', by: null }] },
+      { id: 'Y', title: 'Why', area: 'B', partOf: 'X', steps: [{ says: 's', verdict: 'follows', by: null }] },
+      { id: 'Z', title: 'Zed', area: 'B', steps: [] },
+    ],
+  })
+  assert.deepEqual(lib.wordsOf(lib.get('Y')), ['free, or not', 'just'])
+  assert.deepEqual(lib.definedWith(lib.get('P.Just')).map((p) => p.id), ['P.Free'])
+  const lit = (body) => [...body.matchAll(/data-id="([^"]+)" class="lit"/g)].map((m) => m[1]).sort()
+  // Follow area B, then regroup by ideas: the same two arguments stay lit, each wherever it lands.
+  const byArea = render(lib, '/groups?by=area&lit=area%3AB')
+  assert.deepEqual(lit(byArea.body), ['Y', 'Z'])
+  const byIdeas = render(lib, byArea.keys['1'])
+  assert.equal(new URL(byArea.keys['1'], 'http://x').searchParams.get('lit'), 'area:B')
+  assert.deepEqual([...new Set(lit(byIdeas.body))], ['Y', 'Z'])
+  assert.match(byIdeas.body, /No shared idea yet/)
+  assert.match(byIdeas.body, /1 argument of 3 uses no idea/)
+  assert.equal(byIdeas.escape, '/groups?by=ideas')
+  assert.equal(render(lib, '/groups?by=area').escape, null)
+  // A word with a comma in it survives the trail.
+  const walk = render(lib, '/walk/just?from=free%2C%20or%20not')
+  assert.match(walk.body, /href="\/walk\/free%2C%20or%20not">“free, or not”<\/a><\/li><li aria-current/)
+  assert.match(walk.body, /defined with it/)
+  assert.match(render(lib, '/walk/free%2C%20or%20not').body, /defined from this/)
+  assert.ok(render(lib, '/walk/nope').missing)
 })

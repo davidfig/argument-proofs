@@ -1,6 +1,6 @@
 // Every page as a function from the library to HTML. Nothing here touches the DOM, so the tests can render them all.
 import { html, raw, escape } from './html.js'
-import { neighbourhood } from './data.js'
+import { neighbourhood, HAPPENED, ENDS } from './data.js'
 
 const VERDICTS = {
   follows: ['It follows', 'If the premises are granted, this has to be true. Lean checked it.'],
@@ -379,6 +379,7 @@ function wordPage(lib, word) {
     ${crumbs([area].filter(Boolean))}
     ${heading(`“${word}”`, 'Word')}
     <p class="lead">${phrases.length === 1 ? 'The library has one precise idea behind this word.' : `${phrases.length} different ideas sit behind this word. People who seem to disagree may be using different ones.`}</p>
+    <p><a href="${walkHref(word)}">Walk from this idea</a> <span class="faint">to the ideas it’s used with</span></p>
     ${section(phrases.length === 1 ? 'The idea' : 'The ideas', html`<ol class="ideas">${phrases.map((p) => {
       const inTable = tables.find(({ ids }) => ids.includes(p.id))
       const near = inTable && nearest(lib, inTable.table, p.id, inTable.ids)
@@ -455,6 +456,7 @@ function claimPage(lib, c) {
 
 const wordsPage = (lib) => ({ title: 'Words', body: html`${heading('Words')}
   <p class="lead">Everyday words, and the precise ideas behind each.</p>
+  ${lib.words.length > 0 && (() => { const none = lib.arguments.filter((a) => !lib.wordsOf(a).length).length; return none > 0 && html`<p><a href="${groupsHref('ideas', { by: 'ideas', key: 'none' })}">${plural(none, 'argument')}</a> of ${lib.arguments.length} use${none === 1 ? 's' : ''} none of these words yet.</p>` })()}
   ${lib.words.length === 0 && html`<p class="faint">No words yet.</p>`}
   ${lib.words.map((word) => section(html`<a href="${href({ kind: 'word', word })}">“${word}”</a>`, html`<ul class="lines">${lib.phrasesFor(word).map((p) => html`<li><a href="${href(p)}">${lib.name(p)}</a></li>`)}</ul>`))}` })
 
@@ -542,6 +544,126 @@ function mapPage(lib, item, { all }) {
     ${hidden > 0 && html`<p><a href="${mapHref(item.id)}?all=1">Show ${hidden} more</a></p>`}`}` }
 }
 
+// ---- Group by ------------------------------------------------------------------------------------------------
+
+// Each way of grouping says, for one argument, which groups it goes in. Only "ideas" can put it in more than one.
+const GROUPINGS = [
+  { by: 'ideas', name: 'Shared ideas', about: 'the words whose ideas it relies on. One argument can sit under several.',
+    keys: (lib, a) => (lib.wordsOf(a).length ? lib.wordsOf(a) : ['none']),
+    label: (lib, key) => (key === 'none' ? 'No shared idea yet' : `“${key}”`), order: 'size' },
+  { by: 'area', name: 'Area', about: 'the question it was filed under.',
+    keys: (lib, a) => [lib.of(a.area, 'area') ? a.area : 'none'],
+    label: (lib, key) => (key === 'none' ? 'No area' : lib.get(key).title), order: 'size' },
+  { by: 'happened', name: 'What happened', about: 'its most telling step: one that broke an older idea says more than one that followed.',
+    keys: (lib, a) => [lib.happened(a) ?? 'none'],
+    label: (lib, key) => VERDICTS[key]?.[0] ?? 'No steps yet', order: [...HAPPENED, 'none'] },
+  { by: 'ends', name: 'What it ends on', about: 'where most of its digging stopped.',
+    keys: (lib, a) => [lib.endsOn(a) ?? 'none'],
+    label: (lib, key) => ENDINGS[key]?.[0] ?? 'No endings yet', order: [...ENDS, 'none'] },
+  { by: 'depth', name: 'How far down', about: 'how many arguments it sits inside.',
+    keys: (lib, a) => [String(lib.ancestors(a).length)],
+    label: (lib, key) => (key === '0' ? 'At the top' : `${plural(Number(key), 'level')} down`), order: 'number' },
+  { by: 'stage', name: 'How far dug', about: 'whether it has been dug into and attacked.',
+    keys: (lib, a) => [STAGES[a.stage] ? a.stage : 'none'],
+    label: (lib, key) => STAGES[key]?.[0] ?? 'No stage', order: [...Object.keys(STAGES), 'none'] },
+]
+const groupsHref = (by, lit) => `/groups?by=${by}${lit ? `&lit=${encodeURIComponent(`${lit.by}:${lit.key}`)}` : ''}`
+
+function grouped(lib, grouping) {
+  const groups = new Map()
+  for (const a of lib.arguments) for (const key of grouping.keys(lib, a)) {
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(a)
+  }
+  const list = [...groups].map(([key, items]) => ({ key, items, label: grouping.label(lib, key) }))
+  const rank = (g) => (Array.isArray(grouping.order) ? grouping.order.indexOf(g.key) : 0)
+  return list.sort((x, y) => (x.key === 'none') - (y.key === 'none')
+    || (grouping.order === 'size' ? y.items.length - x.items.length || x.label.localeCompare(y.label)
+      : grouping.order === 'number' ? Number(x.key) - Number(y.key) : rank(x) - rank(y)))
+}
+
+function groupsPage(lib, url) {
+  const grouping = GROUPINGS.find((g) => g.by === url.searchParams.get('by')) ?? GROUPINGS[0]
+  // What's lit is kept as the group it came from, so it means the same thing under every grouping.
+  const [litBy, ...rest] = (url.searchParams.get('lit') ?? '').split(':')
+  const from = GROUPINGS.find((g) => g.by === litBy)
+  const lit = from && { by: litBy, key: rest.join(':') }
+  const litSet = new Set(lit ? lib.arguments.filter((a) => from.keys(lib, a).includes(lit.key)).map((a) => a.id) : [])
+  const following = lit && litSet.size > 0
+  const groups = grouped(lib, grouping)
+  const total = lib.arguments.length
+  const chip = (a) => html`<li><a href="${href(a)}" data-id="${a.id}" class="${litSet.has(a.id) ? 'lit' : ''}">${a.title || lib.name(a)}</a></li>`
+  return {
+    title: `Grouped by ${grouping.name.toLowerCase()}`, section: 'groups',
+    keys: Object.fromEntries(GROUPINGS.map((g, i) => [String(i + 1), groupsHref(g.by, following && lit)])),
+    escape: following ? groupsHref(grouping.by) : null,
+    body: html`${heading('Group by')}
+    <nav class="pivots" aria-label="Group by">${GROUPINGS.map((g, i) => html`<a href="${groupsHref(g.by, following && lit)}" ${g === grouping && raw('aria-current="page"')}><kbd>${i + 1}</kbd> ${g.name}</a>`)}</nav>
+    <p class="faint">Grouped by ${grouping.about} Press <kbd>1</kbd>–<kbd>${GROUPINGS.length}</kbd> to regroup. Select a group to follow its arguments when you regroup.</p>
+    ${following && html`<p class="following" role="status">Following the ${plural(litSet.size, 'argument')} in <b>${from.label(lib, lit.key)}</b>${from !== grouping && html`, grouped by ${from.name.toLowerCase()}`}. <a href="${groupsHref(grouping.by)}">Stop following</a> <kbd>Esc</kbd></p>`}
+    ${grouping.by === 'ideas' && groups.some((g) => g.key === 'none') && html`<p class="faint">${plural(groups.find((g) => g.key === 'none').items.length, 'argument')} of ${total} use${groups.find((g) => g.key === 'none').items.length === 1 ? 's' : ''} no idea that another word stands for. Until they do, nothing ties them into the web.</p>`}
+    ${total === 0 ? html`<p class="faint">There are no arguments in the library yet.</p>` : html`<div class="groups">${groups.map((g) => {
+      const litHere = g.items.filter((a) => litSet.has(a.id)).length
+      // Lit arguments are over-represented here if this group holds at least twice its usual share of them.
+      const more = following && litHere >= 3 && litHere / litSet.size >= 2 * (g.items.length / total)
+      const mine = lit && lit.by === grouping.by && lit.key === g.key
+      return html`<section class="group-box ${mine ? 'source' : ''}">
+        <h2><a href="${groupsHref(grouping.by, { by: grouping.by, key: g.key })}" title="Follow these when you regroup">${g.label}</a></h2>
+        <p class="count">${plural(g.items.length, 'argument')}${following && html` · <span class="${litHere ? 'lit-count' : ''}">${litHere} followed</span>`}${more && html` <span class="more" title="At least twice its usual share of the arguments you're following">▲ more than usual</span>`}</p>
+        ${grouping.by === 'ideas' && g.key !== 'none' && html`<p class="walk-link"><a href="${walkHref(g.key)}">Walk from this idea</a></p>`}
+        <ul class="chips">${[...g.items].sort((x, y) => litSet.has(y.id) - litSet.has(x.id)).map(chip)}</ul></section>`
+    })}</div>`}` }
+}
+
+// ---- Walking from an idea ------------------------------------------------------------------------------------
+
+const walkHref = (word, trail = []) => `/walk/${encodeURIComponent(word)}${trail.map((w, i) => `${i ? '&' : '?'}from=${encodeURIComponent(w)}`).join('')}`
+
+// The words most often used with this one. A word used everywhere counts for less, so one hub can't crowd out the rest.
+function neighbours(lib, word) {
+  const mine = lib.argumentsFor(word)
+  const shared = new Map()
+  for (const a of mine) for (const other of lib.wordsOf(a)) if (other !== word) shared.set(other, (shared.get(other) ?? 0) + 1)
+  const senses = lib.phrasesFor(word)
+  const usesWords = new Set(senses.flatMap((p) => lib.definedWith(p).map((q) => q.word)))
+  const usedIn = new Set(lib.phrases.filter((p) => p.word !== word && lib.definedWith(p).some((q) => q.word === word)).map((p) => p.word))
+  for (const other of [...usesWords, ...usedIn]) if (other !== word && !shared.has(other)) shared.set(other, 0)
+  return [...shared].map(([other, n]) => ({ word: other, n, score: n / Math.sqrt(lib.argumentsFor(other).length || 1), uses: usesWords.has(other), usedIn: usedIn.has(other) }))
+    .sort((x, y) => (y.uses || y.usedIn) - (x.uses || x.usedIn) || y.score - x.score || x.word.localeCompare(y.word))
+}
+// Arguments where something surprising happened come first.
+const STAGE_ORDER = ['challenged', 'dug', 'sketched']
+const surprising = (lib, args) => [...args].sort((x, y) => HAPPENED.indexOf(lib.happened(x)) - HAPPENED.indexOf(lib.happened(y))
+  || STAGE_ORDER.indexOf(x.stage) - STAGE_ORDER.indexOf(y.stage) || String(x.title).localeCompare(String(y.title)))
+
+function walkPage(lib, word, url) {
+  const trail = url.searchParams.getAll('from').filter((w) => w !== word && lib.phrasesFor(w).length).slice(-8)
+  const senses = lib.phrasesFor(word)
+  const near = neighbours(lib, word)
+  const args = surprising(lib, lib.argumentsFor(word))
+  const all = url.searchParams.has('all')
+  const shownArgs = all ? args : args.slice(0, 8)
+  const next = [...trail, word]
+  return { title: `Walk: “${word}”`, section: 'words', up: { kind: 'word', word }, body: html`
+    <nav class="crumbs" aria-label="The way you came"><ol><li><a href="/groups?by=ideas">All ideas</a></li>${trail.map((w, i) => html`<li><a href="${walkHref(w, trail.slice(0, i))}">“${w}”</a></li>`)}<li aria-current="page">“${word}”</li></ol></nav>
+    ${heading(`“${word}”`, 'Walking from an idea')}
+    <p class="lead">${plural(args.length, 'argument')} rel${args.length === 1 ? 'ies' : 'y'} on ${senses.length === 1 ? 'the idea' : `one of the ${senses.length} ideas`} behind this word. <a href="${href({ kind: 'word', word })}">Read the word’s page</a></p>
+    ${section('Next to it', near.length ? html`<p class="faint">The ideas it’s used with most, and the ones it’s defined with. Select one to step to it.</p>
+      <ul class="neighbours">${near.map((n) => html`<li><a href="${walkHref(n.word, next)}">“${n.word}”</a>
+        <span class="faint">${[n.n > 0 && `${plural(n.n, 'argument')} share${n.n === 1 ? 's' : ''} both`, n.uses && 'defined with it', n.usedIn && 'defined from this'].filter(Boolean).join(' · ')}</span></li>`)}</ul>`
+      : html`<p class="faint">Nothing yet. No argument uses this idea alongside another one, and no definition ties it to another word.</p>`)}
+    ${section(senses.length === 1 ? 'The idea' : 'Its ideas', html`<ul class="lines">${senses.map((p) => {
+      const withOthers = unique(lib.definedWith(p).map((q) => q.word)).filter(Boolean)
+      return html`<li><a href="${href(p)}">${lib.name(p)}</a> <span class="faint">${plural(lib.argumentsFor(word).filter((a) => lib.ideasOf(a).includes(p)).length, 'argument')}</span>
+        <p>${prose(lib, p.says)}</p>${withOthers.length > 0 && html`<p class="faint">Defined with ${withOthers.map((w, i) => html`${i > 0 && ', '}${w === word ? 'another of its own ideas' : html`<a href="${walkHref(w, next)}">“${w}”</a>`}`)}</p>`}</li>`
+    })}</ul>`)}
+    ${section('Arguments that use it', args.length ? html`<p class="faint">The most surprising first: where an older idea broke or one word turned out to be two.</p>
+      <ul class="lines">${shownArgs.map((a) => html`<li><a href="${href(a)}">${a.title || lib.name(a)}</a> ${verdict(lib.happened(a))}
+        ${lib.wordsOf(a).length > 1 && html`<p>Also uses ${lib.wordsOf(a).filter((w) => w !== word).map((w, i) => html`${i > 0 && ', '}<a href="${walkHref(w, next)}">“${w}”</a>`)}</p>`}</li>`)}</ul>
+      ${shownArgs.length < args.length && html`<p><a href="${walkHref(word, trail)}${trail.length ? '&' : '?'}all=1">Show all ${args.length}</a></p>`}`
+      : html`<p class="faint">No argument uses it yet.</p>`)}` }
+}
+
 // ---- Addresses -------------------------------------------------------------------------------------------------
 
 const missing = (what) => ({ title: 'Not found', missing: true, body: html`${heading('Not in the library')}<p class="lead">${what ? html`Nothing here is called <code>${what}</code>. It may have been renamed since the link was made.` : "There's no page at this address."}</p><p><a href="/">Go to all arguments</a></p>` })
@@ -558,6 +680,8 @@ export function render(lib, path, { open = new Set() } = {}) {
     if (more.length) return missing()
     if (!section) return homePage(lib)
     if (section === 'search') return searchPage(lib, url.searchParams.get('q')?.trim() ?? '', { all })
+    if (section === 'groups' && !id) return groupsPage(lib, url)
+    if (section === 'walk') return id && lib.phrasesFor(id).length ? walkPage(lib, id, url) : missing(id)
     if (section === 'map') {
       if (!id) return mapPage(lib, null, { all })
       const item = lib.get(id)
@@ -569,7 +693,7 @@ export function render(lib, path, { open = new Set() } = {}) {
     return item && ITEM_PAGES[section] ? ITEM_PAGES[section](lib, item, { open }) : missing(id)
   })()
   return {
-    ...page, section: section === 'word' || section === 'phrase' ? 'words' : section === 'claim' ? 'claims' : section ?? 'home',
+    ...page, section: page.section ?? (section === 'word' || section === 'phrase' ? 'words' : section === 'claim' ? 'claims' : section ?? 'home'),
     body: page.body.text, up: page.up ? href(page.up) : section ? '/' : null, map: page.map ? mapHref(page.map) : null,
   }
 }
