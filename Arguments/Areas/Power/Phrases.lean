@@ -78,6 +78,11 @@ turning against me. Security in degrees. -/
 def LeftAloneUnlessAtLeast (t : Nat) : Prop := GetsTheirWayInTheirOwnAffairs s ∧
   ∀ w i, s.line i = .mine → s.rule w i ≠ w s.me i → t ≤ against w s.me i
 
+/-- Shared affairs go as most people want, whatever they want: Brutus No. 1's "the people give their assent
+to the laws", in person or through representatives who know their minds and voice them. -/
+@[phrase "free"]
+def SharedAffairsGoAsMostWant : Prop := ∀ w i, s.line i = .shared → s.rule w i = majority w i
+
 /-- Nobody could interfere in their own affairs, and they have an equal say in shared ones. -/
 @[phrase "free"]
 def NobodyCouldInterfereAndEqualSay : Prop :=

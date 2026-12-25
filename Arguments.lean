@@ -62,6 +62,7 @@ import Arguments.Freedom.WhoKeepsTheSafeguard
 import Arguments.Freedom.Yours
 import Arguments.Government.Brutus.Answerable
 import Arguments.Government.Brutus.Cruxes
+import Arguments.Government.Brutus.Free
 import Arguments.Government.Brutus.One
 import Arguments.Government.Brutus.VersusMadison
 import Arguments.Government.Conflict

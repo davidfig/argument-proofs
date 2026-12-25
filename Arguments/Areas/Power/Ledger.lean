@@ -44,6 +44,10 @@ theorem kind (k : Knobs) : KindOwnersSlave (worlds k) := fun _ h => .inr ⟨h, f
 theorem voted (k : Knobs) : EnslavedByVote (worlds k) := fun _ h => .inr ⟨h, fewer guarded_survives.voted⟩
 theorem road (k : Knobs) : LosingASharedVote (worlds k) := fun _ h =>
   h.elim (· raised_is_unsteered) (·.2 (secure_is_guarded _ lost_the_vote_secure _))
+theorem unanimous_road_secure : NobodyCouldInterfere roadNeedsEveryone := fun w i mine => by
+  cases i <;> first | rfl | exact absurd mine (by decide)
+theorem unanimous (k : Knobs) : UnanimousRoad (worlds k) := fun _ h =>
+  h.elim (· raised_is_unsteered) (·.2 (secure_is_guarded _ unanimous_road_secure _))
 theorem planted (k : Knobs) : PlantedWants (worlds k) := fun _ => .inl puppet_is_steered
 theorem power (k : Knobs) : UnstoppablePower (worlds k) := fun l _ heavy h =>
   let ⟨p, o⟩ := (unstopped_iff_overridden l.situation).mp h

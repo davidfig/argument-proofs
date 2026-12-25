@@ -8,6 +8,7 @@
   library search <text>                find anything that says this
   library duplicates [id] [--text <what a new phrase would say>]
                                        phrases that may be one idea under two names, or that a new one would repeat
+  library standins [file]              yes-or-no properties arguments take as given instead of defining
   library waiting                      challenges only a person can settle
   library new <Folder/Name> --area <area> --title <title>      start an argument's file
   library try <file.lean> [--as Arguments/X.lean]              what would this break? (changes nothing)
@@ -150,6 +151,19 @@ def duplicates(args):
         lines.append("     " + "; ".join(f["why"]) + (f". Told apart by {', '.join(f['toldApartBy'])}." if f["toldApartBy"] else ". No case tells them apart."))
     show(args, found, "\n".join(lines) or "no phrases look alike")
 
+def standins(args):
+    """Words taken as given: the to-do list for defining things. Ones that match a word the library already
+    has phrases for come first."""
+    hits = [x for x in load().get("standIns", []) if not args.file or args.file in x["file"]]
+    hits.sort(key=lambda x: (x["word"] is None, x["file"], x["id"]))
+    lines, last = [], None
+    for x in hits:
+        if x["file"] != last:
+            lines.append(x["file"]); last = x["file"]
+        tag = f'  ["{x["word"]}" has phrases]' if x["word"] else ""
+        lines.append(f'  {x["id"].rsplit(".", 1)[-1]}.{x["field"]}{tag}: {x["says"]}')
+    show(args, hits, "\n".join(lines) or "nothing is taken as given")
+
 def waiting(args):
     hits = [c for c in load()["challenges"] if c["outcome"] == "undecided"]
     show(args, hits, "\n".join(f"{c['id']}, to {c['to']}: {c['says']}" for c in hits) or "nothing is waiting")
@@ -243,6 +257,7 @@ def command(name, run, *names, reads=True):
 command("check", check, reads=False)
 command("list", list_).add_argument("area", nargs="?")
 command("show", show_, "id"); command("word", word, "word"); command("search", search, "text"); command("waiting", waiting)
+command("standins", standins).add_argument("file", nargs="?")
 c = command("duplicates", duplicates); c.add_argument("id", nargs="?"); c.add_argument("--text")
 c = command("new", new, "path", reads=False); c.add_argument("--area", required=True); c.add_argument("--title", required=True)
 command("try", try_, "file", reads=False).add_argument("--as", dest="as_")

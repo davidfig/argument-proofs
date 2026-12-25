@@ -21,6 +21,9 @@ open Phrases Cases
 /-- A complaint where everyone would hear, each alone. -/
 @[claim] def EachHearsAlone (c : AccountComplaint) : Prop := c.complaintThatNobodyWouldAct everyoneHearsAlone
 
+/-- No complaint where three of five would hear and the vote needs only most. -/
+@[claim] def ThreeOfFiveHear (c : AccountComplaint) : Prop := ¬ c.complaintThatNobodyWouldAct threeOfFiveHear
+
 @[meaning] def accountComplaints (_ : Settings) : AccountComplaint where
   complaintThatNobodyWouldAct g := ¬ CalledToAccount g
 
@@ -30,5 +33,8 @@ theorem heard_and_voted_out' (s : Settings) : HeardAndVotedOut (accountComplaint
 theorem nobody_hears (s : Settings) : NobodyHears (accountComplaints s) := paper_is_not_enough.2
 
 theorem each_hears_alone (s : Settings) : EachHearsAlone (accountComplaints s) := knowing_alone_is_not_enough.2
+
+theorem three_of_five_hear (s : Settings) : ThreeOfFiveHear (accountComplaints s) :=
+  fun h => h (by decide)
 
 end Governing

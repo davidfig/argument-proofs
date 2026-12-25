@@ -16,18 +16,20 @@ def seconds : List (Lean.Name × (Σ p w, Hearing p w)) := [
 def trySeconds (P : ∀ {p w : Nat}, Hearing p w → Bool) : List (Option Bool) :=
   seconds.map fun h => some (P h.2.2.2)
 
+/-- Each answer is worked out from the phrase itself, so a table can't say what the phrase doesn't. -/
+instance {p w : Nat} (h : Hearing p w) : Decidable (AddsItsFullWeight h) := by unfold AddsItsFullWeight; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (AddsLessThanAlone h) := by unfold AddsLessThanAlone; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (AddsMoreThanAlone h) := by unfold AddsMoreThanAlone; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (MovesYouMoreThanAlone h) := by unfold MovesYouMoreThanAlone; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (MovesYouLessThanAlone h) := by unfold MovesYouLessThanAlone; infer_instance
+
 @[table] def weightTable : Table where
   cases := seconds.map (·.1)
   rows := [
-    (``AddsItsFullWeight, trySeconds fun h =>
-      decide (StillInDoubt h) && (weightGiven h).1 * (weightAlone h).2 == (weightGiven h).2 * (weightAlone h).1),
-    (``AddsLessThanAlone, trySeconds fun h =>
-      decide ((weightGiven h).1 * (weightAlone h).2 < (weightGiven h).2 * (weightAlone h).1)),
-    (``AddsMoreThanAlone, trySeconds fun h =>
-      decide ((weightGiven h).2 * (weightAlone h).1 < (weightGiven h).1 * (weightAlone h).2)),
-    (``MovesYouMoreThanAlone, trySeconds fun h =>
-      decide (((movesAlone h).1.natAbs : Int) * (movesGiven h).2 < ((movesGiven h).1.natAbs : Int) * (movesAlone h).2)),
-    (``MovesYouLessThanAlone, trySeconds fun h =>
-      decide (((movesGiven h).1.natAbs : Int) * (movesAlone h).2 < ((movesAlone h).1.natAbs : Int) * (movesGiven h).2))]
+    (``AddsItsFullWeight, trySeconds fun h => decide (AddsItsFullWeight h)),
+    (``AddsLessThanAlone, trySeconds fun h => decide (AddsLessThanAlone h)),
+    (``AddsMoreThanAlone, trySeconds fun h => decide (AddsMoreThanAlone h)),
+    (``MovesYouMoreThanAlone, trySeconds fun h => decide (MovesYouMoreThanAlone h)),
+    (``MovesYouLessThanAlone, trySeconds fun h => decide (MovesYouLessThanAlone h))]
 
 end Evidence

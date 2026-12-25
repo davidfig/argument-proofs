@@ -303,6 +303,5 @@ theorem nothing_may_be_acceptable : ∃ w, LibertyMatters w ∧ AbilitiesMatter 
     .fact "Can a large republic work at all?",
     .value "Some rights hold even against a majority.",
     .value "The common good holds even against a majority."]
-  adds := [`Phrases.OnlyIfThePeopleRule]
 
 end Federalist10.Whole

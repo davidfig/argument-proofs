@@ -197,11 +197,15 @@ def libraryJson (L : Library) : CommandElabM Json := do
     ("cases", Json.arr (t.cases.toArray.map fun c => Json.str (toString c))),
     ("cells", Json.arr (t.rows.toArray.map fun r => Json.arr (r.2.toArray.map fun
       | some b => Json.bool b | none => Json.null)))]
+  let standIns ← (← standIns L).mapM fun (st, f, w) => do
+    let word : Json := match w with | some w => Json.str w | none => Json.null
+    return Json.mkObj ((← place L st) ++ ([("field", Json.str (toString f)), ("says", Json.str (← says (st ++ f))),
+      ("word", word)] : List (String × Json)))
   let now ← (IO.Process.output { cmd := "date", args := #["+%FT%T"] } : IO _)
   return Json.mkObj [("generated", now.stdout.trimAscii.toString), ("areas", Json.arr areas), ("phrases", Json.arr phrases),
     ("cases", Json.arr cases), ("claims", Json.arr claims), ("arguments", Json.arr arguments),
     ("results", Json.arr results), ("corrections", Json.arr corrections),
-    ("challenges", Json.arr challenges), ("tables", Json.arr tables)]
+    ("challenges", Json.arr challenges), ("tables", Json.arr tables), ("standIns", Json.arr standIns)]
 
 end LibraryTools
 open LibraryTools

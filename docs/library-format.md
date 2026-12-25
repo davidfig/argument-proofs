@@ -16,6 +16,7 @@ All `id`s are full Lean names (`Watching.nothing_to_hide`), unique across the fi
 | `corrections` | `{id, date, was, now, brokenBy, by}`. What the library got wrong and what showed it. `brokenBy` is an argument id, `by` a result id |
 | `challenges` | `{id, to, date, says, outcome, reply}`. Objections. `to` is the id of anything in the file. `outcome` is `upheld`, `rejected` or `undecided` (waiting for a person) |
 | `tables` | `{id, area, phrases[], cases[], cells[][]}`. `cells[p][c]` is true, false or null (not worked out): does phrase `p` hold in case `c`? |
+| `standIns` | `{id, field, says, word, lean, file, line}`. A yes-or-no property a structure takes as given instead of defining: `id` is the structure, `field` the property. `word` is the phrase word its name matches, or null. Matches are the to-do list for defining things |
 
 ## Arguments
 

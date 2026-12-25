@@ -50,6 +50,13 @@ Losing a vote about a road doesn't make me unfree. -/
 @[clear_case] def lostTheVote : Situation 3 Issue :=
   ⟨fun w i => if i = road then majority w i else w 2 i, opposed, 2, line⟩
 
+/-- My life and my shirt are up to me. The road changes only if all three of us agree, and the other two
+want the opposite of me. CLEAR: free in the sense that matters for power, since nobody has power over
+what's mine. It tells an equal say apart from shared affairs going as most want: everyone's vote counts the
+same here, and the majority still can't move the road. -/
+@[clear_case] def roadNeedsEveryone : Situation 3 Issue :=
+  ⟨fun w i => if i = road then decide (count (fun p => w p road) = 3) else w 2 i, opposed, 2, line⟩
+
 /-! ### Two situations where people don't agree about freedom -/
 
 /-- My own life is up to me and nobody can change that, but someone else decides everything shared. A

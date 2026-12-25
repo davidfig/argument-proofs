@@ -108,6 +108,10 @@ structure Correction where
   /-- The result that showed it. -/
   by_ : Lean.Name
 
+/-- Answers for a table row, vouched for by a theorem that they match the phrase: the checker sees the
+theorem's statement, so it sees the phrase. -/
+def matching {P : Prop} (_ : P) (answers : List (Option Bool)) : List (Option Bool) := answers
+
 /-- Does each phrase hold in each case? `none` where nobody has worked it out. -/
 structure Table where
   cases : List Lean.Name

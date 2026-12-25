@@ -250,6 +250,5 @@ person) are certain on both sides. -/
   endings := [
     .fact "Is power always used to grow?",
     .meaning "Does assenting to the laws take representatives who know your mind?"]
-  adds := [`Phrases.TooLargeToMeet]
 
 end Brutus

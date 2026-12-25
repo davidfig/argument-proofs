@@ -66,16 +66,16 @@ axiom few_means_a_majority_interest : ∀ r, FewInterests r →
 axiom small_is_close : ∀ r, ¬ actual.large r → CanFindEachOther r
 /-- FACT: people who share an interest and can find each other act together. -/
 axiom close_interests_unite : ∀ r g, CanFindEachOther r → actual.sharesInterest r g → actual.united r g
-/-- FACT: where there's faction at all, a majority sharing an interest wants something at the others'
-expense. Madison: a majority can "sacrifice to its ruling passion or interest both the public good
-and the rights of other citizens". This is the claim the old version left unstated. -/
-axiom majority_interest_wrongs : ∀ r g, actual.HasFaction r → actual.majority r g →
+/-- FACT: in a small society where there's faction, a majority that shares an interest wants something at
+the others' expense: the majority interest is one of the factional ones. Madison assumes this ("When a
+majority is included in a faction …") rather than arguing for it, and the argument needs it. -/
+axiom majority_interest_wrongs : ∀ r g, ¬ actual.large r → actual.HasFaction r → actual.majority r g →
   actual.sharesInterest r g → actual.againstRights r g ∨ actual.againstCommonGood r g
 
 theorem small_means_united_explained : SmallMeansUnited actual := fun r s f =>
   have ⟨g, most, shares⟩ := few_means_a_majority_interest r (small_has_few_interests r s)
   ⟨g, most, close_interests_unite r g (small_is_close r s) shares, .inr shares,
-    majority_interest_wrongs r g f most shares⟩
+    majority_interest_wrongs r g s f most shares⟩
 
 /-! ## Direct rule means a small society -/
 

@@ -44,6 +44,10 @@ That's a slave with two kind owners. -/
 @[claim] def LosingASharedVote (c : Power.World) : Prop :=
   ∀ price, ¬ c.complaintAboutPower ⟨lostTheVote, raised⟩ price
 
+/-- Nor is a shared road that needs everyone to agree. -/
+@[claim] def UnanimousRoad (c : Power.World) : Prop :=
+  ∀ price, ¬ c.complaintAboutPower ⟨roadNeedsEveryone, raised⟩ price
+
 /-- Someone whose wants are set by another has a complaint, whatever they get. -/
 @[claim] def PlantedWants (c : Power.World) : Prop :=
   ∀ price, c.complaintAboutPower happyPuppet price

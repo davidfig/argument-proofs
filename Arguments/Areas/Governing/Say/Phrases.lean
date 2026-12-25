@@ -72,17 +72,23 @@ def CouldEverTipIt : Prop := ∃ w, (∀ p, g.alwaysBacks p = true → w p = fal
 /-- Who would move against a bad ruler: those who learn of it, and know others have too. -/
 def movers : Fin n → Bool := fun p => g.learns p && g.knowsOthersKnow p
 
-/-- At least three quarters would learn the ruler was ruling badly, and know that others had. Brutus No. 1:
-the power to remove a ruler is no power if nobody would know to use it (accepted by the library's owner,
-2026-12-23). -/
+/-- If the ruler ruled badly, those who would find out, and know that others had, would be enough to
+remove them, or to replace whoever is meant to. Brutus No. 1: the power to remove a ruler is no power if
+nobody would know to use it (accepted by the library's owner, 2026-12-23). -/
+@[phrase "answerable"]
+def CalledToAccount : Prop :=
+  g.removed (movers g) = true ∨ g.keepersReplaced (movers g) = true
+
+instance (g : Regime 5) : Decidable (CalledToAccount g) := by unfold CalledToAccount; infer_instance
+
+/-- At least three quarters would learn the ruler was ruling badly, and know that others had. -/
 def WordWouldGetOut : Prop := 3 * n ≤ 4 * count (movers g)
 
-instance : Decidable (WordWouldGetOut g) := by unfold WordWouldGetOut; infer_instance
-
-/-- Where nothing says otherwise, everyone would hear. -/
-theorem word_gets_out_by_default {r : (Fin 5 → Bool) → Bool} {b : Bool} {p : Fin 5} {x : Excuse} :
-    WordWouldGetOut (Regime.of r b p x) := by
-  show 3 * 5 ≤ 4 * count (fun _ : Fin 5 => true && true); decide
+/-- Where everyone would hear, a rule that would remove a bad ruler does. -/
+theorem called_when_all_hear (all : ∀ p, movers g p = true) (safe : ABadRulerWouldGo g) : CalledToAccount g := by
+  have e : movers g = fun _ => true := funext all
+  unfold CalledToAccount; rw [e]
+  exact safe _ (by simp [count]; omega)
 
 /-- Others have a say in who rules, and they don't. -/
 @[phrase "excluded"]
@@ -177,5 +183,10 @@ think they were the only one who minded: Brutus's Georgia and New Hampshire. CLE
 Whether a real country is like this is a question of fact, and it's Brutus's premise, not this case. -/
 @[clear_case] def everyoneHearsAlone : Regime 5 :=
   { (Regime.of mostCanRemoveThem true 4 .noExcuse : Regime 5) with knowsOthersKnow := fun _ => false }
+
+/-- Most people can vote the ruler out, and three of the five would hear, and know the others had. CLEAR:
+answerable. Three is most of five, and that's all the vote needs. -/
+@[clear_case] def threeOfFiveHear : Regime 5 :=
+  { (Regime.of mostCanRemoveThem true 4 .noExcuse : Regime 5) with learns := fun p => decide (p.val < 3) }
 
 end Cases

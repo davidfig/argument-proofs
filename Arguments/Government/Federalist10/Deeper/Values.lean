@@ -61,7 +61,7 @@ theorem rights_from_protection : RightsBeatMajorities actual :=
 
 /-! ## The common good beats majorities
 
-Neither route above reaches it. A majority that harms everyone's long-run good, say by running
+Neither route above seems to reach it (not proved here). A majority that harms everyone's long-run good, say by running
 up debts the next generation pays, needn't violate anyone's rights or treat anyone as lesser.
 So it stands as its own value. -/
 
@@ -111,7 +111,7 @@ theorem sharing_can_add_independence :
   area := `Areas.government
   partOf := some `Federalist10.Whole.record
   question := "Why must the people rule, and why do rights and the common good beat majorities?"
-  says := "Either of two values gives the first two: nobody is treated as lesser, or nobody is left open to abuse. Neither gives the common good, which has to stand as its own value. A third, that people should grow by governing themselves, points the other way."
+  says := "Either of two values gives the first two: nobody is treated as lesser, or nobody is left open to abuse. Neither seems to give the common good (not proved), so it stands as its own value. A third, that people should grow by governing themselves, points the other way."
   steps := [
     { verdict := .follows, by_ := ``people_from_equality,
       says := "If nobody may be treated as lesser, the people must rule." },

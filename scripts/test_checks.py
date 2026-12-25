@@ -93,6 +93,10 @@ TESTS = [
     ["Phrases.MostArentHurt and Phrases.MostArentWorseOff both stand behind \"majority\", and no case tells them apart"]),
   ("one idea under two words", edit("Arguments/Areas/Voting/Phrases.lean", "end Phrases", "/-- More than half gain. -/\n@[phrase \"popular\"]\ndef MostAreBetterOff (m : Measure) : Bool := 2 * (m.filter fun e => decide (0 < e)).length > m.length\n\nend Phrases"),
     ["Phrases.MostAreBetterOff and Phrases.MostGain are defined the same way"]),
+  ("a table answer typed in by hand", edit("Arguments/Areas/Voting/Table.lean", "(``MostGain, measures.map fun m => some (MostGain m.2))", "(``MostGain, measures.map fun _ => some true)"),
+    ["Voting.majorityTable's answers for Phrases.MostGain aren't worked out from Phrases.MostGain"]),
+  ("a table answer from a neighbouring phrase", edit("Arguments/Areas/Voting/Table.lean", "(``MostGain, measures.map fun m => some (MostGain m.2))", "(``MostGain, measures.map fun m => some (MostArentHurt m.2))"),
+    ["Voting.majorityTable's answers for Phrases.MostGain aren't worked out from Phrases.MostGain"]),
   ("a file with no record", edit("Arguments/Government/Conflict.lean", "@[argument] def", "def"), ["Government/Conflict has 0 records"]),
 ]
 

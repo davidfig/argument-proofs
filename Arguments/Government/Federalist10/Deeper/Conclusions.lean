@@ -72,7 +72,7 @@ theorem blocking_is_not_neutral :
   area := `Areas.government
   partOf := some `Federalist10.Whole.record
   question := "Does the whole argument still stand on the smaller pieces?"
-  says := "Yes, from either of two values plus the common good. Once faction means what Madison says, neither value covers a majority that harms everyone's long-run good without wronging anyone in particular. A version that asks only for the best government available closes a gap in the original."
+  says := "Yes, from either of two values plus the common good. Once faction means what Madison says, neither value seems to cover a majority that harms everyone's long-run good without wronging anyone in particular. A version that asks only for the best government available closes a gap in the original."
   steps := [
     { verdict := .follows, by_ := ``large_republic_from_equality,
       says := "Equal standing gives the people's rule and rights; the common good has to be added." },

@@ -5,13 +5,21 @@ two different things called `IsFaction`, so none of them could check another. -/
 
 namespace Phrases
 
-/-- Only a government where the people rule is acceptable. -/
-@[phrase "democracy"]
+/-! Two premises more than one argument states. They aren't phrases: each says something about the world or
+about what's acceptable, and leaves its words ("popular", "large") to the argument that uses it. They were
+phrases until 2026-12-23, which made "democracy" and "large" look defined when nothing defined them.
+
+"Large" is left undefined on purpose. Brutus ("one government over all thirteen states") and Madison
+(the "extended sphere" of the Union) point at the same country, so they don't mean two things by it: they
+disagree about what its size does. Defining it by its effects, say "too big for word to spread", would
+make Brutus's premise true by definition and hide the question of fact. If it's ever defined, it should be
+a plain size: how many people, how far apart. -/
+
+/-- VALUE, shared: only a government where the people rule is acceptable. -/
 def OnlyIfThePeopleRule {Regime : Type} (acceptable popular : Regime → Prop) : Prop :=
   ∀ r, acceptable r → popular r
 
-/-- No large country can be governed by its people meeting in person. -/
-@[phrase "large"]
+/-- FACT, shared: no large country can be governed by its people meeting in person. -/
 def TooLargeToMeet {Regime : Type} (large inPerson : Regime → Prop) : Prop :=
   ∀ r, large r → ¬ inPerson r
 

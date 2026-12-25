@@ -38,13 +38,15 @@ instance (s : Situation 3 Issue) : Decidable (GetsTheirWayInTheirOwnAffairs s) :
   unfold GetsTheirWayInTheirOwnAffairs; infer_instance
 instance (s : Situation 3 Issue) : Decidable (NobodyCouldInterfere s) := by
   unfold NobodyCouldInterfere; infer_instance
+instance (s : Situation 3 Issue) : Decidable (SharedAffairsGoAsMostWant s) := by
+  unfold SharedAffairsGoAsMostWant; infer_instance
 instance (s : Situation 3 Issue) (t : Nat) : Decidable (LeftAloneUnlessAtLeast s t) := by
   unfold LeftAloneUnlessAtLeast; infer_instance
 
 def situations : List (Lean.Name × Situation 3 Issue) := [
   (``cruelMaster, cruelMaster), (``kindMaster, kindMaster), (``enslavedByVote, enslavedByVote),
   (``shirtOnly, shirtOnly), (``lostTheVote, lostTheVote), (``protectedOutsider, protectedOutsider),
-  (``tolerantMajority, tolerantMajority)]
+  (``tolerantMajority, tolerantMajority), (``roadNeedsEveryone, roadNeedsEveryone)]
 
 def row (P : Situation 3 Issue → Prop) [DecidablePred P] : List (Option Bool) :=
   situations.map fun s => some (decide (P s.2))
@@ -60,6 +62,20 @@ theorem one_decider {s : Situation 3 Issue} (shared : s.line road = .shared)
   have := (h road shared).1 (fun p _ => decide (p = 0)) (fun p _ => decide (p = 1)) (by decide)
   rw [alone, alone] at this; exact absurd (this rfl) (by decide)
 
+/-- With the road needing everyone, every vote counts the same and mine can block it. -/
+theorem unanimous_equal_say : HasAnEqualSayInSharedAffairs roadNeedsEveryone := fun i shared => by
+  cases i
+  · exact absurd shared (by decide)
+  · exact absurd shared (by decide)
+  · refine ⟨fun w w' le h => ?_, fun _ _ => true, fun p _ => decide (p ≠ 2),
+      fun q hq => funext fun _ => by have h2 : q ≠ 2 := hq; simp [h2], by decide⟩
+    have most : ayes w' road ≤ 3 := by
+      have := List.countP_le_length (p := fun p => w' p road) (l := List.finRange 3)
+      simpa [ayes, count] using this
+    simp only [roadNeedsEveryone, ite_true, decide_eq_true_eq] at h ⊢
+    unfold ayes at le most
+    omega
+
 def equalSay : List (Option Bool) := [
   fails (one_decider (s := cruelMaster) rfl fun _ => rfl),
   fails (one_decider (s := kindMaster) rfl fun _ => rfl),
@@ -67,7 +83,8 @@ def equalSay : List (Option Bool) := [
   fails (one_decider (s := shirtOnly) rfl fun _ => rfl),
   holds lost_the_vote_say,
   fails (one_decider (s := protectedOutsider) rfl fun _ => rfl),
-  holds (p := HasAnEqualSayInSharedAffairs tolerantMajority) majority_equal_say]
+  holds (p := HasAnEqualSayInSharedAffairs tolerantMajority) majority_equal_say,
+  holds unanimous_equal_say]
 
 /-! The case with five people has too many ways to want things to go through, so it's proved too. -/
 
@@ -85,6 +102,12 @@ theorem five_could_interfere : ¬ NobodyCouldInterfere toleratedByFive := fun h 
 def both (a b : List (Option Bool)) : List (Option Bool) :=
   a.zipWith (fun x y => do return (← x) && (← y)) b
 
+/-- The two combined phrases are their parts together, so their rows are worked out from the parts' rows. -/
+theorem secure_and_say_is_the_phrase {n : Nat} {I : Type} (s : Situation n I) :
+    NobodyCouldInterfereAndEqualSay s ↔ NobodyCouldInterfere s ∧ HasAnEqualSayInSharedAffairs s := Iff.rfl
+theorem guarded_and_say_is_the_phrase {n : Nat} {I : Type} (s : Situation n I) (t : Nat) :
+    LeftAloneUnlessManyAndEqualSay s t ↔ LeftAloneUnlessAtLeast s t ∧ HasAnEqualSayInSharedAffairs s := Iff.rfl
+
 @[table] def freedomTable : Table where
   cases := situations.map (·.1) ++ [``toleratedByFive]
   rows :=
@@ -95,9 +118,11 @@ def both (a b : List (Option Bool)) : List (Option Bool) :=
     [(``GetsTheirWay, row GetsTheirWay ++ [holds five_own_way]),
     (``GetsTheirWayInTheirOwnAffairs, row GetsTheirWayInTheirOwnAffairs ++ [holds (p := GetsTheirWayInTheirOwnAffairs toleratedByFive) fun i _ => five_own_way i]),
     (``HasAnEqualSayInSharedAffairs, say),
+    (``SharedAffairsGoAsMostWant, row SharedAffairsGoAsMostWant ++
+      [holds (p := SharedAffairsGoAsMostWant toleratedByFive) fun _ _ _ => rfl]),
     (``NobodyCouldInterfere, secure),
     (``LeftAloneUnlessAtLeast, guarded),
-    (``NobodyCouldInterfereAndEqualSay, both secure say),
-    (``LeftAloneUnlessManyAndEqualSay, both guarded say)]
+    (``NobodyCouldInterfereAndEqualSay, matching @secure_and_say_is_the_phrase (both secure say)),
+    (``LeftAloneUnlessManyAndEqualSay, matching @guarded_and_say_is_the_phrase (both guarded say))]
 
 end Power

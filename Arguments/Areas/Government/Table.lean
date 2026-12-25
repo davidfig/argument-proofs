@@ -63,7 +63,7 @@ def movements : List (Lean.Name × Movement) :=
 @[table] def factionTable : Table where
   cases := movements.map (·.1)
   rows := [
-    (``GroupThatAbuses, movements.map fun m => madisons m.2),
+    (``GroupThatAbuses, matching @madisons_is_the_phrase (movements.map fun m => madisons m.2)),
     (``ProjectThatWrongs, movements.map fun m =>
       some (decide (ProjectThatWrongs (·.violatesRights = true) (·.harmsCommonGood = true) m.2))),
     (``OrganizedInterest, movements.map fun m =>

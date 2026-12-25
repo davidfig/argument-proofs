@@ -12,14 +12,6 @@ had learned of it too. -/
 namespace Phrases
 variable {n : Nat} (g : Regime n)
 
-/-- If the ruler ruled badly, those who would find out, and know that others had, would be enough to
-remove them, or to replace whoever is meant to. -/
-@[phrase "answerable"]
-def CalledToAccount : Prop :=
-  g.removed (movers g) = true ∨ g.keepersReplaced (movers g) = true
-
-instance (g : Regime 5) : Decidable (CalledToAccount g) := by unfold CalledToAccount; infer_instance
-
 /-- A fair rule for removal is enough, once three quarters would learn and know that others had. -/
 theorem fair_rule_and_word_spreads (fair : ABadRulerWouldGo g) (spreads : WordWouldGetOut g) :
     CalledToAccount g :=

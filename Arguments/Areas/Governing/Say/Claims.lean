@@ -121,7 +121,7 @@ def goodReason (s : Settings) : Excuse → Bool
   | .noExcuse => false | .visiting => true | .tooYoung => (s.yes youthIsAReason) | .couldJoin => (s.yes priceIsAReason)
 
 @[meaning] def sayComplaints (s : Settings) : SayComplaint where
-  complaintAboutHavingNoSay g := (¬ ABadRulerWouldGo g ∨ ¬ WordWouldGetOut g) ∨ (goodReason s g.excuse = false ∧
+  complaintAboutHavingNoSay g := (¬ ABadRulerWouldGo g ∨ ¬ CalledToAccount g) ∨ (goodReason s g.excuse = false ∧
     (LeftOutOfASayOthersHave g ∨ ((s.yes sayMattersInItself) = true ∧ ¬ HasASayInWhoRules g) ∨
       (g.alwaysBacks g.person = false ∧ HasASayInWhoRules g ∧ ¬ CouldEverTipIt g)))
 
@@ -218,11 +218,12 @@ theorem council_of_two (s : Settings) : ProtectedByACouncil (sayComplaints s) :=
 theorem could_tip {n : Nat} {g : Regime n} (open_minds : ∀ p, g.alwaysBacks p = false) (say : HasASayInWhoRules g) :
     CouldEverTipIt g := let ⟨w, h⟩ := say; ⟨w, fun p b => absurd b (by simp [open_minds p]), h⟩
 
-/-- A bad ruler would go and word would get out, so "nothing would remove them" doesn't apply. -/
-theorem not_first {n : Nat} {g : Regime n} (safe : ABadRulerWouldGo g) (heard : WordWouldGetOut g) :
-    ¬ (¬ ABadRulerWouldGo g ∨ ¬ WordWouldGetOut g) := fun h => h.elim (· safe) (· heard)
+/-- A bad ruler would go, and everyone would hear, so "nothing would remove them" doesn't apply. -/
+theorem not_first {n : Nat} {g : Regime n} (safe : ABadRulerWouldGo g) (heard : ∀ p, movers g p = true) :
+    ¬ (¬ ABadRulerWouldGo g ∨ ¬ CalledToAccount g) :=
+  fun h => h.elim (· safe) (· (called_when_all_hear g heard safe))
 
-theorem no_complaint (s : Settings) {n : Nat} {g : Regime n} (safe : ABadRulerWouldGo g) (heard : WordWouldGetOut g)
+theorem no_complaint (s : Settings) {n : Nat} {g : Regime n} (safe : ABadRulerWouldGo g) (heard : ∀ p, movers g p = true)
     (say : HasASayInWhoRules g) (open_minds : ∀ p, g.alwaysBacks p = false) :
     ¬ (sayComplaints s).complaintAboutHavingNoSay g := fun h => by
   rcases h with h | ⟨_, h | h | h⟩
@@ -231,13 +232,13 @@ theorem no_complaint (s : Settings) {n : Nat} {g : Regime n} (safe : ABadRulerWo
   · exact h.2 say
   · exact h.2.2 (could_tip open_minds say)
 
-theorem vote_them_out (s : Settings) : CanVoteThemOut (sayComplaints s) := no_complaint s most_go word_gets_out_by_default can_vote fun _ => rfl
+theorem vote_them_out (s : Settings) : CanVoteThemOut (sayComplaints s) := no_complaint s most_go (fun _ => rfl) can_vote fun _ => rfl
 
 theorem elected_is_safe : ABadRulerWouldGo electedCouncil := fun _ h => .inr (decide_eq_true (by omega))
 
 theorem elected_gives_a_say : HasASayInWhoRules electedCouncil := ⟨fun p => decide (2 ≤ p.val), .inr my_vote_decides⟩
 
-theorem elected (s : Settings) : ElectedCouncil (sayComplaints s) := no_complaint s elected_is_safe (by decide) elected_gives_a_say fun _ => rfl
+theorem elected (s : Settings) : ElectedCouncil (sayComplaints s) := no_complaint s elected_is_safe (fun _ => rfl) elected_gives_a_say fun _ => rfl
 
 /-- Three people who always back the ruler leave the other two with votes that can't tip anything. -/
 theorem outvoted_cant_tip : ¬ CouldEverTipIt alwaysOutvoted := fun ⟨w, backs, h⟩ => by
@@ -254,20 +255,20 @@ theorem refused (s : Settings) : RefusedTheVote (sayComplaints s) := .inr ⟨rfl
 theorem nobody_would_hear (s : Settings) : NobodyWouldHear (sayComplaints s) := .inl (.inr (by decide))
 
 theorem tourist (s : Settings) : Tourist (sayComplaints s) := fun h =>
-  h.elim (fun h => not_first (some_are_enough _ _) word_gets_out_by_default h) fun h => absurd (show true = false from h.1) (by decide)
+  h.elim (fun h => not_first (some_are_enough _ _) (fun _ => rfl) h) fun h => absurd (show true = false from h.1) (by decide)
 
 theorem young_open : (∃ s, TooYoungToVote (sayComplaints s)) ∧ ∃ s, ¬ TooYoungToVote (sayComplaints s) :=
   ⟨⟨Settings.none, .inr ⟨rfl, .inl ⟨not_asked, others_are⟩⟩⟩, ⟨(Settings.none.set youthIsAReason 1), fun h =>
-    h.elim (fun h => not_first (some_are_enough _ _) word_gets_out_by_default h) fun h => absurd h.1 (by decide)⟩⟩
+    h.elim (fun h => not_first (some_are_enough _ _) (fun _ => rfl) h) fun h => absurd h.1 (by decide)⟩⟩
 
 theorem price_open : (∃ s, VoteAtAPrice (sayComplaints s)) ∧ ∃ s, ¬ VoteAtAPrice (sayComplaints s) :=
   ⟨⟨Settings.none, .inr ⟨rfl, .inl ⟨not_asked, others_are⟩⟩⟩, ⟨(Settings.none.set priceIsAReason 1), fun h =>
-    h.elim (fun h => not_first (some_are_enough _ _) word_gets_out_by_default h) fun h => absurd h.1 (by decide)⟩⟩
+    h.elim (fun h => not_first (some_are_enough _ _) (fun _ => rfl) h) fun h => absurd h.1 (by decide)⟩⟩
 
 theorem on_time_open : (∃ s, GovernorsGoOnTime (sayComplaints s)) ∧ ∃ s, ¬ GovernorsGoOnTime (sayComplaints s) :=
   ⟨⟨(Settings.none.set sayMattersInItself 1), .inr ⟨rfl, .inr (.inl ⟨rfl, nobody_asked 4⟩)⟩⟩, ⟨Settings.none, fun h => by
     rcases h with h | ⟨_, h | h | h⟩
-    · exact not_first (fun _ _ => .inl rfl) word_gets_out_by_default h
+    · exact not_first (fun _ _ => .inl rfl) (fun _ => rfl) h
     · exact h.2.elim nobody_asked
     · exact absurd h.1 (by decide)
     · exact nobody_asked 4 h.2.1⟩⟩

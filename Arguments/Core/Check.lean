@@ -207,6 +207,26 @@ def toldApart (L : Library) (p q : Name) : Bool :=
     | some a, some b => (a.zip b).any fun (x, y) => x.isSome && y.isSome && x != y
     | _, _ => false
 
+/-- The second half of every `(name, answers)` pair written in a table's definition, in order: one per row. -/
+partial def rowsWritten (e : Expr) : Array Expr :=
+  let here := if e.isAppOfArity ``Prod.mk 4 && (e.getArg! 0).isConstOf ``Lean.Name then #[e.getArg! 3] else #[]
+  match e with
+  | .app f a => if here.isEmpty then rowsWritten f ++ rowsWritten a else here
+  | .lam _ t b _ | .forallE _ t b _ => rowsWritten t ++ rowsWritten b
+  | .letE _ t v b _ => rowsWritten t ++ rowsWritten v ++ rowsWritten b
+  | .mdata _ b | .proj _ _ b => rowsWritten b
+  | _ => here
+
+/-- Which rows of a table were worked out from their own phrase: the row's answers mention the phrase,
+by computing it, by proofs about it, or through a theorem that says they match it (`matching`). -/
+def rowsFromPhrase (n : Name) (t : Table) : CommandElabM (Option (List Bool)) := do
+  let some i := (← getEnv).find? n | return none
+  let some v := i.value? | return none
+  let v ← liftTermElabM <| Meta.zetaReduce v
+  let written := rowsWritten v
+  unless written.size == t.rows.length do return none
+  return (t.rows.zip written.toList).map fun ((p, _), e) => e.getUsedConstants.contains p
+
 def problems (L : Library) : CommandElabM (Array String) := do
   let env ← getEnv
   let mut bad := ← sameWords L
@@ -322,6 +342,13 @@ def problems (L : Library) : CommandElabM (Array String) := do
     for (p, cells) in t.rows do
       unless L.isA p .phrase do bad := bad.push s!"{n} has {p}, which isn't a phrase."
       unless cells.length == t.cases.length do bad := bad.push s!"{n} has {cells.length} answers for {p} and {t.cases.length} cases."
+    -- An answer typed in by hand could say anything, and the rule below would believe it.
+    match ← rowsFromPhrase n t with
+    | none => bad := bad.push s!"Can't read the rows of {n}. Write them as a list of (``Phrase, answers) pairs."
+    | some ok =>
+      for ((p, _), fine) in t.rows.zip ok do
+        unless fine do
+          bad := bad.push s!"{n}'s answers for {p} aren't worked out from {p}. Compute them from it (`decide ({last p} case)`), prove them (`holds`, `fails`), or use `matching` with a theorem that they match it."
   -- Two phrases behind one word, about the same kind of thing, have to be told apart by a case: otherwise
   -- nobody can say which an argument means, and they may be one idea under two names.
   let mut byWord : Std.HashMap String (Array Name) := {}
@@ -345,6 +372,53 @@ def problems (L : Library) : CommandElabM (Array String) := do
       if ip.type == iq.type && ip.value?.isSome && ip.value? == iq.value? then
         bad := bad.push s!"{ps[i]!} and {ps[j]!} are defined the same way, so they're one idea. Keep one."
   return bad
+
+/-- Phrases behind one word whose types differ, so the rule above can't compare them, and that no table
+tells apart either. They may still be one idea in different clothes: a dummy argument is enough to change
+a type. -/
+def untestedPairs (L : Library) : CommandElabM (List String) := do
+  let env ← getEnv
+  let mut byWord : Std.HashMap String (Array Name) := {}
+  for p in (L.all .phrase).toList do
+    if let some w := phraseExt.getParam? env p then byWord := byWord.insert w ((byWord.getD w #[]).push p)
+  let mut out := []
+  for (w, ps) in byWord.toList do
+    let ps := ps.qsort (·.toString < ·.toString)
+    for i in [0:ps.size] do
+      for j in [i+1:ps.size] do
+        let (p, q) := (ps[i]!, ps[j]!)
+        let (some ip, some iq) := (env.find? p, env.find? q) | continue
+        if ip.type == iq.type || toldApart L p q then continue
+        out := out ++ [s!"{last p} and {last q} (\"{w}\")"]
+  return out
+
+/-- Other spellings of words the phrases stand behind. -/
+def otherSpellings : List (String × String) := [("liberty", "free"), ("popular", "democracy")]
+
+/-- Stand-ins: yes-or-no properties that a structure takes as given instead of defining. Each one is a word
+the library hasn't pinned down. The structures that say what's in dispute (the ones a `@[meaning]` answers)
+are left out: their one field is defined by the meaning. Gives the structure, the field, and the phrase word
+it matches, if any. -/
+def standIns (L : Library) : CommandElabM (Array (Name × Name × Option String)) := do
+  let env ← getEnv
+  let words := ((L.all .phrase).toList.filterMap fun p => phraseExt.getParam? env p).eraseDups
+  let flat (s : String) : String := String.ofList (s.toLower.toList.filter Char.isAlpha)
+  let mut disputed : NameSet := {}
+  for (n, i, _) in L.ds do
+    if meaningExt.hasTag env n then
+      let head ← liftTermElabM <| forallTelescopeReducing i.type fun _ t => return t.getAppFn.constName?
+      if let some h := head then disputed := disputed.insert h
+  let mut out := #[]
+  for (n, _, _) in L.ds do
+    unless isStructure env n do continue
+    if disputed.contains n then continue
+    for f in getStructureFields env n do
+      let some proj := env.find? (n ++ f) | continue
+      let isProp ← liftTermElabM <| forallTelescopeReducing proj.type fun _ t => return t.isProp
+      unless isProp do continue
+      let name := (otherSpellings.lookup (flat (last f))).getD (flat (last f))
+      out := out.push (n, f, words.find? fun w => flat w == name)
+  return out
 
 /-- Phrases that give the same answer in every case. -/
 def twins (L : Library) : List String := Id.run do
@@ -373,4 +447,12 @@ elab "#check_library" : command => do
     for (x, c) in waiting do out := out ++ s!"\n  • {x}, to {c.to}: {c.says}"
   unless (twins L).isEmpty do out := out ++ s!"\nThe same in every case, so perhaps one idea: {commas (twins L)}."
   unless unused.isEmpty do out := out ++ s!"\nPhrases nothing uses yet: {commas (unused.map last)}."
+  let untested ← untestedPairs L
+  unless untested.isEmpty do
+    out := out ++ s!"\nBehind one word with different types, so nothing tells them apart: {commas untested}."
+  let stand ← standIns L
+  let named := stand.filterMap fun (st, f, w) => w.map fun w => s!"{last f} in {st} (\"{w}\" has phrases)"
+  unless named.isEmpty do
+    out := out ++ s!"\nTo do, words taken as given that the library already defines: {commas named.toList}."
+  out := out ++ s!"\n{stand.size - named.size} other yes-or-no properties are taken as given, not defined. `scripts/library standins` lists them."
   logInfo out

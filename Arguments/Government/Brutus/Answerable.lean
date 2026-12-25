@@ -24,7 +24,7 @@ def AnswerableMeans : Prop := ∀ r, w.Answerable r ↔ CalledToAccount (watch r
 election, or a legislature chosen by one. -/
 def RemovalNeedsMost : Prop := ∀ r m,
   (watch r).removed m = true ∨ (watch r).keepersReplaced m = true → n < 2 * count m
-/-- FACT, Brutus's: in a very large republic, fewer than half would both learn of the misconduct and
+/-- FACT, Brutus's: in a very large republic, at most half would both learn of the misconduct and
 know that others had. "Acquainted with very few of their rulers"; "could not act in concert". -/
 def WordDoesntSpread : Prop := ∀ r, w.Large r → 2 * count (movers (watch r)) ≤ n
 
@@ -36,14 +36,20 @@ theorem distance_escapes_control (means : AnswerableMeans w watch) (most : Remov
 
 /-! ## The same fact, in Madison
 
-Federalist 10 ¶20 gives two reasons a large republic keeps a bad majority from acting. The first:
-"it will be more difficult for all who feel it to discover their own strength, and to act in unison
-with each other." That is Brutus's fact. It says nothing about what the people want, so if it holds,
-it holds for people who want to remove a bad ruler too. -/
+Federalist 10 ¶20 gives two reasons a large republic keeps a bad majority from acting, both stated for
+"a common motive to invade the rights of other citizens". The first: "it will be more difficult for all
+who feel it to discover their own strength, and to act in unison with each other." The second: "where
+there is a consciousness of unjust or dishonorable purposes, communication is always checked by distrust
+in proportion to the number whose concurrence is necessary."
 
-/-- An aim people might share, and who would share it and know that others do. -/
+The first reason is put down to the size of the society, and that is Brutus's fact. Madison states it
+only for unjust aims. Whether it carries over to people moving against a bad officer turns on one
+reading: is what makes it hard the distance, or the aim? -/
+
+/-- An aim people might share, whether it's unjust, and who would share it and know that others do. -/
 structure Aims (n : Nat) where
   Aim : Type
+  unjust : Aim → Bool
   shares : Aim → Fin n → Bool
   knowsOthersShare : Aim → Fin n → Bool
 
@@ -51,31 +57,36 @@ structure Aims (n : Nat) where
 def concerted {n : Nat} (A : Aims n) (a : A.Aim) : Nat :=
   count fun p => A.shares a p && A.knowsOthersShare a p
 
-/-- Madison's first reason, as stated: in a large society no aim gets more than half the people
-sharing it and knowing it. It covers removing a bad ruler as much as oppressing a minority, so it
-leaves the officer answerable to nobody, on Brutus's terms. -/
-theorem first_reason_cuts_both_ways (A : Aims n) (oppress : A.Aim) (g : _root_.Regime n)
-    (removeThem : A.Aim)
+/-- If the first reason is about distance, it holds for every aim, and it leaves a bad officer answerable
+to nobody, on Brutus's terms. The step that does the work is the reading, not Madison's text. -/
+theorem first_reason_if_about_distance (A : Aims n) (g : _root_.Regime n) (removeThem : A.Aim)
     -- what moving against the ruler is: those who'd move are those sharing that aim and knowing it
     (moving_is_that_aim : ∀ p, movers g p = (A.shares removeThem p && A.knowsOthersShare removeThem p))
     (needsMost : ∀ m, g.removed m = true ∨ g.keepersReplaced m = true → n < 2 * count m)
-    (madison_first : ∀ a, 2 * concerted A a ≤ n) :
-    2 * concerted A oppress ≤ n ∧ ¬ CalledToAccount g := by
-  refine ⟨madison_first oppress, fun called => ?_⟩
+    -- READING: the difficulty Madison names comes from the size of the society, not from the aim
+    (about_distance : ∀ a, 2 * concerted A a ≤ n) :
+    ¬ CalledToAccount g := fun called => by
   have h := needsMost _ called
   have same : count (movers g) = concerted A removeThem := by
     unfold concerted; congr 1; funext p; exact moving_is_that_aim p
-  have := madison_first removeThem
+  have := about_distance removeThem
   omega
 
-/-- Madison's second reason is one-sided: "where there is a consciousness of unjust or dishonorable
-purposes, communication is always checked by distrust". A world where that holds and nothing else
-does: the oppressors can't find each other and the people moving against a bad ruler can. So
-Madison can keep the benefit of size without Brutus's cost, but only on his second reason. -/
-theorem second_reason_is_one_sided : ∃ A : Aims 5, ∃ oppress removeThem : A.Aim,
-    (∀ p, A.shares oppress p = true) ∧ 2 * concerted A oppress ≤ 5 ∧ 5 < 2 * concerted A removeThem :=
-  ⟨{ Aim := Bool, shares := fun _ _ => true, knowsOthersShare := fun a _ => a },
-    false, true, fun _ => rfl, by decide, by decide⟩
+/-- If both reasons are about unjust aims only, they leave room for honest objectors. Here the first
+reason holds for the unjust aim, distrust keeps everyone who shares it from knowing the others do, and
+the people moving against a bad officer find each other. So Madison can keep the benefit of size
+without Brutus's cost, but only by reading his reasons as being about the aim. -/
+theorem both_reasons_if_about_the_aim : ∃ A : Aims 5, ∃ oppress removeThem : A.Aim,
+    A.unjust oppress = true ∧ A.unjust removeThem = false ∧
+    (∀ p, A.shares oppress p = true) ∧
+    -- distrust: nobody sharing the unjust aim knows that the others do
+    (∀ p, A.knowsOthersShare oppress p = false) ∧
+    -- so the first reason holds for it: no majority acts on it
+    2 * concerted A oppress ≤ 5 ∧
+    -- and the honest aim still reaches a majority
+    5 < 2 * concerted A removeThem :=
+  ⟨{ Aim := Bool, unjust := fun a => !a, shares := fun _ _ => true, knowsOthersShare := fun a _ => a },
+    false, true, rfl, rfl, fun _ => rfl, fun _ => rfl, by decide, by decide⟩
 
 /-! ## The record -/
 
@@ -89,7 +100,7 @@ theorem second_reason_is_one_sided : ∃ A : Aims 5, ∃ oppress removeThem : A.
     date := "18 October 1787"
     url := "https://teachingamericanhistory.org/document/brutus-i/" }
   question := "What does Brutus mean when he says officers in a large republic can't be called to account?"
-  says := "Not that the people would lack the right to remove them, but that too few would learn of the misconduct and know that others had. Madison's first reason that size helps is the same fact, and it shields bad officers as much as it stops bad majorities. Only his second reason, that unjust purposes breed distrust, cuts one way."
+  says := "Not that the people would lack the right to remove them, but that too few would learn of the misconduct and know that others had. Madison's first reason that size helps rests on the same fact. If what makes it hard is distance, it shields bad officers as much as it stops bad majorities. Madison can escape only by reading both his reasons as being about unjust aims."
   steps := [
     { verdict := .fails, by_ := ``Cases.paper_is_not_enough,
       says := "A fair rule for removal isn't enough: if nobody would hear of the misconduct, the ruler stays." },
@@ -97,14 +108,15 @@ theorem second_reason_is_one_sided : ∃ A : Aims 5, ∃ oppress removeThem : A.
       says := "Nor is everyone hearing, if each hears alone and doesn't know the others did." },
     { verdict := .follows, by_ := ``distance_escapes_control,
       says := "His premise follows if removal needs most people and, in a large country, fewer than half would know and know that others did." },
-    { verdict := .follows, by_ := ``first_reason_cuts_both_ways,
-      says := "Madison's first reason, that people in a large society can't find each other, also stops them moving against a bad officer." },
-    { verdict := .follows, by_ := ``second_reason_is_one_sided,
-      says := "His second reason, distrust among people with unjust aims, is one-sided: it can stop oppressors and leave honest objectors free to find each other." }]
+    { verdict := .follows, by_ := ``first_reason_if_about_distance,
+      says := "If Madison's first reason is about distance, it also stops people moving against a bad officer. He states it only for unjust aims; carrying it over is a reading." },
+    { verdict := .follows, by_ := ``both_reasons_if_about_the_aim,
+      says := "If both his reasons are about unjust aims, distrust can stop oppressors and leave honest objectors free to find each other." }]
   opponent := "Newspapers and parties spread word across any distance. Brutus's fact was true of 1787 roads, not of the idea of a large republic."
   endings := [
     .fact "In a large country, would most people learn of an officer's misconduct and know that others had?",
-    .fact "Is it harder for people with unjust aims to act together than for people objecting to a bad officer?"]
+    .fact "Is it harder for people with unjust aims to act together than for people objecting to a bad officer?",
+    .meaning "Is Madison's first reason about distance, or about unjust aims?"]
   adds := [`Phrases.CalledToAccount]
 
 end Brutus.Answerable

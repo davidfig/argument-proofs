@@ -20,22 +20,27 @@ def tryHearings (P : ∀ {p w : Nat}, Hearing p w → Bool) : List (Option Bool)
 
 def everyPerson {n : Nat} (f : Fin n → Bool) : Bool := (List.finRange n).all f
 
+/-- Each answer is worked out from the phrase itself, so a table can't say what the phrase doesn't. -/
+instance {p w : Nat} (h : Hearing p w) : Decidable (MoreLikelyThanBefore h) := by unfold MoreLikelyThanBefore; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (SeemsMoreLikelyThanBefore h) := by unfold SeemsMoreLikelyThanBefore; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (MoreLikelyThanNot h) := by unfold MoreLikelyThanNot; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (RightThisTime h) := by unfold RightThisTime; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (UsuallyRight h) := by unfold UsuallyRight; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (NeverSaysItFalsely h) := by unfold NeverSaysItFalsely; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (MightNotHaveHeardIt h) := by unfold MightNotHaveHeardIt; infer_instance
+instance {p w : Nat} (h : Hearing p w) : Decidable (OnlyTheTruthLinksThem h) := by unfold OnlyTheTruthLinksThem; infer_instance
+
 @[table] def hearingTable : Table where
   cases := hearings.map (·.1)
   rows := [
-    (``MoreLikelyThanBefore, tryHearings fun h => decide (raisesTheOdds h h.says)),
-    (``SeemsMoreLikelyThanBefore, tryHearings fun h => decide (raisesTheOdds h h.seems)),
-    (``MoreLikelyThanNot, tryHearings fun h => decide (fitAfter h h.says false < fitAfter h h.says true)),
-    (``RightThisTime, tryHearings fun h => h.isSo h.actual),
-    (``UsuallyRight, tryHearings fun {_ w} h => everyPerson fun q =>
-      !(h.now q).isSome || decide (w < 2 * count fun v => h.says q v == yesOrNo (h.isSo v))),
-    (``NeverSaysItFalsely, tryHearings fun h => everyPerson fun q =>
-      !(h.now q).isSome || everyPerson fun v => h.isSo v || h.says q v != .saysSo),
-    (``MightNotHaveHeardIt, tryHearings fun h => !everyPerson fun v =>
-      !fits h.says h.before v || fits h.says h.now v),
-    (``OnlyTheTruthLinksThem, tryHearings fun h => [true, false].all fun so =>
-      fitAfter h h.says so * (count fun w => h.isSo w == so) ==
-        fitBefore h h.says so * (count fun w => h.isSo w == so && fits h.says h.now w))]
+    (``MoreLikelyThanBefore, tryHearings fun h => decide (MoreLikelyThanBefore h)),
+    (``SeemsMoreLikelyThanBefore, tryHearings fun h => decide (SeemsMoreLikelyThanBefore h)),
+    (``MoreLikelyThanNot, tryHearings fun h => decide (MoreLikelyThanNot h)),
+    (``RightThisTime, tryHearings fun h => decide (RightThisTime h)),
+    (``UsuallyRight, tryHearings fun h => decide (UsuallyRight h)),
+    (``NeverSaysItFalsely, tryHearings fun h => decide (NeverSaysItFalsely h)),
+    (``MightNotHaveHeardIt, tryHearings fun h => decide (MightNotHaveHeardIt h)),
+    (``OnlyTheTruthLinksThem, tryHearings fun h => decide (OnlyTheTruthLinksThem h))]
 
 /-- In every case, what you heard is what they'd really have said. -/
 theorem every_case_could_happen : (hearings.all fun h =>
