@@ -1,0 +1,2411 @@
+[
+ {
+  "id": "N1",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.35 that the upstairs shower is the source (other plumbing/roof leaks are common). A neighbour who'd pay is unlikely to admit it falsely, but might not find it or might deny it if it's true.",
+  "people": [
+   "upstairs neighbour"
+  ],
+  "rows": [
+   {
+    "chance": 0.24499999999999997,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.105,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0195,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.6305,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N2",
+  "fits": "yes",
+  "missing": "Whether either paper checked is unknown; modelled as the papers simply passing on the agency.",
+  "note": "Agency story right 85% of the time if the bridge closes, wrong 10% if not; both papers copy it, so the second paper adds no independent check. Prior 0.6.",
+  "people": [
+   "regional paper (via agency)",
+   "second paper (same agency story)"
+  ],
+  "rows": [
+   {
+    "chance": 0.51,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.09000000000000001,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.04000000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.36000000000000004,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N3",
+  "fits": "yes",
+  "missing": "",
+  "note": "Doubting geologist's prior 0.3. A mirror-image pattern was predicted by spreading and is unlikely (0.08) otherwise, so likelihood ratio ~11.",
+  "people": [
+   "Eltanin magnetic record"
+  ],
+  "rows": [
+   {
+    "chance": 0.27,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.03,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.055999999999999994,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.644,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N4",
+  "fits": "yes",
+  "missing": "How the confession was obtained and its lack of new detail are folded into its likelihood only.",
+  "note": "Prior 0.02 for a given local 19-year-old. Seen near the site is common if guilty (0.9) and rare otherwise (0.03). A confession like this (11 hours, no lawyer, no new detail, retracted) is only about twice as likely if guilty as if innocent but questioned.",
+  "people": [
+   "person who saw him near the warehouse",
+   "confession"
+  ],
+  "rows": [
+   {
+    "chance": 0.0054,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00441,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0126,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.02499,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0006,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0038024,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0014,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.9467976,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N5",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.02 for any given year. The chatbot names 1911 about 40% of the time when right and 0.5% of the time when wrong; its 'sure' repeats the answer, so it is a copy of the first statement.",
+  "people": [
+   "chatbot answer",
+   "chatbot's 'I'm confident'"
+  ],
+  "rows": [
+   {
+    "chance": 0.008,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.012,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0049,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9751,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N6",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.35 that a small restaurant closes Mondays. The driver's vague, out-of-date memory: says closed half the time if so, and 12% if it's open (confusing days).",
+  "people": [
+   "taxi driver"
+  ],
+  "rows": [
+   {
+    "chance": 0.175,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.175,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.078,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.5720000000000001,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N7",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.03 that one given mattress is the best. He says it about whichever one he's selling, so it's nearly as likely if false.",
+  "people": [
+   "commission salesman"
+  ],
+  "rows": [
+   {
+    "chance": 0.03,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9215,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0485,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N8",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.15 of an overdose. If one happened the chart would still show the ordered dose (0.9); a nurse volunteering it unprompted happens 40% of the time, but a false confession almost never.",
+  "people": [
+   "chart",
+   "night nurse"
+  ],
+  "rows": [
+   {
+    "chance": 0.054000000000000006,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.001666,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.081,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.8313339999999999,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.006,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 3.4000000000000007e-05,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.009,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.016966000000000002,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "no",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N9",
+  "fits": "poorly",
+  "missing": "The figure's meaning (chance of two deaths if innocent, with a hidden independence error) doesn't fit yes/no/silent; the model only sees that he said it.",
+  "note": "Prior 0.35 after the disputed medical evidence. The doctor would give the figure whether or not she's guilty (the deaths happened either way), so I made it nearly as likely if innocent (0.93) as if guilty (0.95).",
+  "people": [
+   "disputed medical evidence",
+   "children's doctor with the 1 in 73 million"
+  ],
+  "rows": [
+   {
+    "chance": 0.19949999999999993,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.010499999999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.13299999999999995,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0069999999999999975,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.15112499999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.011375,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.453375,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.034125,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N10",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.25 that an applicant with a good CV is excellent. A supervisor who thought he was excellent would say so (0.9); the hedged non-answer is much more likely (0.5) if he's not.",
+  "people": [
+   "supervisor"
+  ],
+  "rows": [
+   {
+    "chance": 0.225,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.005,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.02,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.26249999999999996,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.11249999999999999,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.375,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "silent"
+  ]
+ },
+ {
+  "id": "W1",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.2 for 'left at the church'. Both are mostly reliable and independent; in 10% of false cases there's a confusing landmark that would mislead either.",
+  "people": [
+   "woman at bus stop",
+   "postman"
+  ],
+  "rows": [
+   {
+    "chance": 0.171,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.009000000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.019000000000000003,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0010000000000000002,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.010376000000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.04642400000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.032024000000000004,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.711176,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W2",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.05 from the file's early link to him. The first examiner is rarely wrong (0.02) but a second who knows the first's answer goes along with a wrong match 60% of the time, so the second adds little.",
+  "people": [
+   "first examiner",
+   "second examiner (knew the first's answer)"
+  ],
+  "rows": [
+   {
+    "chance": 0.04655000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0114,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.000950000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.007600000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.002250000000000001,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00931,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00025000000000000006,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.92169,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W3",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.3. Dana is right 75% of the time if he has retired and wrong 5% otherwise. Priti only repeats Dana (yes only if Dana told her), so her word is a copy.",
+  "people": [
+   "Dana",
+   "Priti (repeating Dana)"
+  ],
+  "rows": [
+   {
+    "chance": 0.20249999999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0315,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0225,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0034999999999999996,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.075,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.6649999999999999,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W4",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.85. Earlier groups wrong 10% if no warming; Muller's team is a harsh independent check but uses the same station records, so if the earlier groups were wrong from shared data it has a 35% chance to repeat the error.",
+  "people": [
+   "earlier research groups (as one)",
+   "Muller's team"
+  ],
+  "rows": [
+   {
+    "chance": 0.799765,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00525,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.02473500000000002,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.009750000000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.022949999999999998,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0013500000000000003,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0025499999999999993,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.13365000000000005,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W5",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.4. Surgeons recommend surgery fairly often when not needed (0.15). The second examined her and read the scans himself, but knew the first's view, so some anchoring (0.25 agree if not needed).",
+  "people": [
+   "first surgeon",
+   "second surgeon"
+  ],
+  "rows": [
+   {
+    "chance": 0.34224000000000004,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0225,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.025759999999999984,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0675,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0272,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0408,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0048000000000000004,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.4692,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W6",
+  "fits": "yes",
+  "missing": "The shared web page isn't a named source; it's folded into the joint chances.",
+  "note": "Prior 0.1. The one web page names this architect 80% of the time if true, 3% if false; each chatbot repeats it 90% of the time. So the bots agree mostly because of the page, not independently.",
+  "people": [
+   "chatbot 1",
+   "chatbot 2 (same web page behind it)"
+  ],
+  "rows": [
+   {
+    "chance": 0.06480800000000002,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.007591999999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.007591999999999999,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.020007999999999998,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.022219199999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.019540800000000004,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.019540800000000004,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.8386992,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W7",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.03 for a particular year. Brother says 1931 85% if right, 3% if wrong. The clerk reads the certificate (98% right; told 1931 so slight pull, 2%).",
+  "people": [
+   "brother",
+   "records clerk"
+  ],
+  "rows": [
+   {
+    "chance": 0.02499,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0005099999999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00441,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 8.999999999999999e-05,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0005819999999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.028517999999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.018817999999999998,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.922082,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M1",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.04 (one of many gates). Screen and app share the airline's data, so grouped. Staff check, probably the same system, so a stale gate would fool them 20% of the time.",
+  "people": [
+   "departures screen + app (same data)",
+   "desk staff"
+  ],
+  "rows": [
+   {
+    "chance": 0.037239999999999995,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00288,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0007600000000000007,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.01152,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0018000000000000002,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.009456,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00019999999999999996,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.936144,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M2",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.01 for a wolf. The two have no contact; in 15% of false cases a big dog or similar animal is there to fool both.",
+  "people": [
+   "hiker",
+   "forestry worker"
+  ],
+  "rows": [
+   {
+    "chance": 0.007200000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0008,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0018000000000000002,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0002,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.001213245,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.022051755,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.013191255,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9535437449999999,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M3",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.25 for a broken leg in a limping cat. The child says it about everything (0.96 vs 0.94). The X-ray is reliable.",
+  "people": [
+   "four-year-old",
+   "vet with X-ray"
+  ],
+  "rows": [
+   {
+    "chance": 0.23280000000000003,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0072000000000000015,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.009700000000000002,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00030000000000000003,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.007050000000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.6979500000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0004500000000000001,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.044550000000000006,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M4",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.1 for exactly 8%. The finance chief is the origin; the sales director just repeats the chief's email, so he only says yes if the chief did.",
+  "people": [
+   "finance chief",
+   "sales director (copying the chief)"
+  ],
+  "rows": [
+   {
+    "chance": 0.0855,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.04275,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.004500000000000005,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0022500000000000024,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0005000000000000001,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.04275,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.009500000000000001,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.8122499999999999,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M5",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.0002 for this address. A prank rarely names the right place; a coincidental second report of the same address is very unlikely, except a rare lookalike bike there.",
+  "people": [
+   "man (message)",
+   "woman"
+  ],
+  "rows": [
+   {
+    "chance": 4.000000000000001e-06,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 1.6000000000000003e-05,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 3.6e-05,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.000144,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 1.8496290002000001e-06,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0005040391729998,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00010412717139980002,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9991899840266003,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M6",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.3. Garages upsell at times (0.1-0.15). In 35% of false cases another fault looks like a gasket failure and could fool both garages.",
+  "people": [
+   "first garage",
+   "second garage"
+  ],
+  "rows": [
+   {
+    "chance": 0.20400000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.036000000000000004,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.051000000000000004,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.009000000000000001,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.025689999999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.09330999999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.08421,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.49679,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M7",
+  "fits": "yes",
+  "missing": "The person doesn't know the cable fault; it appears only as a small chance of a systematic error that repeats.",
+  "note": "Prior 0.0001 for faster-than-light. If false, a systematic fault (0.05%) would repeat in a rerun; random one-off glitches mostly would not.",
+  "people": [
+   "OPERA first announcement",
+   "OPERA second announcement (same team)"
+  ],
+  "rows": [
+   {
+    "chance": 8.099999999999999e-05,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 8.999999999999999e-06,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 8.999999999999999e-06,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 1e-06,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00045220427504999986,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00102214827495,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00102214827495,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9974034991750499,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "B1",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.15 for cheese sandwich. A non-joker flatmate answers truthfully almost always; a false 'cheese sandwich' is a lie or slip about 1%.",
+  "people": [
+   "flatmate"
+  ],
+  "rows": [
+   {
+    "chance": 0.1425,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0075,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0085,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.8415,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B2",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.0003 that this grandson is in jail needing 6,000 today. If true, a call like this has maybe 30% chance; if false, such scam calls reach him with about 0.2% chance.",
+  "people": [
+   "caller"
+  ],
+  "rows": [
+   {
+    "chance": 8.999999999999999e-05,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00020999999999999998,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0019994,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9977006,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B3",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.35 for someone charged with nothing else against him. A confident ID of a clearly seen stranger at a fair line-up is right ~80% of the time; a wrong person is picked ~6%. The denial barely changes anything.",
+  "people": [
+   "eyewitness",
+   "defendant"
+  ],
+  "rows": [
+   {
+    "chance": 0.252,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.03822,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.027999999999999997,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00078,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.063,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.59878,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.006999999999999999,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.01222,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "no"
+  ]
+ },
+ {
+  "id": "B4",
+  "fits": "yes",
+  "missing": "The pending paper and ink tests are no evidence either way yet and are left out. The forger's tainted samples are a hidden cause.",
+  "note": "Prior 0.05 that Stern had real diaries. Experts' match is rare for a forgery unless the comparison samples are tainted (10% of forgery cases); I used 'seems' for what the editors would expect (experts would catch a forgery). Trevor-Roper is fooled about half the time by a good forgery; a reporter who won't name his supplier is far likelier with a forgery.",
+  "people": [
+   "handwriting experts",
+   "Trevor-Roper",
+   "reporter on his supplier"
+  ],
+  "rows": [
+   {
+    "chance": 0.02835,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.012150000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00315,
+    "so": true,
+    "says": [
+     "yes",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0013500000000000003,
+    "so": true,
+    "says": [
+     "yes",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00315,
+    "so": true,
+    "says": [
+     "silent",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0013500000000000003,
+    "so": true,
+    "says": [
+     "silent",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00035000000000000005,
+    "so": true,
+    "says": [
+     "silent",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00015000000000000004,
+    "so": true,
+    "says": [
+     "silent",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.01246875,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.07065625,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.01246875,
+    "so": false,
+    "says": [
+     "yes",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.07065625,
+    "so": false,
+    "says": [
+     "yes",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.05878124999999999,
+    "so": false,
+    "says": [
+     "no",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.33309374999999997,
+    "so": false,
+    "says": [
+     "no",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.05878124999999999,
+    "so": false,
+    "says": [
+     "no",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.33309374999999997,
+    "so": false,
+    "says": [
+     "no",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "yes",
+   "silent"
+  ]
+ },
+ {
+  "id": "B5",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.6 from late period and morning sickness. Home tests are very reliable. A second brand is mostly independent, but a shared cause such as a lost pregnancy or hormone treatment (15% of non-pregnant cases) can fool both.",
+  "people": [
+   "first test",
+   "second test (different brand)"
+  ],
+  "rows": [
+   {
+    "chance": 0.5645399999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.01746,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.01746,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0005399999999999999,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.029433999999999995,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.015965999999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.015965999999999998,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.33863400000000005,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "id": "B6",
+  "fits": "yes",
+  "missing": "",
+  "note": "Prior 0.001 from 1 in 1,000. Test catches 99% of cases and is positive for 5% of people without it.",
+  "people": [
+   "screening test"
+  ],
+  "rows": [
+   {
+    "chance": 0.00099,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 1e-05,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.04995,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.94905,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B7",
+  "fits": "poorly",
+  "missing": "She can't read the page, so whether the link supports the claim is unknown; the model only holds the AI's answer, with a real, relevant law behind it as a mild boost.",
+  "note": "Prior 0.35 that two months' notice is required. An AI that cites a real, relevant law and section will say yes 80% of the time if true but 25% if false, since it can name real laws wrongly.",
+  "people": [
+   "AI system"
+  ],
+  "rows": [
+   {
+    "chance": 0.28,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.052500000000000005,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0175,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.16250000000000003,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.455,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.03250000000000001,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B8",
+  "fits": "yes",
+  "missing": "The barman, who knows, can't be heard; he is in as a source who stays silent either way.",
+  "note": "Prior 0.003 that a random old man played there. People tell this story to strangers 20% of the time if true and 0.4% if untrue. The barman is silent in every row, so his silence tells Chris nothing.",
+  "people": [
+   "old man",
+   "barman (can't hear)"
+  ],
+  "rows": [
+   {
+    "chance": 0.0006000000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0024000000000000002,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.003988,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.993012,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   null
+  ]
+ }
+]

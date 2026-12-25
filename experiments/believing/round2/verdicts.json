@@ -1,0 +1,194 @@
+[
+  {
+    "id": "N1",
+    "verdict": "yes",
+    "why": "He looked for himself and is admitting something that will cost him money.",
+    "real": false
+  },
+  {
+    "id": "N2",
+    "verdict": "no",
+    "why": "The second paper is only reprinting the report he has already read, so it adds next to nothing.",
+    "real": false
+  },
+  {
+    "id": "N3",
+    "verdict": "yes",
+    "why": "A striking pattern the idea had called for in advance, and which is hard to explain otherwise, is strong support.",
+    "real": true
+  },
+  {
+    "id": "N4",
+    "verdict": "disputed",
+    "why": "Some hold that people rarely confess to what they didn't do, others that a confession got this way shows only that he was worn down.",
+    "real": false
+  },
+  {
+    "id": "N5",
+    "verdict": "no",
+    "why": "It says it is sure whether or not it is right, so the repeat tells him nothing new.",
+    "real": false
+  },
+  {
+    "id": "N6",
+    "verdict": "yes",
+    "why": "He has some local knowledge and no reason to mislead, so it counts a little even though it is shaky.",
+    "real": false
+  },
+  {
+    "id": "N7",
+    "verdict": "no",
+    "why": "He says it about whatever the customer is lying on, so his saying it here shows nothing.",
+    "real": false
+  },
+  {
+    "id": "N8",
+    "verdict": "yes",
+    "why": "She was there, she did it, and she has every reason not to say so.",
+    "real": false
+  },
+  {
+    "id": "N9",
+    "verdict": "disputed",
+    "why": "An eminent expert's figure looked like a strong reason from the jury box, and two such deaths are rare, but the figure was badly wrong and ignored how rare double murder is too.",
+    "real": true
+  },
+  {
+    "id": "N10",
+    "verdict": "no",
+    "why": "A supervisor who could praise his research and pointedly doesn't is giving a reason to doubt it.",
+    "real": false
+  },
+  {
+    "id": "W1",
+    "verdict": "full",
+    "why": "The postman knew nothing of the first answer and spoke from his own knowledge.",
+    "real": false
+  },
+  {
+    "id": "W2",
+    "verdict": "less",
+    "why": "The second examiner knew the answer a colleague had already given, which makes agreement easier to come by than a fresh look.",
+    "real": true
+  },
+  {
+    "id": "W3",
+    "verdict": "less",
+    "why": "Priti is only passing on Dana's word, so she brings nothing of her own.",
+    "real": false
+  },
+  {
+    "id": "W4",
+    "verdict": "more",
+    "why": "Because others had spoken first he knew exactly which faults to look for, and he agreed despite having expected to find some.",
+    "real": true
+  },
+  {
+    "id": "W5",
+    "verdict": "disputed",
+    "why": "He did his own examination, but people differ on whether having read the letter first weakens his opinion or helps him make a better one.",
+    "real": false
+  },
+  {
+    "id": "W6",
+    "verdict": "less",
+    "why": "Both answers come from one page, so the second is not the separate check it seems to be.",
+    "real": false
+  },
+  {
+    "id": "W7",
+    "verdict": "full",
+    "why": "The clerk heard the year first but is reading from the certificate, which says what it says regardless.",
+    "real": false
+  },
+  {
+    "id": "M1",
+    "verdict": "less",
+    "why": "He was already nearly certain, so there was little room left for her answer to move him.",
+    "real": false
+  },
+  {
+    "id": "M2",
+    "verdict": "more",
+    "why": "Alone she would have put the second report down to a dog too, but after the first it tips her from doubt towards belief.",
+    "real": false
+  },
+  {
+    "id": "M3",
+    "verdict": "same",
+    "why": "The child's announcement left him where he started, so the vet's word does all the work it would have done alone.",
+    "real": false
+  },
+  {
+    "id": "M4",
+    "verdict": "less",
+    "why": "He is repeating the figure she has already had, whereas heard alone it would have been news to her.",
+    "real": false
+  },
+  {
+    "id": "M5",
+    "verdict": "more",
+    "why": "Two strangers would hardly hit on the same address by accident, so the second message carries far more than either would alone.",
+    "real": false
+  },
+  {
+    "id": "M6",
+    "verdict": "disputed",
+    "why": "It depends how much he trusted the first garage: if he did, little was left to settle, and if he feared a con, the second is what convinces him.",
+    "real": false
+  },
+  {
+    "id": "M7",
+    "verdict": "disputed",
+    "why": "The repeat removed one worry and so could add to the first, but it came from the same team and equipment and was open to the same hidden faults.",
+    "real": true
+  },
+  {
+    "id": "B1",
+    "verdict": "yes",
+    "why": "It is an everyday thing he would know, told by someone with no reason to lie.",
+    "real": false
+  },
+  {
+    "id": "B2",
+    "verdict": "no",
+    "why": "Voices can be faked, the secrecy and hurry are signs of a common swindle, and one phone call would check it.",
+    "real": false
+  },
+  {
+    "id": "B3",
+    "verdict": "disputed",
+    "why": "It is about as good as one stranger's identification gets, yet confident witnesses in just this position have been wrong.",
+    "real": false
+  },
+  {
+    "id": "B4",
+    "verdict": "no",
+    "why": "For so extraordinary a find, a hidden supplier and unfinished tests were gaps the editors knew about and should have waited on.",
+    "real": true
+  },
+  {
+    "id": "B5",
+    "verdict": "yes",
+    "why": "Two different reliable tests and two matching signs leave very little room for doubt.",
+    "real": false
+  },
+  {
+    "id": "B6",
+    "verdict": "no",
+    "why": "Of every thousand people like him about fifty healthy ones would test positive for each one who is ill.",
+    "real": false
+  },
+  {
+    "id": "B7",
+    "verdict": "disputed",
+    "why": "The answer is specific and partly checked, but the one part that matters is the part she couldn't confirm.",
+    "real": false
+  },
+  {
+    "id": "B8",
+    "verdict": "disputed",
+    "why": "Some would take a plain, detailed account at its word, while others would want more than a stranger's say-so in a bar for something so unusual.",
+    "real": false
+  }
+]

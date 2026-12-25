@@ -1,0 +1,218 @@
+
+N1  writer: yes   translation1: yes   translation2: yes   plain1: yes   plain2: yes
+  Priya has a brown stain spreading across her kitchen ceiling and suspects the flat above. The upstairs neighbour, who would have to pay for the repair, goes to look and comes back to say that the seal around his shower tray has split and the floor under it is soaked.  CLAIM: The water is coming from the upstairs shower.
+  writer: He looked for himself and is admitting something that will cost him money.
+  translation1 (yes): start 0.35, before 0.35, after 0.95, last alone 0.95. Upstairs shower is one of several likely causes (35%). He'd own up 70% of the time if it were so; he has no reason to invent a fault he'd pay for (2%).
+  translation2 (yes): start 0.35, before 0.35, after 0.926, last alone 0.926. Prior 0.35 that the upstairs shower is the source (other plumbing/roof leaks are common). A neighbour who'd pay is unlikely to admit it falsely, but might not find it or might deny it if it's true.
+
+N2  writer: no   translation1: no   translation2: no   plain1: no   plain2: no
+  Over breakfast Tom reads in the regional paper that a bridge on his route will close in March, in a story credited to a national news agency. At work he opens a different paper's website and finds the same agency's story, word for word, under the same credit. He has no idea whether either paper checked it.  CLAIM: The bridge will close in March.
+  writer: The second paper is only reprinting the report he has already read, so it adds next to nothing.
+  translation1 (yes): start 0.02, before 0.843, after 0.85, last alone 0.843. A given bridge closing in a given month is 2% likely. Both papers can only print the story if the agency ran it (50% if true, 0.2% if not); each then prints it half the time, a shade less if false in case it checked.
+  translation2 (yes): start 0.6, before 0.927, after 0.927, last alone 0.927. Agency story right 85% of the time if the bridge closes, wrong 10% if not; both papers copy it, so the second paper adds no independent check. Prior 0.6. MISSING: Whether either paper checked is unknown; modelled as the papers simply passing on the agency.
+
+N3  writer: yes   translation1: yes   translation2: yes   plain1: yes   plain2: yes
+  In 1966 a geologist who doubts that the sea floor spreads is shown a magnetic record made by the research ship Eltanin across a ridge in the South Pacific. The pattern on one side of the ridge is very nearly a mirror image of the pattern on the other. Supporters of spreading had said beforehand that new rock moving away from a ridge on both sides should leave a pattern like that.  CLAIM: The sea floor spreads outward from ocean ridges.
+  writer: A striking pattern the idea had called for in advance, and which is hard to explain otherwise, is strong support.
+  translation1 (yes): start 0.15, before 0.15, after 0.861, last alone 0.861. The doubter gives spreading 15%. 'Yes' is a clear mirror pattern, likely if it's so (70%) and a rare fluke otherwise (2%); 'no' is a clearly lopsided one, 'silent' an unclear one.
+  translation2 (yes): start 0.3, before 0.3, after 0.828, last alone 0.828. Doubting geologist's prior 0.3. A mirror-image pattern was predicted by spreading and is unlikely (0.08) otherwise, so likelihood ratio ~11.
+
+N4  writer: disputed   translation1: no   translation2: depends   plain1: disputed   plain2: no
+  A juror has heard that a nineteen-year-old was seen near a warehouse on the night it burned down. She then hears that he confessed after eleven hours of questioning without a lawyer, and took it back the next morning. The confession contained no detail that the police didn't already know.  CLAIM: The nineteen-year-old set the fire.
+  writer: Some hold that people rarely confess to what they didn't do, others that a confession got this way shows only that he was worn down.
+  translation1 (yes): start 0.1, before 0.25, after 0.26, last alone 0.105. The confession is split into confessing, standing by it or taking it back next morning, and whether it held anything only the culprit would know (silent if not). Eleven hours without a lawyer makes false confessions fairly common (15%, against 45% if guilty); innocent people take it back more often (90% against 50%), and guilty ones would give inside detail 40% of the time against 5%. He starts at 10%.
+  translation2 (yes): start 0.02, before 0.38, after 0.55, last alone 0.422. Prior 0.02 for a given local 19-year-old. Seen near the site is common if guilty (0.9) and rare otherwise (0.03). A confession like this (11 hours, no lawyer, no new detail, retracted) is only about twice as likely if guilty as if innocent but questioned. MISSING: How the confession was obtained and its lack of new detail are folded into its likelihood only.
+
+N5  writer: no   translation1: no   translation2: no   plain1: no   plain2: no
+  Marcus asks a chatbot which year his town's library opened, and it says 1911. He types 'Are you sure?' and it replies 'Yes, I'm confident the library opened in 1911.' It doesn't look anything up or give a source, and he has noticed before that it says this about nearly everything.  CLAIM: The library opened in 1911.
+  writer: It says it is sure whether or not it is right, so the repeat tells him nothing new.
+  translation1 (yes): start 0.01, before 0.503, after 0.508, last alone 0.5. 1911 is one of many possible years (1%); the chatbot gets such a thing right half the time and lands on 1911 by mistake 0.5% of the time. Asked if it's sure, it repeats itself nearly always, right (97%) or wrong (95%). 'No' is another year.
+  translation2 (yes): start 0.02, before 0.62, after 0.62, last alone 0.62. Prior 0.02 for any given year. The chatbot names 1911 about 40% of the time when right and 0.5% of the time when wrong; its 'sure' repeats the answer, so it is a copy of the first statement.
+
+N6  writer: yes   translation1: depends   translation2: yes   plain1: yes   plain2: yes
+  Lena is planning Monday dinner at a small restaurant whose website doesn't list its hours. Her taxi driver, making conversation, says he thinks it's shut on Mondays, though it's a while since he drove anyone there.  CLAIM: The restaurant is closed on Mondays.
+  writer: He has some local knowledge and no reason to mislead, so it counts a little even though it is shaky.
+  translation1 (yes): start 0.35, before 0.35, after 0.642, last alone 0.642. Many small restaurants shut on Mondays (35%). The driver has a vague, dated memory: he'd say shut half the time if it is, 15% if it isn't.
+  translation2 (yes): start 0.35, before 0.35, after 0.692, last alone 0.692. Prior 0.35 that a small restaurant closes Mondays. The driver's vague, out-of-date memory: says closed half the time if so, and 12% if it's open (confusing days).
+
+N7  writer: no   translation1: no   translation2: no   plain1: no   plain2: no
+  A couple are trying mattresses in a shop. The salesman, who earns commission, tells them that the one they are lying on is the best mattress for bad backs on the market. They heard him say the same to the previous customers about a different mattress.  CLAIM: This is the best mattress on the market for bad backs.
+  writer: He says it about whatever the customer is lying on, so his saying it here shows nothing.
+  translation1 (yes): start 0.02, before 0.02, after 0.02, last alone 0.02. One mattress among many (2%). He says it of whichever one the customer is lying on, so equally often (90%) whether or not it's so.
+  translation2 (yes): start 0.03, before 0.03, after 0.0315, last alone 0.0315. Prior 0.03 that one given mattress is the best. He says it about whichever one he's selling, so it's nearly as likely if false.
+
+N8  writer: yes   translation1: yes   translation2: yes   plain1: yes   plain2: yes
+  A hospital is working out why a patient became unwell overnight. The chart shows the right dose was given. Then the night nurse comes forward, unprompted and in tears, and says she misread the pump and gave ten times the dose.  CLAIM: The patient was given too much of the drug.
+  writer: She was there, she did it, and she has every reason not to say so.
+  translation1 (yes): start 0.1, before 0.0913, after 0.976, last alone 0.978. An overdose is one of many causes (10%). After a misreading the chart would still usually show the right dose (90%). She'd come forward 40% of the time if so, and almost never if not (0.1%).
+  translation2 (yes): start 0.15, before 0.139, after 0.97, last alone 0.972. Prior 0.15 of an overdose. If one happened the chart would still show the ordered dose (0.9); a nurse volunteering it unprompted happens 40% of the time, but a false confession almost never.
+
+N9  writer: disputed   translation1: depends   translation2: no   plain1: disputed   plain2: no
+  At Sally Clark's trial in England in 1999, jurors had heard disputed medical evidence about the deaths of her two baby sons. Then a well-known children's doctor told them that the chance of two cot deaths in a family like hers was about 1 in 73 million. Jurors were not in a position to see that the figure had been reached by treating the two deaths as unconnected, which statisticians later criticised publicly.  CLAIM: Sally Clark killed her sons.
+  writer: An eminent expert's figure looked like a strong reason from the jury box, and two such deaths are rare, but the figure was badly wrong and ignored how rare double murder is too.
+  translation1 (yes): start 0.3, before 0.424, after 0.424, last alone 0.3. Jurors start at 30%; the disputed medical evidence leans towards guilt (60% against 35%). The doctor's figure came from treating the deaths as unconnected, so he'd really have given it either way (90%); jurors would expect such an expert to say it far more if she did it (80%) than if she didn't (5%).
+  translation2 (poorly): start 0.35, before 0.564, after 0.569, last alone 0.355. Prior 0.35 after the disputed medical evidence. The doctor would give the figure whether or not she's guilty (the deaths happened either way), so I made it nearly as likely if innocent (0.93) as if guilty (0.95). MISSING: The figure's meaning (chance of two deaths if innocent, with a hidden independence error) doesn't fit yes/no/silent; the model only sees that he said it.
+
+N10  writer: no   translation1: no   translation2: no   plain1: no   plain2: no
+  A head of department is hiring a researcher, and the applicant's CV looks good. She phones his supervisor of four years and asks how good his research is. After a pause the supervisor says, 'He's always on time, and he has very neat handwriting,' and adds nothing when invited to.  CLAIM: The applicant is an excellent researcher.
+  writer: A supervisor who could praise his research and pointedly doesn't is giving a reason to doubt it.
+  translation1 (yes): start 0.3, before 0.3, after 0.0375, last alone 0.0375. With a good CV, 30% are excellent. Dodging the question for punctuality and handwriting counts as saying nothing about the research: rare from a supervisor of an excellent researcher (5%), common for a weaker one (55%).
+  translation2 (yes): start 0.25, before 0.25, after 0.0506, last alone 0.0506. Prior 0.25 that an applicant with a good CV is excellent. A supervisor who thought he was excellent would say so (0.9); the hedged non-answer is much more likely (0.5) if he's not.
+
+W1  writer: full   translation1: full   translation2: less   plain1: full   plain2: full
+  Two walkers are lost in a town they don't know. A woman at a bus stop tells them the station is left at the church. Two streets on, out of her sight and hearing, they ask a postman where the station is, without saying they've already asked, and he says left at the church.  CLAIM: The station is left at the church.
+  writer: The postman knew nothing of the first answer and spoke from his own knowledge.
+  translation1 (yes): start 0.2, before 0.81, after 0.995, last alone 0.922. 20% before asking, among possible routes. Locals are usually right, the postman more so; he didn't hear her, so their answers are independent.
+  translation2 (yes): start 0.2, before 0.76, after 0.943, last alone 0.818. Prior 0.2 for 'left at the church'. Both are mostly reliable and independent; in 10% of false cases there's a confusing landmark that would mislead either.
+
+W2  writer: less   translation1: less   translation2: less   plain1: less   plain2: less
+  After the 2004 Madrid train bombings, an FBI fingerprint examiner concluded that a print on a bag of detonators belonged to Brandon Mayfield, a lawyer in Oregon. A second FBI examiner, who knew what the first had concluded, was asked to verify it and agreed. An official reading the file sees both names on it.  CLAIM: The print on the bag is Brandon Mayfield's.
+  writer: The second examiner knew the answer a colleague had already given, which makes agreement easier to come by than a fresh look.
+  translation1 (yes): start 0.1, before 0.913, after 0.929, last alone 0.89. Mayfield was a close-looking candidate, so 10%. The first examiner is rarely wrong (1%). The second, knowing the first's view, would really go along with a wrong match about 80% of the time; an official who sees only two names would expect a mostly separate check (5%).
+  translation2 (yes): start 0.05, before 0.714, after 0.803, last alone 0.702. Prior 0.05 from the file's early link to him. The first examiner is rarely wrong (0.02) but a second who knows the first's answer goes along with a wrong match 60% of the time, so the second adds little.
+
+W3  writer: less   translation1: less   translation2: less   plain1: less   plain2: less
+  Dana tells Joe that their old teacher Mr Okafor has retired. That evening Priti tells Joe the same thing. When he asks how she knows, she says, 'Dana told me at lunch.'  CLAIM: Mr Okafor has retired.
+  writer: Priti is only passing on Dana's word, so she brings nothing of her own.
+  translation1 (yes): start 0.1, before 0.847, after 0.847, last alone 0.847. An old teacher having retired is 10% likely unprompted; Dana would mention it half the time if so, 1% if not. Priti only passes on what Dana said, half the time, whether or not it's true.
+  translation2 (yes): start 0.3, before 0.865, after 0.865, last alone 0.865. Prior 0.3. Dana is right 75% of the time if he has retired and wrong 5% otherwise. Priti only repeats Dana (yes only if Dana told her), so her word is a copy.
+
+W4  writer: more   translation1: less   translation2: less   plain1: more   plain2: more
+  Several research groups had reported that the world's land had warmed since the 1950s. Richard Muller, a physicist who had openly criticised how such work was done, gathered his own team to go over the records again with new methods and deal with the complaints critics had raised. In 2011 the team reported warming very close to what the earlier groups had found. A newspaper reader follows all of this.  CLAIM: The world's land has warmed since the 1950s.
+  writer: Because others had spoken first he knew exactly which faults to look for, and he agreed despite having expected to find some.
+  translation1 (yes): start 0.5, before 0.902, after 0.958, last alone 0.932. The reader starts at 50%; the earlier groups are grouped as one. If there was no warming, 8% chance the shared records were misleading: the groups would then nearly all be fooled (95%) and Muller, a critic with new methods, half the time. Otherwise each goes wrong 3% of the time.
+  translation2 (yes): start 0.85, before 0.982, after 0.993, last alone 0.992. Prior 0.85. Earlier groups wrong 10% if no warming; Muller's team is a harsh independent check but uses the same station records, so if the earlier groups were wrong from shared data it has a 35% chance to repeat the error.
+
+W5  writer: disputed   translation1: less   translation2: less   plain1: less   plain2: disputed
+  A surgeon tells Ana that she needs her gallbladder out. She goes to a surgeon at another hospital, who reads the first one's letter before she comes in, then examines her, looks at the scans himself and says the same.  CLAIM: Ana needs her gallbladder removed.
+  writer: He did his own examination, but people differ on whether having read the letter first weakens his opinion or helps him make a better one.
+  translation1 (yes): start 0.4, before 0.8, after 0.937, last alone 0.873. She has symptoms, so 40%. The second surgeon examines her and the scans himself, but the letter sways him somewhat: he'd wrongly agree 25% of the time after a wrong yes, against 6% after a no. Ana is taken to know that surgeons see the letter.
+  translation2 (yes): start 0.4, before 0.803, after 0.938, last alone 0.854. Prior 0.4. Surgeons recommend surgery fairly often when not needed (0.15). The second examined her and read the scans himself, but knew the first's view, so some anchoring (0.25 agree if not needed).
+
+W6  writer: less   translation1: less   translation2: less   plain1: less   plain2: less
+  Sam asks a chatbot who designed a little-known railway station, and it names an architect. He asks a second chatbot, made by a different company, and gets the same name, so he feels he has checked. He doesn't know that both learned the name from the same mistaken web page, which is almost the only page about the station.  CLAIM: That architect designed the station.
+  writer: Both answers come from one page, so the second is not the separate check it seems to be.
+  translation1 (yes): start 0.01, before 0.671, after 0.811, last alone 0.671. A particular architect is 1% likely beforehand. Both chatbots really repeat one web page (90% each), which names him 85% of the time if it's so and 0.2% if not. Sam expects separate answers, each right 75% of the time and landing on this name wrongly 0.5%.
+  translation2 (yes): start 0.1, before 0.634, after 0.745, last alone 0.634. Prior 0.1. The one web page names this architect 80% of the time if true, 3% if false; each chatbot repeats it 90% of the time. So the bots agree mostly because of the page, not independently. MISSING: The shared web page isn't a named source; it's folded into the joint chances.
+
+W7  writer: full   translation1: less   translation2: full   plain1: full   plain2: full
+  Ellie's brother tells her that their late grandmother was born in 1931. She rings the records office and says, 'My brother says 1931, is that right?' The clerk asks her to hold, finds the birth certificate and reads the date out to her from it: 4 June 1931.  CLAIM: Their grandmother was born in 1931.
+  writer: The clerk heard the year first but is reading from the certificate, which says what it says regardless.
+  translation1 (yes): start 0.1, before 0.759, after 0.998, last alone 0.981. 1931 is one of about ten plausible years (10%). The brother is usually right. The clerk reads from the certificate, so almost never wrong (0.2%), a touch more if primed with the wrong year (0.5%).
+  translation2 (yes): start 0.03, before 0.467, after 0.977, last alone 0.602. Prior 0.03 for a particular year. Brother says 1931 85% if right, 3% if wrong. The clerk reads the certificate (98% right; told 1931 so slight pull, 2%).
+
+M1  writer: less   translation1: less   translation2: less   plain1: less   plain2: less
+  The departures screen at a well-run airport says that Kofi's flight leaves from gate 14, and it matches the airline's app. He walks there and asks the member of staff at the desk, who checks and says yes, this is the flight.  CLAIM: Kofi's flight leaves from gate 14.
+  writer: He was already nearly certain, so there was little room left for her answer to move him.
+  translation1 (yes): start 0.025, before 0.962, after 0.998, last alone 0.979. About 40 gates (2.5%). Screen and app share the airline's feed, so they count as one source, wrong about 14 0.1% of the time. The desk checks, but may see the same stale feed, so it would back a wrong screen 5% of the time and otherwise err 0.05%.
+  translation2 (yes): start 0.04, before 0.725, after 0.928, last alone 0.76. Prior 0.04 (one of many gates). Screen and app share the airline's data, so grouped. Staff check, probably the same system, so a stale gate would fool them 20% of the time.
+
+M2  writer: more   translation1: more   translation2: more   plain1: more   plain2: more
+  Nobody has recorded a wolf in Hanne's county for over a century. A hiker tells her that he saw one by the reservoir, and she supposes it was a big dog. A week later a forestry worker who has never met the hiker and hasn't heard his story tells her that she saw a wolf by the same reservoir.  CLAIM: There is a wolf near the reservoir.
+  writer: Alone she would have put the second report down to a dog too, but after the first it tips her from doubt towards belief.
+  translation1 (yes): start 0.001, before 0.0692, after 0.545, last alone 0.215. A wolf is 1 in 1,000 after a century without one; there's a 5% chance of a big wolf-like dog around, which could fool both (the forestry worker less). Lying is rare. They haven't spoken to each other.
+  translation2 (yes): start 0.01, before 0.256, after 0.856, last alone 0.385. Prior 0.01 for a wolf. The two have no contact; in 15% of false cases a big dog or similar animal is there to fool both.
+
+M3  writer: same   translation1: same   translation2: same   plain1: same   plain2: same
+  Owen's cat is limping. His four-year-old, who has said this about every pet and toy she has treated this week, puts on a plastic stethoscope and announces that the cat has a broken leg. The vet then X-rays the cat and says that its leg is broken.  CLAIM: The cat's leg is broken.
+  writer: The child's announcement left him where he started, so the vet's word does all the work it would have done alone.
+  translation1 (yes): start 0.15, before 0.15, after 0.945, last alone 0.945. A limp is a break about 15% of the time. The child says it of every pet and toy (98%) either way; the X-ray is nearly always right.
+  translation2 (yes): start 0.25, before 0.254, after 0.971, last alone 0.97. Prior 0.25 for a broken leg in a limping cat. The child says it about everything (0.96 vs 0.94). The X-ray is reliable.
+
+M4  writer: less   translation1: less   translation2: less   plain1: less   plain2: less
+  A company's finance chief tells a board member that sales rose 8 percent last quarter. The sales director then tells her the same, and mentions that he took the figure from the finance chief's email that morning and hasn't looked at it himself.  CLAIM: Sales rose 8 percent last quarter.
+  writer: He is repeating the figure she has already had, whereas heard alone it would have been news to her.
+  translation1 (yes): start 0.1, before 0.833, after 0.833, last alone 0.833. Exactly 8 percent is 10% likely beforehand; the finance chief is mostly right, saying 8 wrongly 2% of the time. The sales director just passes on the email (95%), whatever the truth.
+  translation2 (yes): start 0.1, before 0.667, after 0.667, last alone 0.501. Prior 0.1 for exactly 8%. The finance chief is the origin; the sales director just repeats the chief's email, so he only says yes if the chief did.
+
+M5  writer: more   translation1: more   translation2: more   plain1: more   plain2: more
+  Rosa's bicycle has been stolen from outside a station in a big city. A man she has never met messages her to say that it's in the yard behind 4417 Alder Street, and she takes it for a prank. An hour later a woman with no link to him, who had not seen his message, writes to say that she's just spotted it behind 4417 Alder Street.  CLAIM: Rosa's bicycle is behind 4417 Alder Street.
+  writer: Two strangers would hardly hit on the same address by accident, so the second message carries far more than either would alone.
+  translation1 (yes): start 1e-05, before 0.182, after 0.833, last alone 0.286. Any one yard in a big city is about 1 in 100,000. If it's there, each stranger has a 2% chance of spotting it and writing. A prankster picking this address is about 1 in 2 million for him, 1 in 10 million for her; a lookalike bike there (0.02%) could mislead both.
+  translation2 (yes): start 0.0002, before 0.038, after 0.684, last alone 0.274. Prior 0.0002 for this address. A prank rarely names the right place; a coincidental second report of the same address is very unlikely, except a rare lookalike bike there.
+
+M6  writer: disputed   translation1: less   translation2: less   plain1: less   plain2: more
+  Ben's car is overheating. A garage he has used once before tells him that the head gasket has gone. He takes the car to another garage across town, says nothing about the first, and is told that the head gasket has gone.  CLAIM: The car's head gasket has gone.
+  writer: It depends how much he trusted the first garage: if he did, little was left to settle, and if he feared a con, the second is what convinces him.
+  translation1 (yes): start 0.15, before 0.608, after 0.843, last alone 0.608. 15% of overheating cars have a blown gasket. In 10% the fault is something else that looks like one, and each garage is fooled 40% of the time; otherwise each says gasket wrongly 5%. 'No' is naming another fault.
+  translation2 (yes): start 0.3, before 0.669, after 0.888, last alone 0.699. Prior 0.3. Garages upsell at times (0.1-0.15). In 35% of false cases another fault looks like a gasket failure and could fool both garages.
+
+M7  writer: disputed   translation1: same   translation2: more   plain1: less   plain2: less
+  In September 2011 the OPERA team announced that neutrinos sent from CERN to Italy had arrived sooner than light would have. In November the same team, using much shorter bursts of particles so as to rule out one possible mistake, announced the same result. A physicist who thinks it almost certainly wrong follows both. Nobody yet knew that the equipment had a badly connected cable.  CLAIM: The neutrinos travelled faster than light.
+  writer: The repeat removed one worry and so could add to the first, but it came from the same team and equipment and was open to the same hidden faults.
+  translation1 (yes): start 1e-06, before 0.000998, after 0.00141, last alone 0.00141. The physicist gives it 1 in a million. A hidden fault giving this result is about 1 in 1,000; 30% of such faults would be the kind the short bursts rule out, the other 70% would fool the same team again.
+  translation2 (yes): start 0.0001, before 0.0575, after 0.152, last alone 0.0575. Prior 0.0001 for faster-than-light. If false, a systematic fault (0.05%) would repeat in a rerun; random one-off glitches mostly would not. MISSING: The person doesn't know the cable fault; it appears only as a small chance of a systematic error that repeats.
+
+B1  writer: yes   translation1: yes   translation2: yes   plain1: yes   plain2: yes
+  Nadia asks her flatmate what he had for lunch. He says he had a cheese sandwich at his desk. He isn't a joker, and she can't think of any reason why he'd make it up.  CLAIM: Her flatmate had a cheese sandwich for lunch.
+  writer: It is an everyday thing he would know, told by someone with no reason to lie.
+  translation1 (yes): start 0.05, before 0.05, after 0.962, last alone 0.962. A cheese sandwich at his desk is 5% likely on a given day. He'd nearly always say so if he had one, and hardly ever otherwise (0.2%). 'No' is naming another lunch.
+  translation2 (yes): start 0.15, before 0.15, after 0.944, last alone 0.944. Prior 0.15 for cheese sandwich. A non-joker flatmate answers truthfully almost always; a false 'cheese sandwich' is a lie or slip about 1%.
+
+B2  writer: no   translation1: no   translation2: no   plain1: no   plain2: no
+  Walter, 78, gets a call from someone who sounds just like his grandson, crying, who says he's in jail after a crash and needs 6,000 dollars today. The caller begs him not to tell the boy's parents. The number isn't one Walter knows, and he hasn't rung his grandson back on his usual number.  CLAIM: Walter's grandson is in jail.
+  writer: Voices can be faked, the secrecy and hurry are signs of a common swindle, and one phone call would check it.
+  translation1 (yes): start 2e-05, before 2e-05, after 0.0196, last alone 0.0196. On a given day, a grandson in jail is about 1 in 50,000, and 10% of those would ring this way, from a strange number, begging for money and secrecy. A scam call with a convincing voice is about 1 in 10,000. These chances use what Walter can tell about the call.
+  translation2 (yes): start 0.0003, before 0.0003, after 0.0431, last alone 0.0431. Prior 0.0003 that this grandson is in jail needing 6,000 today. If true, a call like this has maybe 30% chance; if false, such scam calls reach him with about 0.2% chance.
+
+B3  writer: disputed   translation1: depends   translation2: depends   plain1: disputed   plain2: disputed
+  A shopkeeper was robbed by a man he had never seen before, who stood an arm's length away under bright lights for about two minutes. Five days later he picked the defendant out of a properly run line-up and said he was certain. There is no other evidence, and the defendant says he was at home alone. A juror has heard all this.  CLAIM: The defendant is the man who robbed the shop.
+  writer: It is about as good as one stranger's identification gets, yet confident witnesses in just this position have been wrong.
+  translation1 (yes): start 0.2, before 0.2, after 0.841, last alone 0.841. With no other evidence, 20% for someone the police put in a line-up. A good long view makes him pick the robber with certainty 70% of the time; he'd wrongly pick this man 3%. The defendant would deny it either way, slightly more if innocent.
+  translation2 (yes): start 0.35, before 0.35, after 0.868, last alone 0.868. Prior 0.35 for someone charged with nothing else against him. A confident ID of a clearly seen stranger at a fair line-up is right ~80% of the time; a wrong person is picked ~6%. The denial barely changes anything.
+
+B4  writer: no   translation1: no   translation2: no   plain1: no   plain2: no
+  In April 1983 the editors of the German magazine Stern were about to publish what they had been told were Hitler's diaries. Handwriting experts had said the writing matched samples they were given, and the historian Hugh Trevor-Roper had seen the volumes and accepted them. The reporter who had obtained them would not tell his editors who his supplier was, and full tests on the paper and ink had not come back. Nobody had told the editors that some of the samples used for comparison came from the same forger.  CLAIM: The diaries were written by Hitler.
+  writer: For so extraordinary a find, a hidden supplier and unfinished tests were gaps the editors knew about and should have waited on.
+  translation1 (yes): start 0.05, before 0.05, after 0.0528, last alone 0.0528. Sensational diaries like these are genuine perhaps 5% of the time. The experts' samples were partly forged, so they'd really match a fake 80% of the time, and the historian was swayed too; the editors would expect about 5% and 20%. The reporter's stand is entered as his account of the supplier: refusing is likelier with a fake (85% against 40%). Tests are pending either way.
+  translation2 (yes): start 0.05, before 0.05, after 0.147, last alone 0.147. Prior 0.05 that Stern had real diaries. Experts' match is rare for a forgery unless the comparison samples are tainted (10% of forgery cases); I used 'seems' for what the editors would expect (experts would catch a forgery). Trevor-Roper is fooled about half the time by a good forgery; a reporter who won't name his supplier is far likelier with a forgery. MISSING: The pending paper and ink tests are no evidence either way yet and are left out. The forger's tainted samples are a hidden cause.
+
+B5  writer: yes   translation1: yes   translation2: yes   plain1: yes   plain2: yes
+  Mei's period is two weeks late and she has been feeling sick in the mornings. She takes a home pregnancy test, following the instructions, and it's positive. Two days later she takes one of a different brand, and that's positive too.  CLAIM: Mei is pregnant.
+  writer: Two different reliable tests and two matching signs leave very little room for doubt.
+  translation1 (yes): start 0.6, before 0.6, after 0.999, last alone 0.999. A late period and morning sickness make it 60% already. Tests catch 97% and are wrong 1% of the time; a rare medical cause (0.2%) would fool both brands. 'No' is a negative result.
+  translation2 (yes): start 0.6, before 0.6, after 0.95, last alone 0.95. Prior 0.6 from late period and morning sickness. Home tests are very reliable. A second brand is mostly independent, but a shared cause such as a lost pregnancy or hormone treatment (15% of non-pregnant cases) can fool both.
+
+B6  writer: no   translation1: no   translation2: no   plain1: no   plain2: no
+  Greg, who feels well, has a routine screening test for a rare disease and it comes back positive. His doctor explains that about 1 in 1,000 people like him have the disease. She says the test catches nearly all of them, but also comes back positive for about 5 in every 100 people who don't have it. He hasn't had the follow-up test yet.  CLAIM: Greg has the disease.
+  writer: Of every thousand people like him about fifty healthy ones would test positive for each one who is ill.
+  translation1 (yes): start 0.001, before 0.001, after 0.0194, last alone 0.0194. The doctor's own figures: 1 in 1,000 have it and 5 in 100 without it test positive; 'nearly all' is taken as 99%.
+  translation2 (yes): start 0.001, before 0.001, after 0.0194, last alone 0.0194. Prior 0.001 from 1 in 1,000. Test catches 99% of cases and is positive for 5% of people without it.
+
+B7  writer: disputed   translation1: depends   translation2: depends   plain1: no   plain2: no
+  A tenant asks an AI system whether her landlord must give two months' notice where she lives. It says yes, names the law and the section, and links to the government page. She opens the link and sees that the law exists and is about renting, but finds the wording too dense to tell whether it says two months.  CLAIM: Her landlord must give her two months' notice.
+  writer: The answer is specific and partly checked, but the one part that matters is the part she couldn't confirm.
+  translation1 (poorly): start 0.35, before 0.35, after 0.829, last alone 0.829. Two months is a common rule but far from universal (35%). The AI is right about 90% of the time; it would wrongly say yes while citing a real, relevant law 10%. The page is silent as far as she can make out, equally often either way. MISSING: There's no place for a partial check: the page confirms that the law exists and is about renting but not what it says. That is folded into the AI's error rate.
+  translation2 (poorly): start 0.35, before 0.35, after 0.633, last alone 0.633. Prior 0.35 that two months' notice is required. An AI that cites a real, relevant law and section will say yes 80% of the time if true but 25% if false, since it can name real laws wrongly. MISSING: She can't read the page, so whether the link supports the claim is unknown; the model only holds the AI's answer, with a real, relevant law behind it as a mild boost.
+
+B8  writer: disputed   translation1: yes   translation2: no   plain1: disputed   plain2: disputed
+  A scruffy old man on the next bar stool tells Chris that he once played a concert at Carnegie Hall. He tells it plainly, names the piece and the year, and changes the subject. Chris knows nothing about him and nothing about music. In fact the man had a long career as a concert pianist, and the barman, who knows this, doesn't hear the conversation.  CLAIM: The old man played a concert at Carnegie Hall.
+  writer: Some would take a plain, detailed account at its word, while others would want more than a stranger's say-so in a bar for something so unusual.
+  translation1 (yes): start 0.0005, before 0.0005, after 0.962, last alone 0.962. About 1 in 2,000 old men have played there in some concert, and 5% of them would bring it up. Chris would expect a false, plainly told claim of just this kind from about 3 strangers in 100,000; this man is in fact truthful, so really about 1 in a million. The barman says nothing to Chris, so he's left out.
+  translation2 (yes): start 0.003, before 0.003, after 0.131, last alone 0.131. Prior 0.003 that a random old man played there. People tell this story to strangers 20% of the time if true and 0.4% if untrue. The barman is silent in every row, so his silence tells Chris nothing. MISSING: The barman, who knows, can't be heard; he is in as a source who stays silent either way.
+
+translation1 N: right 7, opposite 0 , undecided 1 ['N6'] of 8 clear; left open 1 of 2 disputed
+translation1 W: right 4, opposite 2 ['W4', 'W7'], undecided 0  of 6 clear; left open 0 of 1 disputed
+translation1 M: right 5, opposite 0 , undecided 0  of 5 clear; left open 0 of 2 disputed
+translation1 B: right 5, opposite 0 , undecided 0  of 5 clear; left open 2 of 3 disputed
+translation1 old N: right 5, opposite 3 ['N2', 'N5', 'N7'], undecided 0  of 8 clear; left open 0 of 2 disputed
+translation2 N: right 8, opposite 0 , undecided 0  of 8 clear; left open 1 of 2 disputed
+translation2 W: right 4, opposite 2 ['W1', 'W4'], undecided 0  of 6 clear; left open 0 of 1 disputed
+translation2 M: right 5, opposite 0 , undecided 0  of 5 clear; left open 0 of 2 disputed
+translation2 B: right 5, opposite 0 , undecided 0  of 5 clear; left open 2 of 3 disputed
+translation2 old N: right 7, opposite 1 ['N7'], undecided 0  of 8 clear; left open 0 of 2 disputed
+plain1 N: right 8, opposite 0 , undecided 0  of 8 clear; left open 2 of 2 disputed
+plain1 W: right 6, opposite 0 , undecided 0  of 6 clear; left open 0 of 1 disputed
+plain1 M: right 5, opposite 0 , undecided 0  of 5 clear; left open 0 of 2 disputed
+plain1 B: right 5, opposite 0 , undecided 0  of 5 clear; left open 2 of 3 disputed
+plain2 N: right 8, opposite 0 , undecided 0  of 8 clear; left open 0 of 2 disputed
+plain2 W: right 6, opposite 0 , undecided 0  of 6 clear; left open 1 of 1 disputed
+plain2 M: right 5, opposite 0 , undecided 0  of 5 clear; left open 0 of 2 disputed
+plain2 B: right 5, opposite 0 , undecided 0  of 5 clear; left open 2 of 3 disputed
+PASS MARK for how much: met
+same answer, translation1 and translation2: 25 of 32
+same answer, translation1 and plain1: 23 of 32
+same answer, translation1 and plain2: 22 of 32
+same answer, translation2 and plain1: 24 of 32
+same answer, translation2 and plain2: 23 of 32
+same answer, plain1 and plain2: 28 of 32

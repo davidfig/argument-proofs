@@ -1,0 +1,162 @@
+[
+  {
+    "id": "N1",
+    "verdict": "yes",
+    "why": "He looked for himself and reported something specific that will cost him money, so he has no motive to invent it."
+  },
+  {
+    "id": "N2",
+    "verdict": "no",
+    "why": "It is the same agency story reprinted, so it adds nothing he hadn't already read."
+  },
+  {
+    "id": "N3",
+    "verdict": "yes",
+    "why": "The pattern was predicted in advance by the claim and would be a surprising coincidence otherwise."
+  },
+  {
+    "id": "N4",
+    "verdict": "disputed",
+    "why": "A confession normally counts, but one drawn out by eleven hours without a lawyer, retracted and containing nothing new may count for almost nothing, and people would split on that."
+  },
+  {
+    "id": "N5",
+    "verdict": "no",
+    "why": "It repeats itself without checking and says the same about nearly everything, so the reassurance carries no information."
+  },
+  {
+    "id": "N6",
+    "verdict": "yes",
+    "why": "A local driver's hazy recollection is weak, but it is some reason and worth mentioning when nothing else is known."
+  },
+  {
+    "id": "N7",
+    "verdict": "no",
+    "why": "He is paid to sell and says the same of other mattresses, so he would say it whether or not it was true."
+  },
+  {
+    "id": "N8",
+    "verdict": "yes",
+    "why": "She was there, and admitting a serious mistake unprompted goes strongly against her own interest."
+  },
+  {
+    "id": "N9",
+    "verdict": "disputed",
+    "why": "To the jurors it was an apparently authoritative figure, but it was badly derived and doesn't by itself show murder, so people would differ on whether it was a reason."
+  },
+  {
+    "id": "N10",
+    "verdict": "no",
+    "why": "Pointedly praising only trivial things when asked about research suggests the supervisor has nothing good to say about it."
+  },
+  {
+    "id": "W1",
+    "verdict": "full",
+    "why": "The postman answered from his own knowledge without knowing anyone had been asked."
+  },
+  {
+    "id": "W2",
+    "verdict": "less",
+    "why": "The second examiner knew the first conclusion and was likely to be swayed towards it."
+  },
+  {
+    "id": "W3",
+    "verdict": "less",
+    "why": "Priti is only passing on what Dana said, so her word adds nothing of its own."
+  },
+  {
+    "id": "W4",
+    "verdict": "more",
+    "why": "A critic who set out to fix the earlier work's supposed faults and still got the same answer is more convincing than a team with nothing to challenge."
+  },
+  {
+    "id": "W5",
+    "verdict": "less",
+    "why": "He examined her himself, but having read the first surgeon's letter he may have been nudged towards agreeing."
+  },
+  {
+    "id": "W6",
+    "verdict": "less",
+    "why": "Both chatbots got the name from the same mistaken page, so the second is not a separate check."
+  },
+  {
+    "id": "W7",
+    "verdict": "full",
+    "why": "The clerk read the date from the certificate itself, so the brother's suggestion made no difference."
+  },
+  {
+    "id": "M1",
+    "verdict": "less",
+    "why": "Kofi was already almost certain from the screen and app, so there was little room left to move."
+  },
+  {
+    "id": "M2",
+    "verdict": "more",
+    "why": "Alone she would probably have dismissed it as a dog too, but two unconnected sightings at the same place make each other much more believable."
+  },
+  {
+    "id": "M3",
+    "verdict": "same",
+    "why": "The child says this about everything, so her announcement left Owen where he was and the X-ray does all the work."
+  },
+  {
+    "id": "M4",
+    "verdict": "less",
+    "why": "The sales director is only repeating the finance chief's figure, so hearing it again adds almost nothing."
+  },
+  {
+    "id": "M5",
+    "verdict": "more",
+    "why": "One stranger's message looks like a prank, but a second unconnected person naming the same exact address is very hard to explain by chance."
+  },
+  {
+    "id": "M6",
+    "verdict": "less",
+    "why": "The second garage is a real independent check, but the first had already made Ben fairly sure, so there was less distance to go."
+  },
+  {
+    "id": "M7",
+    "verdict": "less",
+    "why": "The same team with mostly the same equipment could be repeating the same hidden error, so the rerun only removes one worry and adds less than it would as first news."
+  },
+  {
+    "id": "B1",
+    "verdict": "yes",
+    "why": "It is an ordinary claim from someone who would know and has no reason to lie."
+  },
+  {
+    "id": "B2",
+    "verdict": "no",
+    "why": "It has the marks of a common scam, and he hasn't made the easy check of ringing his grandson."
+  },
+  {
+    "id": "B3",
+    "verdict": "disputed",
+    "why": "The view was good and the line-up fair, but a single confident identification of a stranger can be wrong, and people differ on whether it is enough alone."
+  },
+  {
+    "id": "B4",
+    "verdict": "no",
+    "why": "For so extraordinary a find, a secret supplier and unfinished tests on paper and ink are reasons to wait."
+  },
+  {
+    "id": "B5",
+    "verdict": "yes",
+    "why": "Two positive tests of different brands on top of a late period and sickness leave little real doubt."
+  },
+  {
+    "id": "B6",
+    "verdict": "no",
+    "why": "With a disease this rare, most positives are false alarms, so he probably doesn't have it."
+  },
+  {
+    "id": "B7",
+    "verdict": "no",
+    "why": "The link shows only that the law exists, and she couldn't confirm the two-month detail that matters."
+  },
+  {
+    "id": "B8",
+    "verdict": "disputed",
+    "why": "He tells it plainly with details and no evident motive, but it is an unusual boast from an unknown stranger in a bar, so people would differ."
+  }
+]

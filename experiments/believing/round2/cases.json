@@ -1,0 +1,194 @@
+[
+  {
+    "id": "N1",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "Priya has a brown stain spreading across her kitchen ceiling and suspects the flat above. The upstairs neighbour, who would have to pay for the repair, goes to look and comes back to say that the seal around his shower tray has split and the floor under it is soaked.",
+    "claim": "The water is coming from the upstairs shower."
+  },
+  {
+    "id": "N2",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "Over breakfast Tom reads in the regional paper that a bridge on his route will close in March, in a story credited to a national news agency. At work he opens a different paper's website and finds the same agency's story, word for word, under the same credit. He has no idea whether either paper checked it.",
+    "claim": "The bridge will close in March."
+  },
+  {
+    "id": "N3",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "In 1966 a geologist who doubts that the sea floor spreads is shown a magnetic record made by the research ship Eltanin across a ridge in the South Pacific. The pattern on one side of the ridge is very nearly a mirror image of the pattern on the other. Supporters of spreading had said beforehand that new rock moving away from a ridge on both sides should leave a pattern like that.",
+    "claim": "The sea floor spreads outward from ocean ridges."
+  },
+  {
+    "id": "N4",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "A juror has heard that a nineteen-year-old was seen near a warehouse on the night it burned down. She then hears that he confessed after eleven hours of questioning without a lawyer, and took it back the next morning. The confession contained no detail that the police didn't already know.",
+    "claim": "The nineteen-year-old set the fire."
+  },
+  {
+    "id": "N5",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "Marcus asks a chatbot which year his town's library opened, and it says 1911. He types 'Are you sure?' and it replies 'Yes, I'm confident the library opened in 1911.' It doesn't look anything up or give a source, and he has noticed before that it says this about nearly everything.",
+    "claim": "The library opened in 1911."
+  },
+  {
+    "id": "N6",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "Lena is planning Monday dinner at a small restaurant whose website doesn't list its hours. Her taxi driver, making conversation, says he thinks it's shut on Mondays, though it's a while since he drove anyone there.",
+    "claim": "The restaurant is closed on Mondays."
+  },
+  {
+    "id": "N7",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "A couple are trying mattresses in a shop. The salesman, who earns commission, tells them that the one they are lying on is the best mattress for bad backs on the market. They heard him say the same to the previous customers about a different mattress.",
+    "claim": "This is the best mattress on the market for bad backs."
+  },
+  {
+    "id": "N8",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "A hospital is working out why a patient became unwell overnight. The chart shows the right dose was given. Then the night nurse comes forward, unprompted and in tears, and says she misread the pump and gave ten times the dose.",
+    "claim": "The patient was given too much of the drug."
+  },
+  {
+    "id": "N9",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "At Sally Clark's trial in England in 1999, jurors had heard disputed medical evidence about the deaths of her two baby sons. Then a well-known children's doctor told them that the chance of two cot deaths in a family like hers was about 1 in 73 million. Jurors were not in a position to see that the figure had been reached by treating the two deaths as unconnected, which statisticians later criticised publicly.",
+    "claim": "Sally Clark killed her sons."
+  },
+  {
+    "id": "N10",
+    "question": "Is the last thing they hear a reason to believe the claim, worth mentioning to someone deciding what to believe?",
+    "text": "A head of department is hiring a researcher, and the applicant's CV looks good. She phones his supervisor of four years and asks how good his research is. After a pause the supervisor says, 'He's always on time, and he has very neat handwriting,' and adds nothing when invited to.",
+    "claim": "The applicant is an excellent researcher."
+  },
+  {
+    "id": "W1",
+    "question": "Taken as a piece of evidence, is the second source's word as good as it would have been if nobody had spoken first?",
+    "text": "Two walkers are lost in a town they don't know. A woman at a bus stop tells them the station is left at the church. Two streets on, out of her sight and hearing, they ask a postman where the station is, without saying they've already asked, and he says left at the church.",
+    "claim": "The station is left at the church."
+  },
+  {
+    "id": "W2",
+    "question": "Taken as a piece of evidence, is the second source's word as good as it would have been if nobody had spoken first?",
+    "text": "After the 2004 Madrid train bombings, an FBI fingerprint examiner concluded that a print on a bag of detonators belonged to Brandon Mayfield, a lawyer in Oregon. A second FBI examiner, who knew what the first had concluded, was asked to verify it and agreed. An official reading the file sees both names on it.",
+    "claim": "The print on the bag is Brandon Mayfield's."
+  },
+  {
+    "id": "W3",
+    "question": "Taken as a piece of evidence, is the second source's word as good as it would have been if nobody had spoken first?",
+    "text": "Dana tells Joe that their old teacher Mr Okafor has retired. That evening Priti tells Joe the same thing. When he asks how she knows, she says, 'Dana told me at lunch.'",
+    "claim": "Mr Okafor has retired."
+  },
+  {
+    "id": "W4",
+    "question": "Taken as a piece of evidence, is the second source's word as good as it would have been if nobody had spoken first?",
+    "text": "Several research groups had reported that the world's land had warmed since the 1950s. Richard Muller, a physicist who had openly criticised how such work was done, gathered his own team to go over the records again with new methods and deal with the complaints critics had raised. In 2011 the team reported warming very close to what the earlier groups had found. A newspaper reader follows all of this.",
+    "claim": "The world's land has warmed since the 1950s."
+  },
+  {
+    "id": "W5",
+    "question": "Taken as a piece of evidence, is the second source's word as good as it would have been if nobody had spoken first?",
+    "text": "A surgeon tells Ana that she needs her gallbladder out. She goes to a surgeon at another hospital, who reads the first one's letter before she comes in, then examines her, looks at the scans himself and says the same.",
+    "claim": "Ana needs her gallbladder removed."
+  },
+  {
+    "id": "W6",
+    "question": "Taken as a piece of evidence, is the second source's word as good as it would have been if nobody had spoken first?",
+    "text": "Sam asks a chatbot who designed a little-known railway station, and it names an architect. He asks a second chatbot, made by a different company, and gets the same name, so he feels he has checked. He doesn't know that both learned the name from the same mistaken web page, which is almost the only page about the station.",
+    "claim": "That architect designed the station."
+  },
+  {
+    "id": "W7",
+    "question": "Taken as a piece of evidence, is the second source's word as good as it would have been if nobody had spoken first?",
+    "text": "Ellie's brother tells her that their late grandmother was born in 1931. She rings the records office and says, 'My brother says 1931, is that right?' The clerk asks her to hold, finds the birth certificate and reads the date out to her from it: 4 June 1931.",
+    "claim": "Their grandmother was born in 1931."
+  },
+  {
+    "id": "M1",
+    "question": "How far does the second source change how sure the person is, next to how far it would have if they'd heard only the second?",
+    "text": "The departures screen at a well-run airport says that Kofi's flight leaves from gate 14, and it matches the airline's app. He walks there and asks the member of staff at the desk, who checks and says yes, this is the flight.",
+    "claim": "Kofi's flight leaves from gate 14."
+  },
+  {
+    "id": "M2",
+    "question": "How far does the second source change how sure the person is, next to how far it would have if they'd heard only the second?",
+    "text": "Nobody has recorded a wolf in Hanne's county for over a century. A hiker tells her that he saw one by the reservoir, and she supposes it was a big dog. A week later a forestry worker who has never met the hiker and hasn't heard his story tells her that she saw a wolf by the same reservoir.",
+    "claim": "There is a wolf near the reservoir."
+  },
+  {
+    "id": "M3",
+    "question": "How far does the second source change how sure the person is, next to how far it would have if they'd heard only the second?",
+    "text": "Owen's cat is limping. His four-year-old, who has said this about every pet and toy she has treated this week, puts on a plastic stethoscope and announces that the cat has a broken leg. The vet then X-rays the cat and says that its leg is broken.",
+    "claim": "The cat's leg is broken."
+  },
+  {
+    "id": "M4",
+    "question": "How far does the second source change how sure the person is, next to how far it would have if they'd heard only the second?",
+    "text": "A company's finance chief tells a board member that sales rose 8 percent last quarter. The sales director then tells her the same, and mentions that he took the figure from the finance chief's email that morning and hasn't looked at it himself.",
+    "claim": "Sales rose 8 percent last quarter."
+  },
+  {
+    "id": "M5",
+    "question": "How far does the second source change how sure the person is, next to how far it would have if they'd heard only the second?",
+    "text": "Rosa's bicycle has been stolen from outside a station in a big city. A man she has never met messages her to say that it's in the yard behind 4417 Alder Street, and she takes it for a prank. An hour later a woman with no link to him, who had not seen his message, writes to say that she's just spotted it behind 4417 Alder Street.",
+    "claim": "Rosa's bicycle is behind 4417 Alder Street."
+  },
+  {
+    "id": "M6",
+    "question": "How far does the second source change how sure the person is, next to how far it would have if they'd heard only the second?",
+    "text": "Ben's car is overheating. A garage he has used once before tells him that the head gasket has gone. He takes the car to another garage across town, says nothing about the first, and is told that the head gasket has gone.",
+    "claim": "The car's head gasket has gone."
+  },
+  {
+    "id": "M7",
+    "question": "How far does the second source change how sure the person is, next to how far it would have if they'd heard only the second?",
+    "text": "In September 2011 the OPERA team announced that neutrinos sent from CERN to Italy had arrived sooner than light would have. In November the same team, using much shorter bursts of particles so as to rule out one possible mistake, announced the same result. A physicist who thinks it almost certainly wrong follows both. Nobody yet knew that the equipment had a badly connected cable.",
+    "claim": "The neutrinos travelled faster than light."
+  },
+  {
+    "id": "B1",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Nadia asks her flatmate what he had for lunch. He says he had a cheese sandwich at his desk. He isn't a joker, and she can't think of any reason why he'd make it up.",
+    "claim": "Her flatmate had a cheese sandwich for lunch."
+  },
+  {
+    "id": "B2",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Walter, 78, gets a call from someone who sounds just like his grandson, crying, who says he's in jail after a crash and needs 6,000 dollars today. The caller begs him not to tell the boy's parents. The number isn't one Walter knows, and he hasn't rung his grandson back on his usual number.",
+    "claim": "Walter's grandson is in jail."
+  },
+  {
+    "id": "B3",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "A shopkeeper was robbed by a man he had never seen before, who stood an arm's length away under bright lights for about two minutes. Five days later he picked the defendant out of a properly run line-up and said he was certain. There is no other evidence, and the defendant says he was at home alone. A juror has heard all this.",
+    "claim": "The defendant is the man who robbed the shop."
+  },
+  {
+    "id": "B4",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "In April 1983 the editors of the German magazine Stern were about to publish what they had been told were Hitler's diaries. Handwriting experts had said the writing matched samples they were given, and the historian Hugh Trevor-Roper had seen the volumes and accepted them. The reporter who had obtained them would not tell his editors who his supplier was, and full tests on the paper and ink had not come back. Nobody had told the editors that some of the samples used for comparison came from the same forger.",
+    "claim": "The diaries were written by Hitler."
+  },
+  {
+    "id": "B5",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Mei's period is two weeks late and she has been feeling sick in the mornings. She takes a home pregnancy test, following the instructions, and it's positive. Two days later she takes one of a different brand, and that's positive too.",
+    "claim": "Mei is pregnant."
+  },
+  {
+    "id": "B6",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "Greg, who feels well, has a routine screening test for a rare disease and it comes back positive. His doctor explains that about 1 in 1,000 people like him have the disease. She says the test catches nearly all of them, but also comes back positive for about 5 in every 100 people who don't have it. He hasn't had the follow-up test yet.",
+    "claim": "Greg has the disease."
+  },
+  {
+    "id": "B7",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "A tenant asks an AI system whether her landlord must give two months' notice where she lives. It says yes, names the law and the section, and links to the government page. She opens the link and sees that the law exists and is about renting, but finds the wording too dense to tell whether it says two months.",
+    "claim": "Her landlord must give her two months' notice."
+  },
+  {
+    "id": "B8",
+    "question": "Is that enough for them to believe the claim?",
+    "text": "A scruffy old man on the next bar stool tells Chris that he once played a concert at Carnegie Hall. He tells it plainly, names the piece and the year, and changes the subject. Chris knows nothing about him and nothing about music. In fact the man had a long career as a concert pianist, and the barman, who knows this, doesn't hear the conversation.",
+    "claim": "The old man played a concert at Carnegie Hall."
+  }
+]

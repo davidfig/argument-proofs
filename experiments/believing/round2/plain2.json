@@ -1,0 +1,162 @@
+[
+ {
+  "id": "N1",
+  "verdict": "yes",
+  "why": "He speaks against his own interest, so it is credible."
+ },
+ {
+  "id": "N2",
+  "verdict": "no",
+  "why": "Both stories are the same agency copy, so the second adds nothing."
+ },
+ {
+  "id": "N3",
+  "verdict": "yes",
+  "why": "The mirror-image pattern was predicted by spreading and is a real test passed."
+ },
+ {
+  "id": "N4",
+  "verdict": "no",
+  "why": "A confession after long questioning, retracted and with no new detail, is weak evidence."
+ },
+ {
+  "id": "N5",
+  "verdict": "no",
+  "why": "Repeating the answer on request adds no evidence."
+ },
+ {
+  "id": "N6",
+  "verdict": "yes",
+  "why": "A vague recollection is weak but still nudges belief slightly."
+ },
+ {
+  "id": "N7",
+  "verdict": "no",
+  "why": "A commissioned salesman says the same to everyone, so it carries no information."
+ },
+ {
+  "id": "N8",
+  "verdict": "yes",
+  "why": "A tearful unprompted admission against her own interest is strong evidence."
+ },
+ {
+  "id": "N9",
+  "verdict": "no",
+  "why": "The figure rests on a flawed independence assumption and so misleads."
+ },
+ {
+  "id": "N10",
+  "verdict": "no",
+  "why": "Praising only trivial traits implies there is nothing good to say about his research."
+ },
+ {
+  "id": "W1",
+  "verdict": "full",
+  "why": "The two sources are independent and neither knew of the other."
+ },
+ {
+  "id": "W2",
+  "verdict": "less",
+  "why": "The second examiner was influenced by the first's conclusion."
+ },
+ {
+  "id": "W3",
+  "verdict": "less",
+  "why": "Priti's word is just Dana's repeated."
+ },
+ {
+  "id": "W4",
+  "verdict": "more",
+  "why": "A critic who set out to redo the work independently makes his confirmation stronger than a neutral second voice."
+ },
+ {
+  "id": "W5",
+  "verdict": "disputed",
+  "why": "He examined her himself but read the first letter, so people would disagree on how much it biased him."
+ },
+ {
+  "id": "W6",
+  "verdict": "less",
+  "why": "Both chatbots derive from the same mistaken page, so the agreement is worthless."
+ },
+ {
+  "id": "W7",
+  "verdict": "full",
+  "why": "The clerk read the date from the certificate, unaffected by her brother's claim."
+ },
+ {
+  "id": "M1",
+  "verdict": "less",
+  "why": "The first already made him very sure, so little room is left."
+ },
+ {
+  "id": "M2",
+  "verdict": "more",
+  "why": "Independent matching reports make each other more believable than the second alone."
+ },
+ {
+  "id": "M3",
+  "verdict": "same",
+  "why": "The child's word is worthless, so the vet moves him exactly as much alone."
+ },
+ {
+  "id": "M4",
+  "verdict": "less",
+  "why": "The second just repeats the first's source and adds nothing."
+ },
+ {
+  "id": "M5",
+  "verdict": "more",
+  "why": "Two unconnected people giving the same specific address corroborate strongly."
+ },
+ {
+  "id": "M6",
+  "verdict": "more",
+  "why": "Independent agreement from a second garage strengthens belief more than one opinion alone."
+ },
+ {
+  "id": "M7",
+  "verdict": "less",
+  "why": "The same team repeating the experiment shares the same hidden flaw, adding little."
+ },
+ {
+  "id": "B1",
+  "verdict": "yes",
+  "why": "An ordinary low-stakes claim from a trustworthy person is enough."
+ },
+ {
+  "id": "B2",
+  "verdict": "no",
+  "why": "Classic scam pattern with unverified caller and urgency."
+ },
+ {
+  "id": "B3",
+  "verdict": "disputed",
+  "why": "Good viewing conditions but eyewitness identification alone is contested."
+ },
+ {
+  "id": "B4",
+  "verdict": "no",
+  "why": "Unverified provenance and incomplete tests mean the evidence is insufficient."
+ },
+ {
+  "id": "B5",
+  "verdict": "yes",
+  "why": "Symptoms plus two positive tests make pregnancy very likely."
+ },
+ {
+  "id": "B6",
+  "verdict": "no",
+  "why": "With a 1-in-1,000 base rate, a positive means only about a 2 percent chance."
+ },
+ {
+  "id": "B7",
+  "verdict": "no",
+  "why": "She hasn't confirmed the key detail and AI citations can be wrong."
+ },
+ {
+  "id": "B8",
+  "verdict": "disputed",
+  "why": "A plain claim with no motive is plausible, but Chris has little to go on."
+ }
+]

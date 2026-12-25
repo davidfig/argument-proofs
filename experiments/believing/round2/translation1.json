@@ -1,0 +1,4692 @@
+[
+ {
+  "id": "N1",
+  "fits": "yes",
+  "missing": "",
+  "note": "Upstairs shower is one of several likely causes (35%). He'd own up 70% of the time if it were so; he has no reason to invent a fault he'd pay for (2%).",
+  "people": [
+   "upstairs neighbour"
+  ],
+  "rows": [
+   {
+    "chance": 0.24499999999999997,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.05250000000000001,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0525,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.44200000000000006,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.19499999999999995,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.013000000000000001,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N2",
+  "fits": "yes",
+  "missing": "",
+  "note": "A given bridge closing in a given month is 2% likely. Both papers can only print the story if the agency ran it (50% if true, 0.2% if not); each then prints it half the time, a shade less if false in case it checked.",
+  "people": [
+   "regional paper",
+   "second paper's website"
+  ],
+  "rows": [
+   {
+    "chance": 0.0125,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0025,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0025,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0025,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.978580225,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.000488775,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.000488775,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.000442225,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N3",
+  "fits": "yes",
+  "missing": "",
+  "note": "The doubter gives spreading 15%. 'Yes' is a clear mirror pattern, likely if it's so (70%) and a rare fluke otherwise (2%); 'no' is a clearly lopsided one, 'silent' an unclear one.",
+  "people": [
+   "Eltanin magnetic record"
+  ],
+  "rows": [
+   {
+    "chance": 0.105,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.030000000000000006,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.015,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.425,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.408,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.017,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N4",
+  "fits": "yes",
+  "missing": "",
+  "note": "The confession is split into confessing, standing by it or taking it back next morning, and whether it held anything only the culprit would know (silent if not). Eleven hours without a lawyer makes false confessions fairly common (15%, against 45% if guilty); innocent people take it back more often (90% against 50%), and guilty ones would give inside detail 40% of the time against 5%. He starts at 10%.",
+  "people": [
+   "person who saw him nearby",
+   "his confession",
+   "what he said next morning",
+   "inside detail in the confession"
+  ],
+  "rows": [
+   {
+    "chance": 0.033,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.022000000000000006,
+    "so": true,
+    "says": [
+     "silent",
+     "no",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.008100000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.008100000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.005400000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.005400000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.005400000000000001,
+    "so": true,
+    "says": [
+     "silent",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.005400000000000001,
+    "so": true,
+    "says": [
+     "silent",
+     "yes",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0036000000000000008,
+    "so": true,
+    "says": [
+     "silent",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0036000000000000008,
+    "so": true,
+    "says": [
+     "silent",
+     "yes",
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.6120000000000001,
+    "so": false,
+    "says": [
+     "silent",
+     "no",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.15300000000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.09234,
+    "so": false,
+    "says": [
+     "silent",
+     "yes",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.023085,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.010259999999999998,
+    "so": false,
+    "says": [
+     "silent",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.004860000000000001,
+    "so": false,
+    "says": [
+     "silent",
+     "yes",
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0025649999999999996,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0012150000000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0005399999999999999,
+    "so": false,
+    "says": [
+     "silent",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00013499999999999997,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null,
+   null,
+   null
+  ],
+  "now": [
+   null,
+   "yes",
+   "no",
+   "silent"
+  ]
+ },
+ {
+  "id": "N5",
+  "fits": "yes",
+  "missing": "",
+  "note": "1911 is one of many possible years (1%); the chatbot gets such a thing right half the time and lands on 1911 by mistake 0.5% of the time. Asked if it's sure, it repeats itself nearly always, right (97%) or wrong (95%). 'No' is another year.",
+  "people": [
+   "chatbot's first answer",
+   "chatbot asked if it's sure"
+  ],
+  "rows": [
+   {
+    "chance": 0.00485,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00485,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00015000000000000015,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00015,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.984754485,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0047025,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.000295515,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0002475000000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N6",
+  "fits": "yes",
+  "missing": "",
+  "note": "Many small restaurants shut on Mondays (35%). The driver has a vague, dated memory: he'd say shut half the time if it is, 15% if it isn't.",
+  "people": [
+   "taxi driver"
+  ],
+  "rows": [
+   {
+    "chance": 0.175,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.1575,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.017499999999999998,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.39,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.1625,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0975,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N7",
+  "fits": "yes",
+  "missing": "",
+  "note": "One mattress among many (2%). He says it of whichever one the customer is lying on, so equally often (90%) whether or not it's so.",
+  "people": [
+   "salesman"
+  ],
+  "rows": [
+   {
+    "chance": 0.018000000000000002,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0019999999999999996,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.882,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.09799999999999998,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "N8",
+  "fits": "yes",
+  "missing": "",
+  "note": "An overdose is one of many causes (10%). After a misreading the chart would still usually show the right dose (90%). She'd come forward 40% of the time if so, and almost never if not (0.1%).",
+  "people": [
+   "chart",
+   "night nurse"
+  ],
+  "rows": [
+   {
+    "chance": 0.045000000000000005,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.036000000000000004,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.009000000000000001,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.005000000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.004000000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0010000000000000002,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.8059499999999999,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.08865450000000001,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.004050000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0008955,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0004455,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 4.5e-06,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "no",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N9",
+  "fits": "yes",
+  "missing": "",
+  "note": "Jurors start at 30%; the disputed medical evidence leans towards guilt (60% against 35%). The doctor's figure came from treating the deaths as unconnected, so he'd really have given it either way (90%); jurors would expect such an expert to say it far more if she did it (80%) than if she didn't (5%).",
+  "people": [
+   "disputed medical evidence",
+   "children's doctor's figure"
+  ],
+  "rows": [
+   {
+    "chance": 0.144,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.096,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.017999999999999995,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.01799999999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.011999999999999997,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.011999999999999993,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.27299999999999996,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.14699999999999996,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.11374999999999999,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.06124999999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.045499999999999985,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.02449999999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.02275,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.012249999999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "N10",
+  "fits": "yes",
+  "missing": "",
+  "note": "With a good CV, 30% are excellent. Dodging the question for punctuality and handwriting counts as saying nothing about the research: rare from a supervisor of an excellent researcher (5%), common for a weaker one (55%).",
+  "people": [
+   "supervisor"
+  ],
+  "rows": [
+   {
+    "chance": 0.279,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.014999999999999984,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.006,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.38499999999999995,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.21,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.105,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "silent"
+  ]
+ },
+ {
+  "id": "W1",
+  "fits": "yes",
+  "missing": "",
+  "note": "20% before asking, among possible routes. Locals are usually right, the postman more so; he didn't hear her, so their answers are independent.",
+  "people": [
+   "woman at bus stop",
+   "postman"
+  ],
+  "rows": [
+   {
+    "chance": 0.1615,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.019000000000000003,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.009500000000000001,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.006800000000000007,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0017000000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0008000000000000011,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00040000000000000045,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00020000000000000006,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0001,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.558,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.1488,
+    "so": false,
+    "says": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.037200000000000004,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.02999999999999996,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.012,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.007999999999999988,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0031999999999999997,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.001999999999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0008,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W2",
+  "fits": "yes",
+  "missing": "",
+  "note": "Mayfield was a close-looking candidate, so 10%. The first examiner is rarely wrong (1%). The second, knowing the first's view, would really go along with a wrong match about 80% of the time; an official who sees only two names would expect a mostly separate check (5%).",
+  "people": [
+   "first FBI examiner",
+   "second FBI examiner"
+  ],
+  "rows": [
+   {
+    "chance": 0.09215000000000001,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0027118644067796634,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0012881355932203402,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0012881355932203402,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0009500000000000009,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0006118644067796617,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0005000000000000004,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0005000000000000003,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.88209,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.004455000000000001,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.004066265060240964,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.002683734939759042,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0026837349397590363,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0017999999999999997,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0017712650602409678,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00045000000000000004,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W3",
+  "fits": "yes",
+  "missing": "",
+  "note": "An old teacher having retired is 10% likely unprompted; Dana would mention it half the time if so, 1% if not. Priti only passes on what Dana said, half the time, whether or not it's true.",
+  "people": [
+   "Dana",
+   "Priti"
+  ],
+  "rows": [
+   {
+    "chance": 0.05,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.025,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.025,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.891,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0045000000000000005,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0045000000000000005,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W4",
+  "fits": "yes",
+  "missing": "",
+  "note": "The reader starts at 50%; the earlier groups are grouped as one. If there was no warming, 8% chance the shared records were misleading: the groups would then nearly all be fooled (95%) and Muller, a critic with new methods, half the time. Otherwise each goes wrong 3% of the time.",
+  "people": [
+   "earlier research groups (as one)",
+   "Muller's team"
+  ],
+  "rows": [
+   {
+    "chance": 0.44175,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.018999999999999975,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.01860000000000002,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.014249999999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0046500000000000005,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0007999999999999999,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0006000000000000006,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00019999999999999977,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00015,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.33136000000000004,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.07101999999999997,
+    "so": false,
+    "says": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.02762,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.025799999999999983,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.019414,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.011240000000000002,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.005633999999999995,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0047659999999999985,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.003146,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W5",
+  "fits": "yes",
+  "missing": "",
+  "note": "She has symptoms, so 40%. The second surgeon examines her and the scans himself, but the letter sways him somewhat: he'd wrongly agree 25% of the time after a wrong yes, against 6% after a no. Ana is taken to know that surgeons see the letter.",
+  "people": [
+   "first surgeon",
+   "second surgeon"
+  ],
+  "rows": [
+   {
+    "chance": 0.33480000000000004,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.029999999999999995,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.025199999999999986,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.009999999999999998,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.47939999999999994,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.06749999999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.030599999999999995,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0225,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W6",
+  "fits": "yes",
+  "missing": "",
+  "note": "A particular architect is 1% likely beforehand. Both chatbots really repeat one web page (90% each), which names him 85% of the time if it's so and 0.2% if not. Sam expects separate answers, each right 75% of the time and landing on this name wrongly 0.5%.",
+  "people": [
+   "first chatbot",
+   "second chatbot"
+  ],
+  "rows": [
+   {
+    "chance": 0.005625,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0006124439999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0006124439999999999,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.000548561592154686,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.000548561592154686,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0003753493052224851,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0003753493052224851,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.000225,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00015555,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00015555,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00015,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00015,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 8.725599999999997e-05,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 7.783582275561416e-05,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 7.783582275561416e-05,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 5.325859923583915e-05,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 5.325859923583915e-05,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 2.276955131141447e-05,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 2.276955131141447e-05,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 2.276955131141447e-05,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 2.276955131141447e-05,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 7.211170179400019e-06,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 4.934191083351767e-06,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 3.230789004273491e-06,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 3.230789004273491e-06,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 3.230789004273491e-06,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 3.230789004273491e-06,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 2.993193686241346e-07,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 2.993193686241346e-07,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.556875,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.12429608400000004,
+    "so": false,
+    "says": [
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.12429608400000004,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.057041171343863335,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.057041171343863335,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0373933858222983,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.021654262080000007,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0019772856138503803,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0019772856138503803,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.001715274,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.001715274,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0007699711311370813,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0007699711311370813,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ],
+    "seems": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0005752446561366206,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0005752446561366206,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00043501392,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00043501392,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0003771020977016826,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 2.4750000000000002e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 1.9940386149619562e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 1.9940386149619562e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 7.764948862918573e-06,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 7.764948862918573e-06,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "silent",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "W7",
+  "fits": "yes",
+  "missing": "",
+  "note": "1931 is one of about ten plausible years (10%). The brother is usually right. The clerk reads from the certificate, so almost never wrong (0.2%), a touch more if primed with the wrong year (0.5%).",
+  "people": [
+   "brother",
+   "records clerk"
+  ],
+  "rows": [
+   {
+    "chance": 0.083725,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.014745000000000003,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0008500000000000011,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00042500000000000003,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00015000000000000029,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00010500000000000002,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.862524,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.026595,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.008730000000000009,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.001746,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0002700000000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.000135,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M1",
+  "fits": "yes",
+  "missing": "",
+  "note": "About 40 gates (2.5%). Screen and app share the airline's feed, so they count as one source, wrong about 14 0.1% of the time. The desk checks, but may see the same stale feed, so it would back a wrong screen 5% of the time and otherwise err 0.05%.",
+  "people": [
+   "screen and airline app (as one)",
+   "staff at the desk"
+  ],
+  "rows": [
+   {
+    "chance": 0.024626250000000002,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0002487500000000002,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00012375000000000013,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 1.2500000000000024e-06,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.9735379875,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00092625,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00048701250000000005,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 4.875e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M2",
+  "fits": "yes",
+  "missing": "",
+  "note": "A wolf is 1 in 1,000 after a century without one; there's a 5% chance of a big wolf-like dog around, which could fool both (the forestry worker less). Lying is rare. They haven't spoken to each other.",
+  "people": [
+   "hiker",
+   "forestry worker"
+  ],
+  "rows": [
+   {
+    "chance": 0.00056,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00024,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00014,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 6e-05,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9952653189799999,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0026397810200000003,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00104488102,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 5.001898e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M3",
+  "fits": "yes",
+  "missing": "",
+  "note": "A limp is a break about 15% of the time. The child says it of every pet and toy (98%) either way; the X-ray is nearly always right.",
+  "people": [
+   "four-year-old",
+   "vet with X-ray"
+  ],
+  "rows": [
+   {
+    "chance": 0.14259,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00294,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0029100000000000024,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0014700000000000039,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 6.000000000000005e-05,
+    "so": true,
+    "says": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 3.0000000000000106e-05,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.80801,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.016660000000000015,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.016490000000000015,
+    "so": false,
+    "says": [
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.008329999999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0003400000000000006,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00017000000000000015,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M4",
+  "fits": "yes",
+  "missing": "",
+  "note": "Exactly 8 percent is 10% likely beforehand; the finance chief is mostly right, saying 8 wrongly 2% of the time. The sales director just passes on the email (95%), whatever the truth.",
+  "people": [
+   "finance chief",
+   "sales director"
+  ],
+  "rows": [
+   {
+    "chance": 0.0855,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.009499999999999998,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.004500000000000004,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0005000000000000003,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.8379,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.04410000000000004,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0171,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0009000000000000008,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M5",
+  "fits": "yes",
+  "missing": "",
+  "note": "Any one yard in a big city is about 1 in 100,000. If it's there, each stranger has a 2% chance of spotting it and writing. A prankster picking this address is about 1 in 2 million for him, 1 in 10 million for her; a lookalike bike there (0.02%) could mislead both.",
+  "people": [
+   "man who messaged",
+   "woman who wrote"
+  ],
+  "rows": [
+   {
+    "chance": 9.604e-06,
+    "so": true,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 1.96e-07,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 1.96e-07,
+    "so": true,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 4e-09,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9999886009260501,
+    "so": false,
+    "says": [
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 8.990949500105e-07,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 4.991789500105e-07,
+    "so": false,
+    "says": [
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 8.000499895e-10,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M6",
+  "fits": "yes",
+  "missing": "",
+  "note": "15% of overheating cars have a blown gasket. In 10% the fault is something else that looks like one, and each garage is fooled 40% of the time; otherwise each says gasket wrongly 5%. 'No' is naming another fault.",
+  "people": [
+   "first garage",
+   "second garage"
+  ],
+  "rows": [
+   {
+    "chance": 0.09600000000000002,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.023999999999999997,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.023999999999999997,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.005999999999999997,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.712875,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.059625000000000004,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.059625000000000004,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.017875000000000005,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "M7",
+  "fits": "yes",
+  "missing": "",
+  "note": "The physicist gives it 1 in a million. A hidden fault giving this result is about 1 in 1,000; 30% of such faults would be the kind the short bursts rule out, the other 70% would fool the same team again.",
+  "people": [
+   "OPERA, September",
+   "OPERA, November"
+  ],
+  "rows": [
+   {
+    "chance": 8.55e-07,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 9.499999999999996e-08,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 4.500000000000004e-08,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 5.000000000000003e-09,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.9990299029700969,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.000603899397098999,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.000297098701902001,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 6.809893090200098e-05,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   "yes",
+   null
+  ],
+  "now": [
+   null,
+   "yes"
+  ]
+ },
+ {
+  "id": "B1",
+  "fits": "yes",
+  "missing": "",
+  "note": "A cheese sandwich at his desk is 5% likely on a given day. He'd nearly always say so if he had one, and hardly ever otherwise (0.2%). 'No' is naming another lunch.",
+  "people": [
+   "flatmate"
+  ],
+  "rows": [
+   {
+    "chance": 0.0485,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0015000000000000013,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.9196,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.028500000000000025,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0019,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B2",
+  "fits": "yes",
+  "missing": "",
+  "note": "On a given day, a grandson in jail is about 1 in 50,000, and 10% of those would ring this way, from a strange number, begging for money and secrecy. A scam call with a convincing voice is about 1 in 10,000. These chances use what Walter can tell about the call.",
+  "people": [
+   "caller"
+  ],
+  "rows": [
+   {
+    "chance": 1.8e-05,
+    "so": true,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 2.0000000000000003e-06,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.999880002,
+    "so": false,
+    "says": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 9.9998e-05,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B3",
+  "fits": "yes",
+  "missing": "",
+  "note": "With no other evidence, 20% for someone the police put in a line-up. A good long view makes him pick the robber with certainty 70% of the time; he'd wrongly pick this man 3%. The defendant would deny it either way, slightly more if innocent.",
+  "people": [
+   "shopkeeper",
+   "defendant"
+  ],
+  "rows": [
+   {
+    "chance": 0.126,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.054000000000000006,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.013999999999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.006,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.76824,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.02376,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00776,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00023999999999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "no"
+  ]
+ },
+ {
+  "id": "B4",
+  "fits": "yes",
+  "missing": "",
+  "note": "Sensational diaries like these are genuine perhaps 5% of the time. The experts' samples were partly forged, so they'd really match a fake 80% of the time, and the historian was swayed too; the editors would expect about 5% and 20%. The reporter's stand is entered as his account of the supplier: refusing is likelier with a fake (85% against 40%). Tests are pending either way.",
+  "people": [
+   "handwriting experts",
+   "Trevor-Roper",
+   "reporter on who the supplier is",
+   "paper and ink tests"
+  ],
+  "rows": [
+   {
+    "chance": 0.018144000000000004,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.012096000000000003,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.004536,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0032400000000000003,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0030239999999999998,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00216,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0012599999999999998,
+    "so": true,
+    "says": [
+     "no",
+     "yes",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0012599999999999998,
+    "so": true,
+    "says": [
+     "no",
+     "no",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0008399999999999999,
+    "so": true,
+    "says": [
+     "no",
+     "yes",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0008399999999999999,
+    "so": true,
+    "says": [
+     "no",
+     "no",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00081,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0005399999999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00022499999999999997,
+    "so": true,
+    "says": [
+     "no",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00022499999999999997,
+    "so": true,
+    "says": [
+     "no",
+     "no",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00021600000000000002,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00014999999999999996,
+    "so": true,
+    "says": [
+     "no",
+     "yes",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00014999999999999996,
+    "so": true,
+    "says": [
+     "no",
+     "no",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00014400000000000003,
+    "so": true,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 5.4e-05,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 3.6e-05,
+    "so": true,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 1.4999999999999999e-05,
+    "so": true,
+    "says": [
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 1.4999999999999999e-05,
+    "so": true,
+    "says": [
+     "no",
+     "no",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 9.999999999999999e-06,
+    "so": true,
+    "says": [
+     "no",
+     "yes",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 9.999999999999999e-06,
+    "so": true,
+    "says": [
+     "no",
+     "no",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.2875087599999999,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.20256299,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.12209399999999997,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.05134084999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.05073683999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0361719625,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.03574641,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.027132000000000003,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.021802499999999995,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.021545999999999996,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.013565999999999996,
+    "so": false,
+    "says": [
+     "no",
+     "yes",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.010943239999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.009060149999999998,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.007710010000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.006783000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "silent",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0063832875,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.004845000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.004788000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.003847499999999999,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.003422723333333333,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0024224999999999997,
+    "so": false,
+    "says": [
+     "no",
+     "yes",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.002411464166666667,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0023939999999999994,
+    "so": false,
+    "says": [
+     "no",
+     "yes",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.00195415,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00193116,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0014534999999999997,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0013767875000000006,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0013605900000000005,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0012112500000000003,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "silent",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0011970000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "silent"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0008550000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0006040099999999999,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.0004274999999999999,
+    "so": false,
+    "says": [
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00042555250000000006,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00034484999999999995,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0003230000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00025649999999999995,
+    "so": false,
+    "says": [
+     "no",
+     "no",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "no",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00024296250000000006,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00021375000000000002,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00016149999999999997,
+    "so": false,
+    "says": [
+     "no",
+     "yes",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00013027666666666667,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 9.178583333333337e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 8.075000000000002e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "silent",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "silent",
+     "yes"
+    ]
+   },
+   {
+    "chance": 5.700000000000001e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "no",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 2.8499999999999995e-05,
+    "so": false,
+    "says": [
+     "no",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 2.299e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "no",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 1.6197500000000005e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "no",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 1.4250000000000002e-05,
+    "so": false,
+    "says": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    "seems": [
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "yes",
+   "silent",
+   "silent"
+  ]
+ },
+ {
+  "id": "B5",
+  "fits": "yes",
+  "missing": "",
+  "note": "A late period and morning sickness make it 60% already. Tests catch 97% and are wrong 1% of the time; a rare medical cause (0.2%) would fool both brands. 'No' is a negative result.",
+  "people": [
+   "first test",
+   "second test"
+  ],
+  "rows": [
+   {
+    "chance": 0.5645399999999999,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.017460000000000014,
+    "so": true,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.017460000000000014,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.000540000000000001,
+    "so": true,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.39125792,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00399008,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.00399008,
+    "so": false,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.00076192,
+    "so": false,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "yes"
+  ]
+ },
+ {
+  "id": "B6",
+  "fits": "yes",
+  "missing": "",
+  "note": "The doctor's own figures: 1 in 1,000 have it and 5 in 100 without it test positive; 'nearly all' is taken as 99%.",
+  "people": [
+   "screening test"
+  ],
+  "rows": [
+   {
+    "chance": 0.00099,
+    "so": true,
+    "says": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 1.000000000000001e-05,
+    "so": true,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.94905,
+    "so": false,
+    "says": [
+     "no"
+    ]
+   },
+   {
+    "chance": 0.04995,
+    "so": false,
+    "says": [
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ },
+ {
+  "id": "B7",
+  "fits": "poorly",
+  "missing": "There's no place for a partial check: the page confirms that the law exists and is about renting but not what it says. That is folded into the AI's error rate.",
+  "note": "Two months is a common rule but far from universal (35%). The AI is right about 90% of the time; it would wrongly say yes while citing a real, relevant law 10%. The page is silent as far as she can make out, equally often either way.",
+  "people": [
+   "AI system",
+   "government page as she can read it"
+  ],
+  "rows": [
+   {
+    "chance": 0.2835,
+    "so": true,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.0315,
+    "so": true,
+    "says": [
+     "yes",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.03149999999999999,
+    "so": true,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.003499999999999999,
+    "so": true,
+    "says": [
+     "no",
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.5265000000000001,
+    "so": false,
+    "says": [
+     "no",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.05850000000000001,
+    "so": false,
+    "says": [
+     "yes",
+     "silent"
+    ]
+   },
+   {
+    "chance": 0.05850000000000001,
+    "so": false,
+    "says": [
+     "no",
+     "no"
+    ]
+   },
+   {
+    "chance": 0.0065000000000000014,
+    "so": false,
+    "says": [
+     "yes",
+     "no"
+    ]
+   }
+  ],
+  "before": [
+   null,
+   null
+  ],
+  "now": [
+   "yes",
+   "silent"
+  ]
+ },
+ {
+  "id": "B8",
+  "fits": "yes",
+  "missing": "",
+  "note": "About 1 in 2,000 old men have played there in some concert, and 5% of them would bring it up. Chris would expect a false, plainly told claim of just this kind from about 3 strangers in 100,000; this man is in fact truthful, so really about 1 in a million. The barman says nothing to Chris, so he's left out.",
+  "people": [
+   "old man"
+  ],
+  "rows": [
+   {
+    "chance": 0.000475,
+    "so": true,
+    "says": [
+     "silent"
+    ],
+    "seems": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 2.5e-05,
+    "so": true,
+    "says": [
+     "yes"
+    ],
+    "seems": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 0.9994700150000001,
+    "so": false,
+    "says": [
+     "silent"
+    ],
+    "seems": [
+     "silent"
+    ]
+   },
+   {
+    "chance": 2.8985499999945765e-05,
+    "so": false,
+    "says": [
+     "silent"
+    ],
+    "seems": [
+     "yes"
+    ]
+   },
+   {
+    "chance": 9.995e-07,
+    "so": false,
+    "says": [
+     "yes"
+    ],
+    "seems": [
+     "yes"
+    ]
+   }
+  ],
+  "before": [
+   null
+  ],
+  "now": [
+   "yes"
+  ]
+ }
+]
